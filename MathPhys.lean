@@ -34,6 +34,7 @@ public import MathPhys.Analysis.Forms.Schur
 public import MathPhys.Analysis.Forms.Semibounded
 public import MathPhys.Analysis.Forms.Shift
 public import MathPhys.Analysis.Forms.Solution
+public import MathPhys.Analysis.Forms.TailApproximation
 public import MathPhys.Analysis.Forms.UniformLimit
 public import MathPhys.Analysis.Forms.Unitary
 public import MathPhys.Analysis.Fourier.Map
@@ -246,6 +247,15 @@ public import MathPhys.QFT.ParticleField.Gauge
 public import MathPhys.QFT.ParticleField.JointCoordinates
 public import MathPhys.QFT.ParticleField.LLP
 public import MathPhys.QFT.ParticleField.LLPMap
+public import MathPhys.QFT.ParticleField.Momentum.Core
+public import MathPhys.QFT.ParticleField.Momentum.Domain
+public import MathPhys.QFT.ParticleField.Momentum.Field
+public import MathPhys.QFT.ParticleField.Momentum.Free
+public import MathPhys.QFT.ParticleField.Momentum.Graph
+public import MathPhys.QFT.ParticleField.Momentum.Parity
+public import MathPhys.QFT.ParticleField.Momentum.Scaling
+public import MathPhys.QFT.ParticleField.Momentum.Sector
+public import MathPhys.QFT.ParticleField.Momentum.Shift
 public import MathPhys.QFT.ParticleField.MomentumShift
 public import MathPhys.QFT.ParticleField.Parity
 public import MathPhys.QFT.ParticleField.Phase

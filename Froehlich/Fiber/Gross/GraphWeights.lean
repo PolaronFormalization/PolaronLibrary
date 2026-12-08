@@ -20,24 +20,24 @@ noncomputable section
 
 namespace Froehlich.Fiber.Gross
 
-def shiftedNumberRatio (P : Momentum) (n : ℕ) (k : Fock.Configuration n) : ℝ :=
+def shiftedNumberRatio (P : Fock.Momentum) (n : ℕ) (k : Fock.Configuration n) : ℝ :=
   Fock.numberWeight n / energyWeight P n k
 
-theorem numberWeight_le_energyWeight (P : Momentum) (n : ℕ) (k : Fock.Configuration n) :
+theorem numberWeight_le_energyWeight (P : Fock.Momentum) (n : ℕ) (k : Fock.Configuration n) :
     Fock.numberWeight n ≤ energyWeight P n k := by
   apply (sq_le_sq₀ (Fock.numberWeight_pos n).le (zero_le_one.trans (one_le_energyWeight P n k))).mp
   rw [Fock.numberWeight_sq, energyWeight_sq]
   unfold freeSymbol
   nlinarith [sq_nonneg ‖Fock.sectorMomentum n k - P‖]
 
-theorem shiftedNumberRatio_bound (P : Momentum) (n : ℕ) (k : Fock.Configuration n) :
+theorem shiftedNumberRatio_bound (P : Fock.Momentum) (n : ℕ) (k : Fock.Configuration n) :
     |shiftedNumberRatio P n k| ≤ 1 := by
   rw [shiftedNumberRatio, abs_div, abs_of_pos (Fock.numberWeight_pos n),
     abs_of_pos (zero_lt_one.trans_le (one_le_energyWeight P n k))]
   exact (div_le_one (zero_lt_one.trans_le (one_le_energyWeight P n k))).mpr
     (numberWeight_le_energyWeight P n k)
 
-theorem shiftedNumberRatio_sub_le (P Q : Momentum) (n : ℕ) (k : Fock.Configuration n) :
+theorem shiftedNumberRatio_sub_le (P Q : Fock.Momentum) (n : ℕ) (k : Fock.Configuration n) :
     |shiftedNumberRatio P n k - shiftedNumberRatio Q n k| ≤ ‖P - Q‖ := by
   have h := MathPhys.normalized_sub_le (Fock.numberWeight n) (Fock.numberWeight n)
     (energyWeight P n k) (energyWeight Q n k) (one_le_energyWeight P n k)
@@ -46,13 +46,13 @@ theorem shiftedNumberRatio_sub_le (P Q : Momentum) (n : ℕ) (k : Fock.Configura
   simp only [sub_self, abs_zero, zero_add] at h
   exact h.trans (energyWeight_sub_le P Q n k)
 
-theorem momentumRootRatio_factor (P : Momentum) (j : Fin 3) (n : ℕ) (k : Fock.Configuration n) :
+theorem momentumRootRatio_factor (P : Fock.Momentum) (j : Fin 3) (n : ℕ) (k : Fock.Configuration n) :
     momentumRootRatio P j n k = -(shiftedNumberRatio P n k * kineticRatio P j n k) := by
   rw [momentumRootRatio, shiftedNumberRatio, kineticRatio, kineticSymbol,
     div_mul_div_comm, ← pow_two, energyWeight_sq]
   ring
 
-theorem numberGraphRatio_factor (P : Momentum) (n : ℕ) (k : Fock.Configuration n) :
+theorem numberGraphRatio_factor (P : Fock.Momentum) (n : ℕ) (k : Fock.Configuration n) :
     numberGraphRatio P n k = shiftedNumberRatio P n k ^ 2 := by
   rw [shiftedNumberRatio, div_pow, Fock.numberWeight_sq, energyWeight_sq]
   rfl
@@ -69,21 +69,21 @@ private theorem product_sub_le {a b c d : ℝ} (hb : |b| ≤ 1) (hc : |c| ≤ 1)
       (mul_le_mul_of_nonneg_right hc (abs_nonneg _))
     _ = _ := by ring
 
-theorem momentumRootRatio_sub_le (P Q : Momentum) (j : Fin 3) (n : ℕ) (k : Fock.Configuration n) :
+theorem momentumRootRatio_sub_le (P Q : Fock.Momentum) (j : Fin 3) (n : ℕ) (k : Fock.Configuration n) :
     |momentumRootRatio P j n k - momentumRootRatio Q j n k| ≤ 3 * ‖P - Q‖ := by
   rw [momentumRootRatio_factor, momentumRootRatio_factor, neg_sub_neg, abs_sub_comm]
   have h := product_sub_le (kineticRatio_bound P j n k) (shiftedNumberRatio_bound Q n k)
     (a := shiftedNumberRatio P n k) (d := kineticRatio Q j n k)
   exact h.trans (by linarith [shiftedNumberRatio_sub_le P Q n k, kineticRatio_sub_le P Q j n k])
 
-theorem numberGraphRatio_sub_le (P Q : Momentum) (n : ℕ) (k : Fock.Configuration n) :
+theorem numberGraphRatio_sub_le (P Q : Fock.Momentum) (n : ℕ) (k : Fock.Configuration n) :
     |numberGraphRatio P n k - numberGraphRatio Q n k| ≤ 2 * ‖P - Q‖ := by
   rw [numberGraphRatio_factor, numberGraphRatio_factor, pow_two, pow_two]
   have h := product_sub_le (shiftedNumberRatio_bound P n k) (shiftedNumberRatio_bound Q n k)
     (a := shiftedNumberRatio P n k) (d := shiftedNumberRatio Q n k)
   exact h.trans (by linarith [shiftedNumberRatio_sub_le P Q n k])
 
-theorem momentumRootGraph_sub_norm_le (P Q : Momentum) (j : Fin 3) :
+theorem momentumRootGraph_sub_norm_le (P Q : Fock.Momentum) (j : Fin 3) :
     ‖momentumRootGraph P j - momentumRootGraph Q j‖ ≤ 3 * ‖P - Q‖ := by
   apply lp.diagonalMap_sub_norm_le _ _ _ _ _ _ (by positivity)
   intro n
@@ -92,7 +92,7 @@ theorem momentumRootGraph_sub_norm_le (P Q : Momentum) (j : Fin 3) :
   simpa only [← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs] using
     momentumRootRatio_sub_le P Q j n k
 
-theorem freeNumberGraph_sub_norm_le (P Q : Momentum) :
+theorem freeNumberGraph_sub_norm_le (P Q : Fock.Momentum) :
     ‖freeNumberGraph P - freeNumberGraph Q‖ ≤ 2 * ‖P - Q‖ := by
   apply lp.diagonalMap_sub_norm_le _ _ _ _ _ _ (by positivity)
   intro n

@@ -1,6 +1,6 @@
 module
 
-public import Froehlich.Basic
+public import MathPhys.QFT.ParticleField.Basic
 public import MathPhys.QFT.Fock.Momentum
 public import Mathlib.Tactic.Positivity
 
@@ -20,19 +20,19 @@ noncomputable section
 namespace Froehlich.Fiber
 
 /-- The free fiber energy symbol. -/
-def freeSymbol (P : Momentum) (n : ℕ) (k : Fock.Configuration n) : ℝ :=
+def freeSymbol (P : Fock.Momentum) (n : ℕ) (k : Fock.Configuration n) : ℝ :=
   ‖Fock.sectorMomentum n k - P‖ ^ 2 + (n : ℝ)
 
-theorem freeSymbol_nonneg (P : Momentum) (n : ℕ) (k : Fock.Configuration n) :
+theorem freeSymbol_nonneg (P : Fock.Momentum) (n : ℕ) (k : Fock.Configuration n) :
     0 ≤ freeSymbol P n k := by unfold freeSymbol; positivity
 
-@[simp] theorem freeSymbol_vacuum (P : Momentum) (k : Fock.Configuration 0) :
+@[simp] theorem freeSymbol_vacuum (P : Fock.Momentum) (k : Fock.Configuration 0) :
     freeSymbol P 0 k = ‖P‖ ^ 2 := by simp [freeSymbol]
 
-theorem freeSymbol_measurable (P : Momentum) (n : ℕ) : Measurable (freeSymbol P n) :=
+theorem freeSymbol_measurable (P : Fock.Momentum) (n : ℕ) : Measurable (freeSymbol P n) :=
   (((Fock.sectorMomentum_measurable n).sub measurable_const).norm.pow_const 2).add measurable_const
 
-theorem freeSymbol_permutation (P : Momentum) (n : ℕ) (τ : Equiv.Perm (Fin n))
+theorem freeSymbol_permutation (P : Fock.Momentum) (n : ℕ) (τ : Equiv.Perm (Fin n))
     (k : Fock.Configuration n) : freeSymbol P n (fun i => k (τ i)) = freeSymbol P n k := by
   simp only [freeSymbol, Fock.sectorMomentum_permutation]
 

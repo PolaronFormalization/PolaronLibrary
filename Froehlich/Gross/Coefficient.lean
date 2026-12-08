@@ -24,10 +24,10 @@ open scoped NNReal
 namespace Froehlich.Gross
 
 /-- The real coefficient defining the infinite-cutoff Gross dressing. -/
-def coefficient (α : ℝ≥0) (K : ℝ) (k : Momentum) : ℝ :=
+def coefficient (α : ℝ≥0) (K : ℝ) (k : Fock.Momentum) : ℝ :=
   if K < ‖k‖ then -(Froehlich.formFactor α k) / (1 + ‖k‖ ^ 2) else 0
 
-@[simp] theorem coefficient_zero (K : ℝ) (k : Momentum) : coefficient 0 K k = 0 := by
+@[simp] theorem coefficient_zero (K : ℝ) (k : Fock.Momentum) : coefficient 0 K k = 0 := by
   simp [coefficient]
 
 theorem coefficient_measurable (α : ℝ≥0) (K : ℝ) : Measurable (coefficient α K) := by
@@ -36,10 +36,10 @@ theorem coefficient_measurable (α : ℝ≥0) (K : ℝ) : Measurable (coefficien
     ((Froehlich.formFactor_measurable α).neg.div (measurable_const.add (measurable_norm.pow_const 2)))
     measurable_const
 
-theorem coefficient_even (α : ℝ≥0) (K : ℝ) (k : Momentum) : coefficient α K (-k) = coefficient α K k := by
+theorem coefficient_even (α : ℝ≥0) (K : ℝ) (k : Fock.Momentum) : coefficient α K (-k) = coefficient α K k := by
   simp [coefficient, Froehlich.formFactor_even]
 
-theorem coefficient_nonpos (α : ℝ≥0) (K : ℝ) (k : Momentum) : coefficient α K k ≤ 0 := by
+theorem coefficient_nonpos (α : ℝ≥0) (K : ℝ) (k : Fock.Momentum) : coefficient α K k ≤ 0 := by
   unfold coefficient
   split_ifs
   · exact div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (Froehlich.formFactor_nonneg α k))
@@ -47,7 +47,7 @@ theorem coefficient_nonpos (α : ℝ≥0) (K : ℝ) (k : Momentum) : coefficient
   · exact le_rfl
 
 /-- Cancellation of the high-momentum interaction by the Gross coefficient. -/
-theorem coefficient_cancel (α : ℝ≥0) (K : ℝ) (k : Momentum) :
+theorem coefficient_cancel (α : ℝ≥0) (K : ℝ) (k : Fock.Momentum) :
     Froehlich.formFactor α k + coefficient α K k + ‖k‖ ^ 2 * coefficient α K k =
       cutoffFormFactor α K k := by
   have hd : 1 + ‖k‖ ^ 2 ≠ 0 := by positivity

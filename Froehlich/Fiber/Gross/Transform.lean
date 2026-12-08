@@ -1,6 +1,6 @@
 module
 
-public import Froehlich.Fiber.Gross.Energy
+public import Froehlich.Fiber.Weyl
 public import Froehlich.Fiber.Gross.Unitary
 public import Froehlich.Gross.Centering
 
@@ -22,23 +22,23 @@ open scoped NNReal
 namespace Froehlich.Fiber.Gross
 
 /-- The inverse Gross transform on complete fiber energy coordinates. -/
-def energyEquiv (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Momentum) :
+def energyEquiv (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Fock.Momentum) :
     EnergySpace P ≃L[ℂ] EnergySpace P :=
   weylEnergy P (Froehlich.Gross.coefficientL2 α K hK)
     (Froehlich.Gross.momentumCoefficient α K hK) (Froehlich.Gross.coefficient_momentum_ae α K hK)
 
-theorem energyEquiv_embedding (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Momentum)
+theorem energyEquiv_embedding (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Fock.Momentum)
     (u : EnergySpace P) : energyEmbedding P (energyEquiv α K hK P u) =
       Fock.weyl (Froehlich.Gross.coefficientL2 α K hK) (energyEmbedding P u) :=
   weylEnergy_embedding _ _ _ _ u
 
-theorem energyEquiv_symm_embedding (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Momentum)
+theorem energyEquiv_symm_embedding (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Fock.Momentum)
     (u : EnergySpace P) : energyEmbedding P ((energyEquiv α K hK P).symm u) =
       unitary α K hK (energyEmbedding P u) := by
   rw [energyEquiv, weylEnergy_symm_embedding, Fock.weyl_symm]
   rfl
 
-theorem energyEquiv_kinetic (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Momentum)
+theorem energyEquiv_kinetic (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Fock.Momentum)
     (j : Fin 3) (u : EnergySpace P) :
     kinetic P j (energyEquiv α K hK P u) =
       Fock.weyl (Froehlich.Gross.coefficientL2 α K hK)

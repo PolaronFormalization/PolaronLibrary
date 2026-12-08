@@ -23,7 +23,7 @@ open scoped InnerProductSpace NNReal
 namespace Froehlich.Fiber.Gross
 
 theorem dressingCorrection_pairing (α : ℝ≥0) (K : ℝ) (hK : 0 < K)
-    (P : Momentum) (u : EnergySpace P) (v : Fock.Space) :
+    (P : Fock.Momentum) (u : EnergySpace P) (v : Fock.Space) :
     (kineticEnergy P).dressingCorrection (Froehlich.Gross.momentumCoefficient α K hK)
       u (graphEnergyInput P v) =
       ⟪energyEmbedding P u, dressingCorrection α K hK P v⟫_ℂ := by
@@ -41,7 +41,7 @@ theorem dressingCorrection_pairing (α : ℝ≥0) (K : ℝ) (hK : 0 < K)
 
 /-- The complete explicit form equals the physical pairing with the dressed free-domain action. -/
 theorem dressingForm_graph_pairing (α : ℝ≥0) (K : ℝ) (hK : 0 < K)
-    (P : Momentum) (u : EnergySpace P) (v : Fock.Space) :
+    (P : Fock.Momentum) (u : EnergySpace P) (v : Fock.Space) :
     (kineticEnergy P).dressingForm (cutoffL2 α K) (Froehlich.Gross.momentumCoefficient α K hK)
       (Froehlich.Gross.energyShift α K) u (graphEnergyInput P v) =
       ⟪energyEmbedding P u, freeHamiltonian P (graphInput P v) + dressingGraph α K hK P v⟫_ℂ := by
@@ -63,7 +63,7 @@ theorem dressingForm_graph_pairing (α : ℝ≥0) (K : ℝ) (hK : 0 < K)
 
 /-- The explicit perturbation is symmetric on the full original free domain. -/
 theorem dressingRestriction_symmetric (α : ℝ≥0) (K : ℝ) (hK : 0 < K)
-    (P : Momentum) (u v : (freeHamiltonian P).domain) :
+    (P : Fock.Momentum) (u v : (freeHamiltonian P).domain) :
     ⟪dressingRestriction α K hK P u, (v : Fock.Space)⟫_ℂ =
       ⟪(u : Fock.Space), dressingRestriction α K hK P v⟫_ℂ := by
   have hu := dressingForm_graph_pairing α K hK P

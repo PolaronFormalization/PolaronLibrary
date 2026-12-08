@@ -28,7 +28,7 @@ namespace Froehlich.Fiber
 
 /-- Uniform-in-momentum norm-resolvent error for the actual cutoff Hamiltonians. -/
 theorem cutoffResolvent_sub_norm_le (α : ℝ≥0) (Λ : ℝ)
-    (hΛ : Interaction.splitRadius α ≤ Λ) (P : Momentum) :
+    (hΛ : Interaction.splitRadius α ≤ Λ) (P : Fock.Momentum) :
     ‖cutoffResolvent α Λ P - resolvent α P‖ ≤ 4 * Interaction.tailError α Λ := by
   have hf (u v : EnergySpace P) :
       ‖(cutoffForm α Λ P).form u v - (form α P).form u v‖ ≤
@@ -50,7 +50,7 @@ theorem cutoffResolvent_sub_norm_le (α : ℝ≥0) (Λ : ℝ)
   nlinarith only [h, hb]
 
 /-- Ultraviolet removal converges in operator norm at a fixed real resolvent parameter. -/
-theorem cutoffResolvent_tendsto (α : ℝ≥0) (P : Momentum) :
+theorem cutoffResolvent_tendsto (α : ℝ≥0) (P : Fock.Momentum) :
     Tendsto (fun Λ : ℝ => cutoffResolvent α Λ P) atTop (𝓝 (resolvent α P)) := by
   apply tendsto_iff_norm_sub_tendsto_zero.mpr
   have hb : ∀ᶠ Λ : ℝ in atTop,

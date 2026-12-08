@@ -26,7 +26,7 @@ open scoped NNReal
 namespace Froehlich.Fiber.Gross
 
 /-- The high-momentum graph terms, without the regular field or scalar energy. -/
-def dressingCorrection (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Momentum) :
+def dressingCorrection (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Fock.Momentum) :
     Fock.Space →L[ℂ] Fock.Space :=
   -(2 : ℂ) • (∑ j : Fin 3, fieldMomentumGraph P j (Froehlich.Gross.momentumCoefficient α K hK j)) -
     (2 : ℂ) • singularAnnihilation α K hK P +
@@ -34,17 +34,17 @@ def dressingCorrection (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Momentum) :
         (Froehlich.Gross.momentumCoefficient α K hK j)
 
 /-- The explicit perturbation in normalized free graph coordinates. -/
-def dressingGraph (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Momentum) :
+def dressingGraph (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Fock.Momentum) :
     Fock.Space →L[ℂ] Fock.Space :=
   fieldGraph P (cutoffL2 α K) + dressingCorrection α K hK P +
     (Froehlich.Gross.energyShift α K : ℂ) • graphEmbedding P
 
 /-- The explicit perturbation on the entire free operator domain. -/
-def dressingRestriction (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Momentum) :
+def dressingRestriction (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Fock.Momentum) :
     (freeHamiltonian P).domain →ₗ[ℂ] Fock.Space :=
   (dressingGraph α K hK P).toLinearMap.comp (graphCoordinates P)
 
-theorem dressingGraph_apply (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Momentum) (u : Fock.Space) :
+theorem dressingGraph_apply (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Fock.Momentum) (u : Fock.Space) :
     dressingGraph α K hK P u = fieldGraph P (cutoffL2 α K) u -
       (2 : ℂ) • (∑ j : Fin 3,
         Fock.field (Froehlich.Gross.momentumCoefficient α K hK j) (momentumNumberInput P j u)) -
@@ -58,7 +58,7 @@ theorem dressingGraph_apply (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Momentum)
   abel
 
 /-- The graph correction is controlled by its actual one-particle norms and convolution tail. -/
-theorem dressingCorrection_norm_le (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Momentum) :
+theorem dressingCorrection_norm_le (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Fock.Momentum) :
     ‖dressingCorrection α K hK P‖ ≤
       2 * (∑ j : Fin 3, ‖Froehlich.Gross.momentumCoefficient α K hK j‖) +
       Real.sqrt (Froehlich.Gross.convolutionError α K) +

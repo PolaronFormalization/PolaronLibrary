@@ -24,18 +24,18 @@ open scoped InnerProductSpace NNReal
 namespace Froehlich.Fiber
 
 /-- The actual cutoff field as a bounded map from the free energy space. -/
-def cutoffField (α : ℝ≥0) (Λ : ℝ) (P : Momentum) : EnergySpace P →L[ℂ] Fock.Space :=
+def cutoffField (α : ℝ≥0) (Λ : ℝ) (P : Fock.Momentum) : EnergySpace P →L[ℂ] Fock.Space :=
   (kineticEnergy P).creationMap (cutoffL2 α Λ) +
     (kineticEnergy P).annihilationMap (cutoffL2 α Λ)
 
-@[simp] theorem cutoffField_apply (α : ℝ≥0) (Λ : ℝ) (P : Momentum) (u : EnergySpace P) :
+@[simp] theorem cutoffField_apply (α : ℝ≥0) (Λ : ℝ) (P : Fock.Momentum) (u : EnergySpace P) :
     cutoffField α Λ P u = Fock.field (cutoffL2 α Λ) (numberInput P u) := rfl
 
-theorem cutoffField_pairing (α : ℝ≥0) (Λ : ℝ) (P : Momentum) (u v : EnergySpace P) :
+theorem cutoffField_pairing (α : ℝ≥0) (Λ : ℝ) (P : Fock.Momentum) (u v : EnergySpace P) :
     cutoffInteraction α Λ P u v = ⟪energyEmbedding P u, cutoffField α Λ P v⟫_ℂ :=
   cutoffInteraction_apply α Λ P u v
 
-theorem cutoffField_symmetric (α : ℝ≥0) (Λ : ℝ) (P : Momentum) (u v : EnergySpace P) :
+theorem cutoffField_symmetric (α : ℝ≥0) (Λ : ℝ) (P : Fock.Momentum) (u v : EnergySpace P) :
     ⟪cutoffField α Λ P u, energyEmbedding P v⟫_ℂ =
       ⟪energyEmbedding P u, cutoffField α Λ P v⟫_ℂ := by
   have h := (kineticEnergy P).fieldForm_hermitian (cutoffL2 α Λ) u v
@@ -47,17 +47,17 @@ theorem cutoffField_symmetric (α : ℝ≥0) (Λ : ℝ) (P : Momentum) (u v : En
   exact h.symm
 
 /-- The cutoff field restricted to the entire free operator domain. -/
-def cutoffFieldRestriction (α : ℝ≥0) (Λ : ℝ) (P : Momentum) :
+def cutoffFieldRestriction (α : ℝ≥0) (Λ : ℝ) (P : Fock.Momentum) :
     (freeHamiltonian P).domain →ₗ[ℂ] Fock.Space :=
   (freeEnergyForm P).operatorRestriction (cutoffField α Λ P)
 
-@[simp] theorem cutoffFieldRestriction_apply (α : ℝ≥0) (Λ : ℝ) (P : Momentum)
+@[simp] theorem cutoffFieldRestriction_apply (α : ℝ≥0) (Λ : ℝ) (P : Fock.Momentum)
     (u : (freeHamiltonian P).domain) :
     cutoffFieldRestriction α Λ P u = Fock.field (cutoffL2 α Λ)
       (numberInput P ((freeEnergyForm P).toCoerciveForm.formCoordinate u)) := rfl
 
 /-- Equality with the actual operator sum, including its whole domain. -/
-theorem cutoffHamiltonian_eq_sum (α : ℝ≥0) (Λ : ℝ) (P : Momentum) :
+theorem cutoffHamiltonian_eq_sum (α : ℝ≥0) (Λ : ℝ) (P : Fock.Momentum) :
     cutoffHamiltonian α Λ P = (freeHamiltonian P).perturb (cutoffFieldRestriction α Λ P) := by
   apply (freeEnergyForm P).associatedOperator_eq_perturb (cutoffField α Λ P)
     (cutoffField_symmetric α Λ P) (cutoffForm α Λ P) rfl
@@ -65,13 +65,13 @@ theorem cutoffHamiltonian_eq_sum (α : ℝ≥0) (Λ : ℝ) (P : Momentum) :
   exact congrArg (fun z : ℂ => freeForm P u v + z) (cutoffField_pairing α Λ P u v)
 
 /-- Every finite ultraviolet cutoff has exactly the full free operator domain. -/
-theorem cutoffHamiltonian_domain_eq_free (α : ℝ≥0) (Λ : ℝ) (P : Momentum) :
+theorem cutoffHamiltonian_domain_eq_free (α : ℝ≥0) (Λ : ℝ) (P : Fock.Momentum) :
     (cutoffHamiltonian α Λ P).domain = (freeHamiltonian P).domain := by
   rw [cutoffHamiltonian_eq_sum]
   rfl
 
 /-- On that domain the action is the literal free action plus the ordinary field. -/
-theorem cutoffHamiltonian_apply (α : ℝ≥0) (Λ : ℝ) (P : Momentum)
+theorem cutoffHamiltonian_apply (α : ℝ≥0) (Λ : ℝ) (P : Fock.Momentum)
     (u : (freeHamiltonian P).domain) :
     cutoffHamiltonian α Λ P
       ⟨(u : Fock.Space), (cutoffHamiltonian_domain_eq_free α Λ P).symm ▸ u.property⟩ =

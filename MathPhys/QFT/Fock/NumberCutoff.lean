@@ -29,9 +29,9 @@ def cutoffNumberInput (R : ℕ) (u : Space) : number.domain :=
     (cutoffNumberInput R u : Space) = cutoff R u := rfl
 
 /-- Number-root input for the same finite-particle vector. -/
-def cutoffRoot (R : ℕ) (u : NumberRoot) : NumberRoot := numberRootInput (cutoffNumberInput R u)
+def cutoffRoot (R : ℕ) (u : Space) : NumberRoot := numberRootInput (cutoffNumberInput R u)
 
-@[simp] theorem cutoffRoot_coe (R : ℕ) (u : NumberRoot) :
+@[simp] theorem cutoffRoot_coe (R : ℕ) (u : Space) :
     (cutoffRoot R u : Space) = cutoff R u := numberRootInput_coe _
 
 theorem numberRootCoordinates_cutoff (R : ℕ) (u : NumberRoot) :

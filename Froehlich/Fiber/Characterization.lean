@@ -21,7 +21,7 @@ open scoped Topology InnerProductSpace NNReal
 namespace Froehlich.Fiber
 
 /-- The complete graph is determined by the original ultraviolet-cutoff forms. -/
-theorem hamiltonian_graph_iff_limit (α : ℝ≥0) (P : Momentum) (x y : Fock.Space) :
+theorem hamiltonian_graph_iff_limit (α : ℝ≥0) (P : Fock.Momentum) (x y : Fock.Space) :
     (x, y) ∈ (hamiltonian α P).graph ↔
       ∃ u : EnergySpace P, energyEmbedding P u = x ∧
         ∀ v : EnergySpace P,
@@ -41,8 +41,18 @@ theorem hamiltonian_graph_iff_limit (α : ℝ≥0) (P : Momentum) (x y : Fock.Sp
   · intro he
     exact tendsto_nhds_unique h he
 
+/-- The full graph expressed directly through ordinary creation-plus-annihilation fields. -/
+theorem hamiltonian_graph_iff_field_limit (α : ℝ≥0) (P : Fock.Momentum) (x y : Fock.Space) :
+    (x, y) ∈ (hamiltonian α P).graph ↔
+      ∃ u : EnergySpace P, energyEmbedding P u = x ∧
+        ∀ v : EnergySpace P,
+          Tendsto (fun Λ : ℝ => freeForm P v u +
+            ⟪energyEmbedding P v, Fock.field (cutoffL2 α Λ) (numberInput P u)⟫_ℂ)
+            atTop (𝓝 ⟪energyEmbedding P v, y⟫_ℂ) := by
+  simpa only [cutoffInteraction_apply] using hamiltonian_graph_iff_limit α P x y
+
 /-- Exact domain membership, expressed solely through the original cutoff fields. -/
-theorem hamiltonian_domain_iff_limit (α : ℝ≥0) (P : Momentum) (x : Fock.Space) :
+theorem hamiltonian_domain_iff_limit (α : ℝ≥0) (P : Fock.Momentum) (x : Fock.Space) :
     x ∈ (hamiltonian α P).domain ↔
       ∃ y : Fock.Space, ∃ u : EnergySpace P, energyEmbedding P u = x ∧
         ∀ v : EnergySpace P,

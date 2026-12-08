@@ -22,15 +22,15 @@ open scoped InnerProductSpace
 namespace Froehlich.Fiber
 
 /-- The free form domain as a submodule of physical Fock space. -/
-def energyDomain (P : Momentum) : Submodule ℂ Fock.Space := (energyEmbedding P).range
+def energyDomain (P : Fock.Momentum) : Submodule ℂ Fock.Space := (energyEmbedding P).range
 
-theorem energyEmbedding_weighted_ae (P : Momentum) (u : EnergySpace P) (n : ℕ) :
+theorem energyEmbedding_weighted_ae (P : Fock.Momentum) (u : EnergySpace P) (n : ℕ) :
     (fun k => (energyWeight P n k : ℂ) • Fock.sectorEmbedding n (energyEmbedding P u n) k)
       =ᵐ[Fock.sectorMeasure n] Fock.sectorEmbedding n (energyCoordinates P u n) :=
   sectorEnergyEmbedding_weighted_ae P n (energyCoordinates P u n)
 
 /-- A single Fock-space output encodes both sector integrability and square summability. -/
-theorem energyDomain_iff (P : Momentum) (u : Fock.Space) : u ∈ energyDomain P ↔
+theorem energyDomain_iff (P : Fock.Momentum) (u : Fock.Space) : u ∈ energyDomain P ↔
     ∃ v : Fock.Space, ∀ n,
       (fun k => (energyWeight P n k : ℂ) • Fock.sectorEmbedding n (u n) k)
         =ᵐ[Fock.sectorMeasure n] Fock.sectorEmbedding n (v n) := by
@@ -49,7 +49,7 @@ theorem energyDomain_iff (P : Momentum) (u : Fock.Space) : u ∈ energyDomain P 
     have hn : energyWeight P n k ≠ 0 := ne_of_gt (zero_lt_one.trans_le (one_le_energyWeight P n k))
     simp [reciprocalWeight, hn]
 
-theorem energyEmbedding_pairing (P : Momentum) (u v : EnergySpace P) :
+theorem energyEmbedding_pairing (P : Fock.Momentum) (u v : EnergySpace P) :
     ⟪energyEmbedding P u, energyCoordinates P v⟫_ℂ =
       ⟪energyCoordinates P u, energyEmbedding P v⟫_ℂ := by
   apply lp.diagonalMap_symmetric (sectorEnergyEmbedding P) zero_le_one
@@ -59,7 +59,7 @@ theorem energyEmbedding_pairing (P : Momentum) (u v : EnergySpace P) :
     (fun k => by simp [reciprocalWeight]) x y
 
 /-- In normalized coordinates the adjoint has the same reciprocal weight. -/
-theorem energyEmbedding_adjoint (P : Momentum) (f : Fock.Space) :
+theorem energyEmbedding_adjoint (P : Fock.Momentum) (f : Fock.Space) :
     (energyEmbedding P).adjoint f =
       (energyCoordinates P).symm (energyEmbedding P ((energyCoordinates P).symm f)) := by
   apply ext_inner_left ℂ
@@ -72,7 +72,7 @@ theorem energyEmbedding_adjoint (P : Momentum) (f : Fock.Space) :
     ((energyCoordinates P).symm (energyEmbedding P ((energyCoordinates P).symm f)))
   simpa only [LinearIsometryEquiv.apply_symm_apply] using hi
 
-theorem energyEmbedding_adjoint_ae (P : Momentum) (f : Fock.Space) (n : ℕ) :
+theorem energyEmbedding_adjoint_ae (P : Fock.Momentum) (f : Fock.Space) (n : ℕ) :
     (fun k => reciprocalWeight P n k • Fock.sectorEmbedding n (f n) k)
       =ᵐ[Fock.sectorMeasure n]
         Fock.sectorEmbedding n (energyCoordinates P ((energyEmbedding P).adjoint f) n) := by

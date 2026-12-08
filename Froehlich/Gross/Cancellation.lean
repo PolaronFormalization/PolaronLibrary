@@ -21,17 +21,17 @@ open scoped NNReal
 
 namespace Froehlich.Gross
 
-def secondFactor (j : Fin 3) (k : Momentum) : ℂ := momentumDirection j k ^ 2
+def secondFactor (j : Fin 3) (k : Fock.Momentum) : ℂ := momentumDirection j k ^ 2
 
 theorem secondFactor_measurable (j : Fin 3) : Measurable (secondFactor j) :=
   (momentumDirection_measurable j).pow_const 2
 
-theorem secondFactor_bound (j : Fin 3) (k : Momentum) : ‖secondFactor j k‖ ≤ 1 := by
+theorem secondFactor_bound (j : Fin 3) (k : Fock.Momentum) : ‖secondFactor j k‖ ≤ 1 := by
   simpa only [secondFactor, norm_pow, one_pow] using
     pow_le_pow_left₀ (norm_nonneg _) (momentumDirection_norm_le j k) 2
 
 /-- A diagonal second momentum moment of the finite dressing. -/
-def secondCutoffL2 (α : ℝ≥0) (K Λ : ℝ) (j : Fin 3) : OneParticleSpace :=
+def secondCutoffL2 (α : ℝ≥0) (K Λ : ℝ) (j : Fin 3) : Fock.OneParticleSpace :=
   MathPhys.L2.boundedMultiplier (secondFactor j) (secondFactor_measurable j)
     (Filter.Eventually.of_forall (secondFactor_bound j)) (singularCutoffL2 α K Λ)
 
@@ -46,7 +46,7 @@ theorem secondCutoffL2_ae (α : ℝ≥0) (K Λ : ℝ) (j : Fin 3) :
   · simp only [h, ite_true, secondFactor, momentumDirection, singularCoefficient,
       Complex.ofReal_pow, Complex.ofReal_div, smul_eq_mul]
     by_cases hz : ‖k‖ = 0
-    · have hkj : k j = 0 := by simpa using congrArg (fun x : Momentum => x j) (norm_eq_zero.mp hz)
+    · have hkj : k j = 0 := by simpa using congrArg (fun x : Fock.Momentum => x j) (norm_eq_zero.mp hz)
       simp [hz, hkj]
     · have hc : (‖k‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hz
       field_simp [hc]

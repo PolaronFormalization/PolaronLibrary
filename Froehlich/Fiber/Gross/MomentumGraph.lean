@@ -27,10 +27,10 @@ open scoped InnerProductSpace
 namespace Froehlich.Fiber.Gross
 
 /-- Normalized coefficient of `(N+1)^(1/2) p_j (H₀+1)⁻¹`. -/
-def momentumRootRatio (P : Momentum) (j : Fin 3) (n : ℕ) (k : Fock.Configuration n) : ℝ :=
+def momentumRootRatio (P : Fock.Momentum) (j : Fin 3) (n : ℕ) (k : Fock.Configuration n) : ℝ :=
   Fock.numberWeight n * (P j - Fock.sectorMomentum n k j) / (1 + freeSymbol P n k)
 
-theorem momentumRootRatio_measurable (P : Momentum) (j : Fin 3) (n : ℕ) :
+theorem momentumRootRatio_measurable (P : Fock.Momentum) (j : Fin 3) (n : ℕ) :
     Measurable (momentumRootRatio P j n) := by
   unfold momentumRootRatio
   exact (measurable_const.mul (measurable_const.sub
@@ -38,13 +38,13 @@ theorem momentumRootRatio_measurable (P : Momentum) (j : Fin 3) (n : ℕ) :
       (Fock.sectorMomentum_measurable n)))).div
     (measurable_const.add (freeSymbol_measurable P n))
 
-theorem momentumRootRatio_permutation (P : Momentum) (j : Fin 3) (n : ℕ)
+theorem momentumRootRatio_permutation (P : Fock.Momentum) (j : Fin 3) (n : ℕ)
     (τ : Equiv.Perm (Fin n)) (k : Fock.Configuration n) :
     momentumRootRatio P j n (fun i => k (τ i)) = momentumRootRatio P j n k := by
   simp only [momentumRootRatio, Fock.sectorMomentum_permutation, freeSymbol_permutation]
 
 /-- The mixed number-momentum graph weight has the sharp uniform bound one half. -/
-theorem momentumRootRatio_bound (P : Momentum) (j : Fin 3) (n : ℕ) (k : Fock.Configuration n) :
+theorem momentumRootRatio_bound (P : Fock.Momentum) (j : Fin 3) (n : ℕ) (k : Fock.Configuration n) :
     |momentumRootRatio P j n k| ≤ 1 / 2 := by
   have hc : |P j - Fock.sectorMomentum n k j| ≤ ‖Fock.sectorMomentum n k - P‖ := by
     simpa only [PiLp.sub_apply, Real.norm_eq_abs, norm_sub_rev P] using
@@ -60,7 +60,7 @@ theorem momentumRootRatio_bound (P : Momentum) (j : Fin 3) (n : ℕ) (k : Fock.C
   nlinarith
 
 /-- The normalized mixed multiplier on one particle sector. -/
-def momentumRootSector (P : Momentum) (j : Fin 3) (n : ℕ) :
+def momentumRootSector (P : Fock.Momentum) (j : Fin 3) (n : ℕ) :
     Fock.Sector n →L[ℂ] Fock.Sector n :=
   Fock.sectorMultiplier n (fun k => (momentumRootRatio P j n k : ℂ))
     (Complex.continuous_ofReal.measurable.comp (momentumRootRatio_measurable P j n))
@@ -68,40 +68,40 @@ def momentumRootSector (P : Momentum) (j : Fin 3) (n : ℕ) :
     (C := 1 / 2) (fun k => by
       simpa only [Complex.norm_real, Real.norm_eq_abs] using momentumRootRatio_bound P j n k)
 
-theorem momentumRootSector_norm_le (P : Momentum) (j : Fin 3) (n : ℕ) :
+theorem momentumRootSector_norm_le (P : Fock.Momentum) (j : Fin 3) (n : ℕ) :
     ‖momentumRootSector P j n‖ ≤ 1 / 2 := by
   apply Fock.sectorMultiplier_opNorm_le n _ _ _ (by norm_num : (0 : ℝ) ≤ 1 / 2)
 
 /-- The bounded action `(N+1)^(1/2) p_j (H₀+1)⁻¹` on Fock coordinates. -/
-def momentumRootGraph (P : Momentum) (j : Fin 3) : Fock.Space →L[ℂ] Fock.Space :=
+def momentumRootGraph (P : Fock.Momentum) (j : Fin 3) : Fock.Space →L[ℂ] Fock.Space :=
   lp.diagonalMap (momentumRootSector P j) (by norm_num) (momentumRootSector_norm_le P j)
 
-theorem momentumRootGraph_norm_le (P : Momentum) (j : Fin 3) :
+theorem momentumRootGraph_norm_le (P : Fock.Momentum) (j : Fin 3) :
     ‖momentumRootGraph P j‖ ≤ 1 / 2 :=
   lp.diagonalMap_opNorm_le _ (by norm_num) (momentumRootSector_norm_le P j)
 
-theorem momentumRootGraph_ae (P : Momentum) (j : Fin 3) (u : Fock.Space) (n : ℕ) :
+theorem momentumRootGraph_ae (P : Fock.Momentum) (j : Fin 3) (u : Fock.Space) (n : ℕ) :
     (fun k => (momentumRootRatio P j n k : ℂ) * Fock.sectorEmbedding n (u n) k) =ᵐ[Fock.sectorMeasure n]
       Fock.sectorEmbedding n (momentumRootGraph P j u n) :=
   Fock.sectorMultiplier_ae n _ _ _ _ (u n)
 
 /-- The particle momentum applied to the free resolvent. -/
-def momentumGraph (P : Momentum) (j : Fin 3) : Fock.Space →L[ℂ] Fock.Space :=
+def momentumGraph (P : Fock.Momentum) (j : Fin 3) : Fock.Space →L[ℂ] Fock.Space :=
   Fock.numberEmbedding.comp (momentumRootGraph P j)
 
 /-- The same momentum action with its actual number-root-domain membership. -/
-def momentumNumberInput (P : Momentum) (j : Fin 3) : Fock.Space →ₗ[ℂ] Fock.NumberRoot :=
+def momentumNumberInput (P : Fock.Momentum) (j : Fin 3) : Fock.Space →ₗ[ℂ] Fock.NumberRoot :=
   Fock.numberInput.comp (momentumRootGraph P j).toLinearMap
 
-@[simp] theorem momentumNumberInput_coe (P : Momentum) (j : Fin 3) (u : Fock.Space) :
+@[simp] theorem momentumNumberInput_coe (P : Fock.Momentum) (j : Fin 3) (u : Fock.Space) :
     (momentumNumberInput P j u : Fock.Space) = momentumGraph P j u := rfl
 
-theorem momentumNumberInput_shifted (P : Momentum) (j : Fin 3) (u : Fock.Space) :
+theorem momentumNumberInput_shifted (P : Fock.Momentum) (j : Fin 3) (u : Fock.Space) :
     Fock.shiftedNumberPower (1 / 2) (Fock.shiftedRootInput (momentumNumberInput P j u)) =
       momentumRootGraph P j u := Fock.numberInput_shifted _
 
 /-- The bounded graph map is the literal particle momentum on the physical graph vector. -/
-theorem momentumGraph_ae (P : Momentum) (j : Fin 3) (u : Fock.Space) (n : ℕ) :
+theorem momentumGraph_ae (P : Fock.Momentum) (j : Fin 3) (u : Fock.Space) (n : ℕ) :
     (fun k => ((P j - Fock.sectorMomentum n k j : ℝ) : ℂ) *
       Fock.sectorEmbedding n (graphEmbedding P u n) k) =ᵐ[Fock.sectorMeasure n]
         Fock.sectorEmbedding n (momentumGraph P j u n) := by
@@ -123,7 +123,7 @@ theorem momentumGraph_ae (P : Momentum) (j : Fin 3) (u : Fock.Space) (n : ℕ) :
   field_simp [hw]
 
 /-- The sign agrees with physical particle momentum `P - P_f`, opposite to `kinetic`. -/
-theorem momentumGraph_eq_kinetic (P : Momentum) (j : Fin 3) (u : Fock.Space) :
+theorem momentumGraph_eq_kinetic (P : Fock.Momentum) (j : Fin 3) (u : Fock.Space) :
     momentumGraph P j u = -kinetic P j (graphEnergyInput P u) := by
   apply lp.ext
   funext n
@@ -142,16 +142,16 @@ theorem momentumGraph_eq_kinetic (P : Momentum) (j : Fin 3) (u : Fock.Space) :
   ring
 
 /-- The field followed by physical particle momentum, on complete graph coordinates. -/
-def fieldMomentumGraph (P : Momentum) (j : Fin 3) (f : Fock.OneParticleSpace) :
+def fieldMomentumGraph (P : Fock.Momentum) (j : Fin 3) (f : Fock.OneParticleSpace) :
     Fock.Space →L[ℂ] Fock.Space :=
   (Fock.numberEnergy.creationMap f + Fock.numberEnergy.annihilationMap f).comp (momentumRootGraph P j)
 
-@[simp] theorem fieldMomentumGraph_apply (P : Momentum) (j : Fin 3) (f : Fock.OneParticleSpace)
+@[simp] theorem fieldMomentumGraph_apply (P : Fock.Momentum) (j : Fin 3) (f : Fock.OneParticleSpace)
     (u : Fock.Space) :
     fieldMomentumGraph P j f u = Fock.field f (momentumNumberInput P j u) := rfl
 
 /-- The sharp graph bound for the mixed field-momentum term. -/
-theorem fieldMomentumGraph_norm_le (P : Momentum) (j : Fin 3) (f : Fock.OneParticleSpace) :
+theorem fieldMomentumGraph_norm_le (P : Fock.Momentum) (j : Fin 3) (f : Fock.OneParticleSpace) :
     ‖fieldMomentumGraph P j f‖ ≤ ‖f‖ := by
   apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
   intro u
@@ -161,7 +161,7 @@ theorem fieldMomentumGraph_norm_le (P : Momentum) (j : Fin 3) (f : Fock.OneParti
   have hm := (momentumRootGraph P j).le_of_opNorm_le (momentumRootGraph_norm_le P j) u
   nlinarith [mul_le_mul_of_nonneg_left hm (show 0 ≤ 2 * ‖f‖ by positivity)]
 
-theorem fieldMomentumGraph_sub (P : Momentum) (j : Fin 3) (f g : Fock.OneParticleSpace) :
+theorem fieldMomentumGraph_sub (P : Fock.Momentum) (j : Fin 3) (f g : Fock.OneParticleSpace) :
     fieldMomentumGraph P j (f - g) = fieldMomentumGraph P j f - fieldMomentumGraph P j g := by
   apply ContinuousLinearMap.ext
   intro u
@@ -170,7 +170,7 @@ theorem fieldMomentumGraph_sub (P : Momentum) (j : Fin 3) (f g : Fock.OneParticl
   abel
 
 /-- The mixed graph action depends Lipschitz continuously on its L² coefficient. -/
-theorem fieldMomentumGraph_lipschitz (P : Momentum) (j : Fin 3) :
+theorem fieldMomentumGraph_lipschitz (P : Fock.Momentum) (j : Fin 3) :
     LipschitzWith 1 (fieldMomentumGraph P j) := by
   apply LipschitzWith.of_dist_le_mul
   intro f g

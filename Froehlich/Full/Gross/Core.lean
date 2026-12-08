@@ -1,18 +1,16 @@
 module
 
 public import Froehlich.Full.Gross.Hamiltonian
-public import MathPhys.QFT.ParticleField.Core
-public import MathPhys.Analysis.Operators.CorePerturbation
-public import MathPhys.Analysis.Operators.CoreUnitary
+public import Froehlich.Full.Position.Gross.Core
+public import MathPhys.QFT.ParticleField.Momentum.Core
 
 /-!
-# Cores of the physical dressed and interacting Hamiltonians
+# Cores in electron momentum
 
-The integrated relative bound preserves all free graph cores. LLP transfers
-this statement to the independently defined physical free operator. Hence
-the finite-particle part of `D(p²+N)` is a core of the physical dressed
-Hamiltonian. Its inverse Gross image is a core of the singular full
-Hamiltonian, with graph closure equal to the entire interacting graph.
+The dressed Hamiltonian has exactly the same graph cores as the maximal
+free operator. In particular its finite-particle free-domain subspace is
+a core. The inverse Gross image of this concrete core determines the
+entire interacting Hamiltonian, including graph closure.
 -/
 
 @[expose] public section
@@ -23,46 +21,40 @@ open scoped NNReal
 
 namespace Froehlich.Full.Gross
 
-theorem dressingOperator_hasCore_iff (α : ℝ≥0) (C : Submodule ℂ HilbertSpace) :
-    (dressingOperator α).HasCore C ↔ fiberFreeHamiltonian.HasCore C := by
-  apply LinearPMap.hasCore_perturb_iff fiberFreeHamiltonian
-    fiberFreeHamiltonian_isSelfAdjoint.isClosed (dressingRestriction α)
-    (dressingOperator_isSelfAdjoint α).isClosed
-    (a := 1 / 4 + Fiber.Gross.dressingGraphError α (Fiber.Gross.cutoff α))
-    (b := Fiber.Gross.dressingRemainder α (Fiber.Gross.cutoff α) (1 / 4))
-  · linarith [Fiber.Gross.cutoff_graph_small α]
-  · exact Fiber.Gross.dressingRemainder_nonneg α (Fiber.Gross.cutoff_pos α) (by norm_num)
-  · exact dressingRestriction_relative_bound α (by norm_num)
+open ParticleField (Space EnergySpace)
+open ParticleField.Momentum
 
-/-- The physical free and dressed Hamiltonians have exactly the same graph cores. -/
-theorem hamiltonian_hasCore_iff (α : ℝ≥0) (C : Submodule ℂ ParticleField.Space) :
-    (hamiltonian α).HasCore C ↔ ParticleField.freeHamiltonian.HasCore C := by
-  calc
-    _ ↔ ((hamiltonian α).unitaryConj ParticleField.llp).HasCore
-        (C.map ParticleField.llp.toLinearMap) :=
-      (LinearPMap.hasCore_unitaryConj_iff _ (hamiltonian_isSelfAdjoint α).isClosed _ _).symm
-    _ ↔ (dressingOperator α).HasCore (C.map ParticleField.llp.toLinearMap) := by
-      rw [hamiltonian_eq_sum]
-      have he : ((dressingOperator α).unitaryConj ParticleField.llp.symm).unitaryConj
-          ParticleField.llp = dressingOperator α :=
-        LinearPMap.unitaryConj_symm _ ParticleField.llp.symm
-      rw [he]
-    _ ↔ fiberFreeHamiltonian.HasCore (C.map ParticleField.llp.toLinearMap) :=
-      dressingOperator_hasCore_iff α _
-    _ ↔ ParticleField.freeHamiltonian.HasCore C := by
-      rw [← llp_freeHamiltonian]
-      exact LinearPMap.hasCore_unitaryConj_iff _ ParticleField.freeHamiltonian_isClosed _ _
+/-- The free and dressed operators have exactly the same graph cores. -/
+theorem hamiltonian_hasCore_iff (α : ℝ≥0) (C : Submodule ℂ Space) :
+    (hamiltonian α).HasCore C ↔ freeHamiltonian.HasCore C := by
+  let D := C.map (MathPhys.L2.physicalFourier Fock.Momentum Fock.Space).symm.toLinearMap
+  have hD : D.map (MathPhys.L2.physicalFourier Fock.Momentum Fock.Space).toLinearMap = C := by
+    ext x
+    constructor
+    · rintro ⟨y, ⟨z, hz, rfl⟩, rfl⟩
+      change (MathPhys.L2.physicalFourier Fock.Momentum Fock.Space) ((MathPhys.L2.physicalFourier Fock.Momentum Fock.Space).symm z) ∈ C
+      rw [(MathPhys.L2.physicalFourier Fock.Momentum Fock.Space).apply_symm_apply]
+      exact hz
+    · intro hx
+      exact ⟨(MathPhys.L2.physicalFourier Fock.Momentum Fock.Space).symm x, ⟨x, hx, rfl⟩, (MathPhys.L2.physicalFourier Fock.Momentum Fock.Space).apply_symm_apply x⟩
+  rw [hamiltonian, freeHamiltonian_eq_fourier, ← hD]
+  rw [LinearPMap.hasCore_unitaryConj_iff _
+      (Position.Gross.hamiltonian_isSelfAdjoint α).isClosed,
+    LinearPMap.hasCore_unitaryConj_iff _ ParticleField.freeHamiltonian_isClosed]
+  exact Position.Gross.hamiltonian_hasCore_iff α D
 
-theorem hamiltonian_hasCore (α : ℝ≥0) : (hamiltonian α).HasCore ParticleField.freeCore :=
-  (hamiltonian_hasCore_iff α ParticleField.freeCore).mpr ParticleField.freeHamiltonian_hasCore
+theorem hamiltonian_hasCore (α : ℝ≥0) :
+    (hamiltonian α).HasCore ParticleField.Momentum.freeCore :=
+  (hamiltonian_hasCore_iff α _).mpr ParticleField.Momentum.freeHamiltonian_hasCore
 
-/-- The inverse physical Gross image of the finite-sector free operator core. -/
-def core (α : ℝ≥0) : Submodule ℂ ParticleField.Space :=
-  ParticleField.freeCore.map (transform α).symm.toLinearMap
+/-- Inverse Gross image of the finite-particle part of the actual free domain. -/
+def core (α : ℝ≥0) : Submodule ℂ Space :=
+  ParticleField.Momentum.freeCore.map (transform α).symm.toLinearMap
 
-/-- The transported finite-sector subspace determines the full singular operator. -/
-theorem original_hasCore (α : ℝ≥0) : (Froehlich.Full.hamiltonian α).HasCore (core α) := by
-  have hc := (hamiltonian_hasCore α).unitaryConj (hamiltonian_isSelfAdjoint α).isClosed
+/-- This concrete subspace determines the full singular graph. -/
+theorem interacting_hasCore (α : ℝ≥0) :
+    (Froehlich.Full.hamiltonian α).HasCore (core α) := by
+  have hc := (hamiltonian_hasCore α).unitaryConj (hamiltonian_isClosed α)
     (transform α).symm
   rw [← transform_hamiltonian, LinearPMap.unitaryConj_symm] at hc
   exact hc

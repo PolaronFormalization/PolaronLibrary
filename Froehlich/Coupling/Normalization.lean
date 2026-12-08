@@ -19,7 +19,7 @@ noncomputable section
 
 namespace Froehlich.Signed.Fiber
 
-theorem hamiltonian_of_nonneg (g : ℝ) (hg : 0 ≤ g) (P : Momentum) :
+theorem hamiltonian_of_nonneg (g : ℝ) (hg : 0 ≤ g) (P : Fock.Momentum) :
     hamiltonian g P = Froehlich.Fiber.hamiltonian (coupling g) P := by
   apply LinearPMap.eq_of_eq_graph
   apply Submodule.ext
@@ -27,7 +27,7 @@ theorem hamiltonian_of_nonneg (g : ℝ) (hg : 0 ≤ g) (P : Momentum) :
   rw [hamiltonian_graph_unitary]
   simp [unitary, hg]
 
-@[simp] theorem hamiltonian_zero (P : Momentum) :
+@[simp] theorem hamiltonian_zero (P : Fock.Momentum) :
     hamiltonian 0 P = Froehlich.Fiber.freeHamiltonian P := by
   rw [hamiltonian_of_nonneg 0 le_rfl, coupling_zero, Froehlich.Fiber.hamiltonian_zero]
 
@@ -43,7 +43,7 @@ theorem hamiltonian_of_nonneg (g : ℝ) (hg : 0 ≤ g) :
   rw [hamiltonian_graph_unitary]
   simp [unitary, hg]
 
-@[simp] theorem hamiltonian_zero : hamiltonian 0 = ParticleField.freeHamiltonian := by
+@[simp] theorem hamiltonian_zero : hamiltonian 0 = ParticleField.Momentum.freeHamiltonian := by
   rw [hamiltonian_of_nonneg 0 le_rfl, coupling_zero, Froehlich.Full.hamiltonian_zero]
 
 end Froehlich.Signed.Full

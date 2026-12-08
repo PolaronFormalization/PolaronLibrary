@@ -25,13 +25,13 @@ open scoped NNReal
 
 namespace Froehlich
 
-theorem formFactor_norm_sq (α : ℝ≥0) (k : Momentum) :
+theorem formFactor_norm_sq (α : ℝ≥0) (k : Fock.Momentum) :
     ‖(formFactor α k : ℂ)‖ ^ 2 = (α : ℝ) / ‖k‖ ^ 2 := by
   rw [Complex.norm_real, Real.norm_of_nonneg (formFactor_nonneg α k), formFactor_sq]
 
 private theorem cutoff_norm_sq_indicator (α : ℝ≥0) (Λ : ℝ) :
-    (fun k : Momentum => ‖(cutoffFormFactor α Λ k : ℂ)‖ ^ 2) =
-      (closedBall (0 : Momentum) Λ).indicator (fun k => (α : ℝ) * (‖k‖ ^ 2)⁻¹) := by
+    (fun k : Fock.Momentum => ‖(cutoffFormFactor α Λ k : ℂ)‖ ^ 2) =
+      (closedBall (0 : Fock.Momentum) Λ).indicator (fun k => (α : ℝ) * (‖k‖ ^ 2)⁻¹) := by
   funext k
   by_cases hk : ‖k‖ ≤ Λ
   · simp [cutoffFormFactor, hk, Set.indicator, formFactor_sq, div_eq_mul_inv]
@@ -39,36 +39,36 @@ private theorem cutoff_norm_sq_indicator (α : ℝ≥0) (Λ : ℝ) :
 
 /-- Squared absolute value of the cutoff coefficient is integrable. -/
 theorem cutoffFormFactor_sq_integrable (α : ℝ≥0) (Λ : ℝ) :
-    Integrable (fun k : Momentum => ‖(cutoffFormFactor α Λ k : ℂ)‖ ^ 2) volume := by
+    Integrable (fun k : Fock.Momentum => ‖(cutoffFormFactor α Λ k : ℂ)‖ ^ 2) volume := by
   rw [cutoff_norm_sq_indicator]
   apply (integrable_indicator_iff measurableSet_closedBall).mpr
-  change Integrable (fun k : Momentum => (α : ℝ) * (‖k‖ ^ 2)⁻¹)
+  change Integrable (fun k : Fock.Momentum => (α : ℝ) * (‖k‖ ^ 2)⁻¹)
     (volume.restrict (closedBall 0 Λ))
   have h := (MathPhys.integrableOn_closedBall_norm_rpow
-    (E := Momentum) (μ := volume) (s := -2) (by norm_num) Λ).const_mul (α : ℝ)
+    (E := Fock.Momentum) (μ := volume) (s := -2) (by norm_num) Λ).const_mul (α : ℝ)
   simpa only [Real.rpow_neg (norm_nonneg _), Real.rpow_ofNat] using h
 
 /-- Every finite ultraviolet cutoff gives a square-integrable form factor. -/
 theorem cutoffFormFactor_memLp (α : ℝ≥0) (Λ : ℝ) :
-    MemLp (fun k : Momentum => (cutoffFormFactor α Λ k : ℂ)) 2 volume := by
+    MemLp (fun k : Fock.Momentum => (cutoffFormFactor α Λ k : ℂ)) 2 volume := by
   have hm : AEStronglyMeasurable
-      (fun k : Momentum => (cutoffFormFactor α Λ k : ℂ)) volume :=
+      (fun k : Fock.Momentum => (cutoffFormFactor α Λ k : ℂ)) volume :=
     (Complex.continuous_ofReal.measurable.comp
       (cutoffFormFactor_measurable α Λ)).aestronglyMeasurable
   exact (memLp_two_iff_integrable_sq_norm hm).mpr (cutoffFormFactor_sq_integrable α Λ)
 
 /-- The ultraviolet cutoff form factor as an element of the one-phonon space. -/
-def cutoffL2 (α : ℝ≥0) (Λ : ℝ) : OneParticleSpace :=
+def cutoffL2 (α : ℝ≥0) (Λ : ℝ) : Fock.OneParticleSpace :=
   (cutoffFormFactor_memLp α Λ).toLp _
 
 /-- The chosen L² representative agrees almost everywhere with the pointwise coefficient. -/
 theorem cutoffL2_ae (α : ℝ≥0) (Λ : ℝ) :
-    cutoffL2 α Λ =ᵐ[volume] (fun k : Momentum => (cutoffFormFactor α Λ k : ℂ)) :=
+    cutoffL2 α Λ =ᵐ[volume] (fun k : Fock.Momentum => (cutoffFormFactor α Λ k : ℂ)) :=
   MemLp.coeFn_toLp _
 
 /-- Exact radial square integral, with no positivity assumption on the cutoff radius. -/
 theorem cutoffFormFactor_sq_integral (α : ℝ≥0) (Λ : ℝ) :
-    (∫ k : Momentum, ‖(cutoffFormFactor α Λ k : ℂ)‖ ^ 2) =
+    (∫ k : Fock.Momentum, ‖(cutoffFormFactor α Λ k : ℂ)‖ ^ 2) =
       4 * Real.pi * (α : ℝ) * max Λ 0 := by
   rw [cutoff_norm_sq_indicator, integral_indicator measurableSet_closedBall,
     integral_const_mul, MathPhys.integral_closedBall_inv_norm_sq (by simp)]

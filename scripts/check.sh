@@ -12,6 +12,7 @@ command -v lake >/dev/null || {
 # Python propagates a failed build or audit; no parsing of human output is used.
 python3 - <<'PY'
 from pathlib import Path
+import os
 import subprocess
 
 modules = ["MathPhys", "Froehlich"]
@@ -20,6 +21,9 @@ for root in (Path("MathPhys"), Path("Froehlich")):
         raise SystemExit(f"Missing source directory: {root}")
     modules.extend(".".join(path.with_suffix("").parts)
                    for path in sorted(root.rglob("*.lean")))
-subprocess.run(["lake", "build", *modules], check=True)
-subprocess.run(["lake", "env", "lean", "--run", "verification/Axioms.lean"], check=True)
+subprocess.run(["lake", "--wfail", "build", *modules], check=True)
+audit = ["lake", "env", "lean", "--run", "verification/Axioms.lean"]
+if output := os.environ.get("POLARON_AUDIT_OUTPUT"):
+    audit.append(output)
+subprocess.run(audit, check=True)
 PY

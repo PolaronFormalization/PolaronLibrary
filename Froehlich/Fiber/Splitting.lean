@@ -1,6 +1,6 @@
 module
 
-public import Froehlich.Fiber.Cutoff
+public import Froehlich.Fiber.CutoffLimit
 
 /-!
 # Independence of the auxiliary ultraviolet split
@@ -20,7 +20,7 @@ open scoped NNReal
 namespace Froehlich.Fiber
 
 /-- Every positive splitting radius gives the same singular interaction form. -/
-theorem interaction_split (α : ℝ≥0) (R : ℝ) (hR : 0 < R) (P : Momentum) :
+theorem interaction_split (α : ℝ≥0) (R : ℝ) (hR : 0 < R) (P : Fock.Momentum) :
     interaction α P = cutoffInteraction α R P +
       (kineticEnergy P).momentumForm (tailVector α R hR) := by
   let Λ := max R (Interaction.splitRadius α)

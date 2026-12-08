@@ -25,7 +25,7 @@ open scoped Topology InnerProductSpace NNReal
 namespace Froehlich.Fiber.Gross
 
 theorem cutoffMixed_pairing (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (Λ : ℝ)
-    (P : Momentum) (u : EnergySpace P) (v : Fock.Space) :
+    (P : Fock.Momentum) (u : EnergySpace P) (v : Fock.Space) :
     (∑ j : Fin 3,
       (⟪kinetic P j u, (kineticEnergy P).annihilationMap
         (Froehlich.Gross.cutoffMomentumCoefficient α K hK Λ j) (graphEnergyInput P v)⟫_ℂ +
@@ -46,7 +46,7 @@ theorem cutoffMixed_pairing (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (Λ : ℝ)
 
 /-- The complete cross form equals its actual singular graph action. -/
 theorem mixedLimit_pairing (α : ℝ≥0) (K : ℝ) (hK : 0 < K)
-    (P : Momentum) (u : EnergySpace P) (v : Fock.Space) :
+    (P : Fock.Momentum) (u : EnergySpace P) (v : Fock.Space) :
     (∑ j : Fin 3,
       (⟪kinetic P j u, (kineticEnergy P).annihilationMap
         (Froehlich.Gross.momentumCoefficient α K hK j) (graphEnergyInput P v)⟫_ℂ +

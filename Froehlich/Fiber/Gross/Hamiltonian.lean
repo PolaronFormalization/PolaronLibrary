@@ -28,30 +28,30 @@ def transform (α : ℝ≥0) : Fock.Space ≃ₗᵢ[ℂ] Fock.Space :=
   unitary α (cutoff α) (cutoff_pos α)
 
 /-- The explicit closed dressed form at the fixed admissible cutoff. -/
-def form (α : ℝ≥0) (P : Momentum) : MathPhys.CoerciveForm (EnergySpace P) Fock.Space :=
+def form (α : ℝ≥0) (P : Fock.Momentum) : MathPhys.CoerciveForm (EnergySpace P) Fock.Space :=
   (kineticEnergy P).closedDressing (cutoffL2 α (cutoff α))
     (Froehlich.Gross.momentumCoefficient α (cutoff α) (cutoff_pos α))
     (Froehlich.Gross.energyShift α (cutoff α)) (cutoff_form_small α)
 
 /-- The form-associated Hamiltonian in the Gross representation. -/
-def hamiltonian (α : ℝ≥0) (P : Momentum) : Fock.Space →ₗ.[ℂ] Fock.Space :=
+def hamiltonian (α : ℝ≥0) (P : Fock.Momentum) : Fock.Space →ₗ.[ℂ] Fock.Space :=
   (form α P).associatedOperator
 
-theorem hamiltonian_eq_sum (α : ℝ≥0) (P : Momentum) :
+theorem hamiltonian_eq_sum (α : ℝ≥0) (P : Fock.Momentum) :
     hamiltonian α P = dressingOperator α (cutoff α) (cutoff_pos α) P :=
   closedDressing_associatedOperator α (cutoff α) (cutoff_pos α) (cutoff_graph_small α) P
     (cutoff_form_small α)
 
-theorem hamiltonian_isSelfAdjoint (α : ℝ≥0) (P : Momentum) :
+theorem hamiltonian_isSelfAdjoint (α : ℝ≥0) (P : Fock.Momentum) :
     IsSelfAdjoint (hamiltonian α P) := (form α P).associatedOperator_isSelfAdjoint
 
 /-- The dressed operator has the entire free operator domain. -/
-theorem hamiltonian_domain (α : ℝ≥0) (P : Momentum) :
+theorem hamiltonian_domain (α : ℝ≥0) (P : Fock.Momentum) :
     (hamiltonian α P).domain = (freeHamiltonian P).domain := by
   rw [hamiltonian_eq_sum, dressingOperator_domain]
 
 theorem conjugation (α : ℝ≥0) (K : ℝ) (hK : 0 < K)
-    (hsmall : dressingGraphError α K < 1 / 2) (P : Momentum)
+    (hsmall : dressingGraphError α K < 1 / 2) (P : Fock.Momentum)
     (hg : Fock.KineticEnergy.dressingSize (Froehlich.Gross.momentumCoefficient α K hK) ≤ 1 / 4) :
     (Froehlich.Fiber.hamiltonian α P).unitaryConj (unitary α K hK) =
       dressingOperator α K hK P := by
@@ -68,13 +68,13 @@ theorem conjugation (α : ℝ≥0) (K : ℝ) (hK : 0 < K)
     exact h.symm
 
 /-- The actual singular Hamiltonian is identified with the explicit dressed operator. -/
-theorem transform_hamiltonian (α : ℝ≥0) (P : Momentum) :
+theorem transform_hamiltonian (α : ℝ≥0) (P : Fock.Momentum) :
     (Froehlich.Fiber.hamiltonian α P).unitaryConj (transform α) = hamiltonian α P := by
   rw [hamiltonian_eq_sum]
   exact conjugation α (cutoff α) (cutoff_pos α) (cutoff_graph_small α) P (cutoff_form_small α)
 
 /-- A complete domain formula for the original interacting fiber. -/
-theorem domain_eq (α : ℝ≥0) (P : Momentum) :
+theorem domain_eq (α : ℝ≥0) (P : Fock.Momentum) :
     (Froehlich.Fiber.hamiltonian α P).domain =
       (freeHamiltonian P).domain.map (transform α).symm.toLinearMap := by
   have h := congrArg (fun A : Fock.Space →ₗ.[ℂ] Fock.Space =>
@@ -82,7 +82,7 @@ theorem domain_eq (α : ℝ≥0) (P : Momentum) :
   simpa only [LinearPMap.unitaryConj_symm, LinearPMap.unitaryConj_domain, hamiltonian_domain] using h
 
 /-- Membership can be checked by applying the Gross unitary and the free graph condition. -/
-theorem mem_domain_iff (α : ℝ≥0) (P : Momentum) (u : Fock.Space) :
+theorem mem_domain_iff (α : ℝ≥0) (P : Fock.Momentum) (u : Fock.Space) :
     u ∈ (Froehlich.Fiber.hamiltonian α P).domain ↔
       transform α u ∈ (freeHamiltonian P).domain := by
   rw [domain_eq]

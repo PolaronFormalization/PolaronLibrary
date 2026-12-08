@@ -22,14 +22,14 @@ open scoped NNReal
 namespace Froehlich
 
 /-- A coordinate of the unit momentum direction, zero at the origin. -/
-def momentumDirection (j : Fin 3) (k : Momentum) : ℂ := (k j / ‖k‖ : ℝ)
+def momentumDirection (j : Fin 3) (k : Fock.Momentum) : ℂ := (k j / ‖k‖ : ℝ)
 
 theorem momentumDirection_measurable (j : Fin 3) : Measurable (momentumDirection j) :=
   Complex.continuous_ofReal.measurable.comp
     ((PiLp.continuous_apply (p := 2) (β := fun _ : Fin 3 => ℝ) j).measurable.div
       measurable_norm)
 
-theorem momentumDirection_norm_le (j : Fin 3) (k : Momentum) :
+theorem momentumDirection_norm_le (j : Fin 3) (k : Fock.Momentum) :
     ‖momentumDirection j k‖ ≤ 1 := by
   simp only [momentumDirection, Complex.norm_real, Real.norm_eq_abs, abs_div,
     abs_of_nonneg (norm_nonneg k)]
@@ -39,11 +39,11 @@ theorem momentumDirection_norm_le (j : Fin 3) (k : Momentum) :
     simpa only [Real.norm_eq_abs] using PiLp.norm_apply_le k j
 
 /-- Pointwise vector tail coefficient. -/
-def tailVectorFunction (α : ℝ≥0) (R : ℝ) (j : Fin 3) (k : Momentum) : ℂ :=
+def tailVectorFunction (α : ℝ≥0) (R : ℝ) (j : Fin 3) (k : Fock.Momentum) : ℂ :=
   momentumDirection j k * (tailFormFactor α R k : ℂ)
 
 /-- The vector tail coefficient as an element of the one-phonon space. -/
-def tailVector (α : ℝ≥0) (R : ℝ) (hR : 0 < R) (j : Fin 3) : OneParticleSpace :=
+def tailVector (α : ℝ≥0) (R : ℝ) (hR : 0 < R) (j : Fin 3) : Fock.OneParticleSpace :=
   MathPhys.L2.boundedMultiplier (momentumDirection j) (momentumDirection_measurable j)
     (Filter.Eventually.of_forall (momentumDirection_norm_le j)) (tailL2 α R hR)
 
@@ -58,7 +58,7 @@ theorem tailVector_ae (α : ℝ≥0) (R : ℝ) (hR : 0 < R) (j : Fin 3) :
     tailL2_ae α R hR] with k hk ht
   exact hk.symm.trans (congrArg (momentumDirection j k * ·) ht)
 
-theorem tailVectorFunction_eq (α : ℝ≥0) (R : ℝ) (j : Fin 3) (k : Momentum) :
+theorem tailVectorFunction_eq (α : ℝ≥0) (R : ℝ) (j : Fin 3) (k : Fock.Momentum) :
     tailVectorFunction α R j k =
       if R < ‖k‖ then ((Real.sqrt (α : ℝ) * k j / ‖k‖ ^ 3 : ℝ) : ℂ) else 0 := by
   by_cases hk : R < ‖k‖
@@ -69,7 +69,7 @@ theorem tailVectorFunction_eq (α : ℝ≥0) (R : ℝ) (j : Fin 3) (k : Momentum
   · simp [tailVectorFunction, tailFormFactor, hk]
 
 /-- Contracting the vector tail with momentum recovers the high-momentum coefficient. -/
-theorem tailVector_momentum_sum (α : ℝ≥0) (R : ℝ) (hR : 0 < R) (k : Momentum) :
+theorem tailVector_momentum_sum (α : ℝ≥0) (R : ℝ) (hR : 0 < R) (k : Fock.Momentum) :
     (∑ j : Fin 3, (k j : ℂ) * tailVectorFunction α R j k) =
       (formFactor α k : ℂ) - (cutoffFormFactor α R k : ℂ) := by
   by_cases hk : R < ‖k‖
@@ -91,7 +91,7 @@ theorem tailVector_momentum_sum (α : ℝ≥0) (R : ℝ) (hR : 0 < R) (k : Momen
 
 theorem tailVector_norm_le (α : ℝ≥0) (R : ℝ) (hR : 0 < R) (j : Fin 3) :
     ‖tailVector α R hR j‖ ≤ ‖tailL2 α R hR‖ := by
-  let T : OneParticleSpace →L[ℂ] OneParticleSpace :=
+  let T : Fock.OneParticleSpace →L[ℂ] Fock.OneParticleSpace :=
     MathPhys.L2.boundedMultiplier (momentumDirection j) (momentumDirection_measurable j)
       (Filter.Eventually.of_forall (momentumDirection_norm_le j))
   have hT : ‖T‖ ≤ 1 := MathPhys.L2.boundedMultiplier_opNorm_le _ _ zero_le_one _

@@ -23,7 +23,7 @@ open scoped NNReal Topology
 namespace Froehlich.Gross
 
 /-- Dressing with a finite ultraviolet cutoff. -/
-def cutoffCoefficientL2 (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (Λ : ℝ) : OneParticleSpace :=
+def cutoffCoefficientL2 (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (Λ : ℝ) : Fock.OneParticleSpace :=
   MathPhys.L2.cutoff (closedBall 0 Λ) measurableSet_closedBall (coefficientL2 α K hK)
 
 theorem cutoffCoefficientL2_ae (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (Λ : ℝ) :
@@ -42,7 +42,7 @@ theorem cutoffCoefficientL2_tendsto (α : ℝ≥0) (K : ℝ) (hK : 0 < K) :
 
 /-- First momentum moment of the cutoff dressing. -/
 def cutoffMomentumCoefficient (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (Λ : ℝ)
-    (j : Fin 3) : OneParticleSpace :=
+    (j : Fin 3) : Fock.OneParticleSpace :=
   MathPhys.L2.cutoff (closedBall 0 Λ) measurableSet_closedBall (momentumCoefficient α K hK j)
 
 theorem cutoffMomentumCoefficient_ae (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (Λ : ℝ) (j : Fin 3) :
@@ -72,7 +72,7 @@ theorem singularCutoff_memLp (α : ℝ≥0) (K Λ : ℝ) :
   · simp [cutoffFormFactor, hk]
 
 /-- The finite second momentum moment as a genuine L² coefficient. -/
-def singularCutoffL2 (α : ℝ≥0) (K Λ : ℝ) : OneParticleSpace :=
+def singularCutoffL2 (α : ℝ≥0) (K Λ : ℝ) : Fock.OneParticleSpace :=
   (singularCutoff_memLp α K Λ).toLp _
 
 theorem singularCutoffL2_ae (α : ℝ≥0) (K Λ : ℝ) :

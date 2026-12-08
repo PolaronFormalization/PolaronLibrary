@@ -23,19 +23,19 @@ open scoped NNReal InnerProductSpace
 namespace Froehlich.Fiber.Gross
 
 /-- The explicit Gross operator sum, on the entire free operator domain. -/
-def dressingOperator (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Momentum) :
+def dressingOperator (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Fock.Momentum) :
     Fock.Space →ₗ.[ℂ] Fock.Space :=
   (freeHamiltonian P).perturb (dressingRestriction α K hK P)
 
-@[simp] theorem dressingOperator_domain (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Momentum) :
+@[simp] theorem dressingOperator_domain (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Fock.Momentum) :
     (dressingOperator α K hK P).domain = (freeHamiltonian P).domain := rfl
 
-@[simp] theorem dressingOperator_apply (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Momentum)
+@[simp] theorem dressingOperator_apply (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Fock.Momentum)
     (u : (freeHamiltonian P).domain) :
     dressingOperator α K hK P u = freeHamiltonian P u + dressingRestriction α K hK P u := rfl
 
 theorem dressingOperator_isSelfAdjoint (α : ℝ≥0) (K : ℝ) (hK : 0 < K)
-    (hsmall : dressingGraphError α K < 1 / 2) (P : Momentum) :
+    (hsmall : dressingGraphError α K < 1 / 2) (P : Fock.Momentum) :
     IsSelfAdjoint (dressingOperator α K hK P) := by
   apply (freeHamiltonian P).perturb_isSelfAdjoint (freeHamiltonian_isSelfAdjoint P)
     (dressingRestriction α K hK P) (dressingRestriction_symmetric α K hK P)
@@ -48,7 +48,7 @@ theorem dressingOperator_isSelfAdjoint (α : ℝ≥0) (K : ℝ) (hK : 0 < K)
 
 /-- The form-associated operator is exactly the explicit self-adjoint sum on the free domain. -/
 theorem closedDressing_associatedOperator (α : ℝ≥0) (K : ℝ) (hK : 0 < K)
-    (hsmall : dressingGraphError α K < 1 / 2) (P : Momentum)
+    (hsmall : dressingGraphError α K < 1 / 2) (P : Fock.Momentum)
     (hg : Fock.KineticEnergy.dressingSize (Froehlich.Gross.momentumCoefficient α K hK) ≤ 1 / 4) :
     ((kineticEnergy P).closedDressing (cutoffL2 α K) (Froehlich.Gross.momentumCoefficient α K hK)
       (Froehlich.Gross.energyShift α K) hg).associatedOperator = dressingOperator α K hK P := by
@@ -67,7 +67,7 @@ theorem closedDressing_associatedOperator (α : ℝ≥0) (K : ℝ) (hK : 0 < K)
     exact h
 
 theorem closedDressing_domain (α : ℝ≥0) (K : ℝ) (hK : 0 < K)
-    (hsmall : dressingGraphError α K < 1 / 2) (P : Momentum)
+    (hsmall : dressingGraphError α K < 1 / 2) (P : Fock.Momentum)
     (hg : Fock.KineticEnergy.dressingSize (Froehlich.Gross.momentumCoefficient α K hK) ≤ 1 / 4) :
     ((kineticEnergy P).closedDressing (cutoffL2 α K) (Froehlich.Gross.momentumCoefficient α K hK)
       (Froehlich.Gross.energyShift α K) hg).associatedOperator.domain = (freeHamiltonian P).domain := by

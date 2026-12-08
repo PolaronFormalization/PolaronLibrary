@@ -29,103 +29,98 @@ open scoped InnerProductSpace NNReal
 
 namespace Froehlich.Fiber
 
-/-- The literal kinetic-energy data in the common Fock coordinate carrier. -/
-def coordinateEnergy (P : Momentum) : Fock.KineticEnergy Fock.Space (Fin 3) := by
-  change Fock.KineticEnergy (EnergySpace P) (Fin 3)
-  exact kineticEnergy P
+@[simp] theorem kineticEnergy_embedding (P : Fock.Momentum) :
+    (kineticEnergy P).energy.embedding = energyEmbedding P := rfl
 
-/-- The same total form, written on a parameter-independent coordinate carrier. -/
-def coordinateForm (α : ℝ≥0) (P : Momentum) : MathPhys.CoerciveForm Fock.Space Fock.Space := by
-  change MathPhys.CoerciveForm (EnergySpace P) Fock.Space
-  exact form α P
-
-@[simp] theorem coordinateEnergy_embedding (P : Momentum) :
-    (coordinateEnergy P).energy.embedding = embeddingMap P := rfl
-
-@[simp] theorem coordinateEnergy_numberMap (P : Momentum) :
-    (coordinateEnergy P).numberMap = numberMap P := by
+@[simp] theorem kineticEnergy_numberMap (P : Fock.Momentum) :
+    (kineticEnergy P).numberMap = numberAction P := by
   apply ContinuousLinearMap.ext
   intro u
   exact numberInput_action P u
 
-@[simp] theorem coordinateForm_embedding (α : ℝ≥0) (P : Momentum) :
-    (coordinateForm α P).embedding = embeddingMap P := rfl
+theorem annihilationMap_continuous (f : Fock.OneParticleSpace) :
+    Continuous (Y := Fock.Space →L[ℂ] Fock.Space) (fun P => (kineticEnergy P).annihilationMap f) := by
+  apply Fock.KineticEnergy.continuous_annihilationMap (Q := Fock.Space) kineticEnergy _ f
+  exact numberAction_continuous.congr (fun P => (kineticEnergy_numberMap P).symm)
 
-@[simp] theorem coordinateForm_resolvent (α : ℝ≥0) (P : Momentum) :
-    (coordinateForm α P).resolvent = resolvent α P := rfl
+theorem creationMap_continuous (f : Fock.OneParticleSpace) :
+    Continuous (Y := Fock.Space →L[ℂ] Fock.Space) (fun P => (kineticEnergy P).creationMap f) := by
+  apply Fock.KineticEnergy.continuous_creationMap (Q := Fock.Space) kineticEnergy _ _ f
+  · simpa only [kineticEnergy_embedding] using energyEmbedding_continuous
+  · exact numberAction_continuous.congr (fun P => (kineticEnergy_numberMap P).symm)
 
-theorem annihilationMap_continuous (f : OneParticleSpace) :
-    Continuous (fun P => (coordinateEnergy P).annihilationMap f) := by
-  apply Fock.KineticEnergy.continuous_annihilationMap coordinateEnergy _ f
-  simpa only [coordinateEnergy_numberMap] using numberMap_continuous
-
-theorem creationMap_continuous (f : OneParticleSpace) :
-    Continuous (fun P => (coordinateEnergy P).creationMap f) := by
-  apply Fock.KineticEnergy.continuous_creationMap coordinateEnergy _ _ f
-  · simpa only [coordinateEnergy_embedding] using embeddingMap_continuous
-  · simpa only [coordinateEnergy_numberMap] using numberMap_continuous
-
-theorem skewMap_continuous (f : OneParticleSpace) :
-    Continuous (fun P => (coordinateEnergy P).skewMap f) :=
+theorem skewMap_continuous (f : Fock.OneParticleSpace) :
+    Continuous (Y := Fock.Space →L[ℂ] Fock.Space) (fun P => (kineticEnergy P).skewMap f) :=
   (creationMap_continuous f).sub (annihilationMap_continuous f)
 
 /-- The bounded energy-coordinate representative of the shifted interacting form. -/
-def shiftedOperator (α : ℝ≥0) (P : Momentum) : Fock.Space →L[ℂ] Fock.Space :=
+def shiftedOperator (α : ℝ≥0) (P : Fock.Momentum) : Fock.Space →L[ℂ] Fock.Space :=
+  let J : Fock.Space →L[ℂ] Fock.Space := energyEmbedding P
+  let D : Fin 3 → Fock.Space →L[ℂ] Fock.Space := kinetic P
+  let d : Fock.KineticEnergy Fock.Space (Fin 3) := kineticEnergy P
   ContinuousLinearMap.id ℂ Fock.Space +
-    (Interaction.remainder α : ℂ) • ((embeddingMap P).adjoint.comp (embeddingMap P)) +
-    MathPhys.Form.crossOperator (embeddingMap P)
-      ((coordinateEnergy P).annihilationMap (cutoffL2 α (Interaction.splitRadius α))) +
-    ∑ j : Fin 3, MathPhys.Form.crossOperator (momentumMap P j)
-      ((coordinateEnergy P).skewMap
+    (Interaction.remainder α : ℂ) • (J.adjoint.comp J) +
+    MathPhys.Form.crossOperator J
+      (d.annihilationMap (cutoffL2 α (Interaction.splitRadius α))) +
+    ∑ j : Fin 3, MathPhys.Form.crossOperator (D j)
+      (d.skewMap
         (tailVector α (Interaction.splitRadius α) (Interaction.splitRadius_pos α) j))
 
 theorem shiftedOperator_continuous (α : ℝ≥0) : Continuous (shiftedOperator α) := by
-  have hJ := embeddingMap_continuous
+  have hJ := energyEmbedding_continuous
   have hJJ := (ContinuousLinearMap.adjoint.continuous.comp hJ).clm_comp hJ
   have hlo := MathPhys.Form.continuous_crossOperator hJ
     (annihilationMap_continuous (cutoffL2 α (Interaction.splitRadius α)))
-  have hhi : Continuous (fun P => ∑ j : Fin 3,
-      MathPhys.Form.crossOperator (momentumMap P j)
-        ((coordinateEnergy P).skewMap
+  have hhi : Continuous (Y := Fock.Space →L[ℂ] Fock.Space) (fun P => ∑ j : Fin 3,
+      MathPhys.Form.crossOperator (kinetic P j)
+        ((kineticEnergy P).skewMap
           (tailVector α (Interaction.splitRadius α) (Interaction.splitRadius_pos α) j))) :=
     continuous_finsetSum _ (fun j _ => MathPhys.Form.continuous_crossOperator
-      (momentumMap_continuous j)
+      (kinetic_continuous j)
       (skewMap_continuous (tailVector α (Interaction.splitRadius α)
         (Interaction.splitRadius_pos α) j)))
   exact ((continuous_const.add (hJJ.const_smul (Interaction.remainder α : ℂ))).add hlo).add hhi
 
 /-- The representative is identified with the concrete singular fiber form. -/
-theorem shiftedOperator_pairing (α : ℝ≥0) (P : Momentum) (u v : Fock.Space) :
-    (coordinateForm α P).shifted u v = ⟪u, shiftedOperator α P v⟫_ℂ := by
+theorem shiftedOperator_pairing (α : ℝ≥0) (P : Fock.Momentum) (u v : Fock.Space) :
+    (form α P).shifted u v = ⟪u, shiftedOperator α P v⟫_ℂ := by
+  let J : Fock.Space →L[ℂ] Fock.Space := energyEmbedding P
+  let D : Fin 3 → Fock.Space →L[ℂ] Fock.Space := kinetic P
+  let d : Fock.KineticEnergy Fock.Space (Fin 3) := kineticEnergy P
   change (form α P).shifted ((energyCoordinates P).symm u) ((energyCoordinates P).symm v) = _
   rw [MathPhys.CoerciveForm.shifted_apply, form_apply, form_embedding, freeForm_apply]
   have hc : (form α P).shift = Interaction.remainder α + 1 := rfl
   rw [hc]
-  simp only [shiftedOperator, add_apply, smul_apply, sum_apply,
-    ContinuousLinearMap.id_apply, ContinuousLinearMap.comp_apply, inner_add_right,
-    inner_smul_right, inner_sum, ContinuousLinearMap.adjoint_inner_right,
-    MathPhys.Form.crossOperator_pairing]
-  simp only [interaction, Interaction.form, LinearMap.add_apply,
+  simp only [interaction_eq_splitForm, Interaction.form, LinearMap.add_apply,
     Fock.KineticEnergy.fieldForm, Fock.KineticEnergy.momentumForm,
     MathPhys.Form.crossSum, LinearMap.sum_apply]
-  change (⟪u, v⟫_ℂ - ⟪embeddingMap P u, embeddingMap P v⟫_ℂ) +
-      (MathPhys.Form.cross (embeddingMap P).toLinearMap
-        ((coordinateEnergy P).annihilationMap (cutoffL2 α (Interaction.splitRadius α))).toLinearMap u v +
-      ∑ j : Fin 3, MathPhys.Form.cross (momentumMap P j).toLinearMap
-        ((coordinateEnergy P).skewMap
+  change (⟪u, v⟫_ℂ - ⟪J u, J v⟫_ℂ) +
+      (MathPhys.Form.cross J.toLinearMap
+        (d.annihilationMap (cutoffL2 α (Interaction.splitRadius α))).toLinearMap u v +
+      ∑ j : Fin 3, MathPhys.Form.cross (D j).toLinearMap
+        (d.skewMap
           (tailVector α (Interaction.splitRadius α) (Interaction.splitRadius_pos α) j)).toLinearMap u v) +
-      ((Interaction.remainder α + 1 : ℝ) : ℂ) * ⟪embeddingMap P u, embeddingMap P v⟫_ℂ = _
-  rw [Complex.ofReal_add, Complex.ofReal_one]
+      ((Interaction.remainder α + 1 : ℝ) : ℂ) * ⟪J u, J v⟫_ℂ =
+    ⟪u, (ContinuousLinearMap.id ℂ Fock.Space +
+      (Interaction.remainder α : ℂ) • (J.adjoint.comp J) +
+      MathPhys.Form.crossOperator J (d.annihilationMap (cutoffL2 α (Interaction.splitRadius α))) +
+      ∑ j : Fin 3, MathPhys.Form.crossOperator (D j)
+        (d.skewMap (tailVector α (Interaction.splitRadius α) (Interaction.splitRadius_pos α) j))) v⟫_ℂ
+  simp only [add_apply, smul_apply, sum_apply, ContinuousLinearMap.id_apply,
+    ContinuousLinearMap.comp_apply, inner_add_right, inner_smul_right, inner_sum,
+    ContinuousLinearMap.adjoint_inner_right, MathPhys.Form.crossOperator_pairing,
+    Complex.ofReal_add, Complex.ofReal_one]
   ring
 
 /-- The actual fiber resolvent is continuous in total momentum in operator norm. -/
 theorem resolvent_continuous (α : ℝ≥0) : Continuous (resolvent α) := by
-  have h := MathPhys.CoerciveForm.continuous_resolvent_of_operator (coordinateForm α)
-    (by simpa only [coordinateForm_embedding] using embeddingMap_continuous)
+  let q : Fock.Momentum → MathPhys.CoerciveForm Fock.Space Fock.Space := form α
+  have hJ : Continuous (fun P => (q P).embedding) :=
+    energyEmbedding_continuous.congr (fun P => (form_embedding α P).symm)
+  exact MathPhys.CoerciveForm.continuous_resolvent_of_operator q hJ
     (shiftedOperator α) (shiftedOperator_continuous α) (shiftedOperator_pairing α)
-  simpa only [coordinateForm_resolvent] using h
 
-theorem resolvent_norm_le (α : ℝ≥0) (P : Momentum) : ‖resolvent α P‖ ≤ 2 := by
+theorem resolvent_norm_le (α : ℝ≥0) (P : Fock.Momentum) : ‖resolvent α P‖ ≤ 2 := by
   have hj : ‖(form α P).embedding‖ ≤ 1 := by
     rw [form_embedding]
     apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
@@ -139,14 +134,14 @@ theorem resolvent_norm_le (α : ℝ≥0) (P : Momentum) : ‖resolvent α P‖ �
   exact h
 
 /-- The bounded measurable resolvent field used to construct the full Hamiltonian. -/
-def resolventField (α : ℝ≥0) : MathPhys.OperatorField (volume : Measure Momentum) Fock.Space Fock.Space where
+def resolventField (α : ℝ≥0) : MathPhys.OperatorField (volume : Measure Fock.Momentum) Fock.Space Fock.Space where
   operator := resolvent α
   measurable := (resolvent_continuous α).stronglyMeasurable.aestronglyMeasurable
   bound := 2
   bound_nonneg := by norm_num
   norm_le := Filter.Eventually.of_forall (resolvent_norm_le α)
 
-@[simp] theorem resolventField_apply (α : ℝ≥0) (P : Momentum) :
+@[simp] theorem resolventField_apply (α : ℝ≥0) (P : Fock.Momentum) :
     resolventField α P = resolvent α P := rfl
 
 end Froehlich.Fiber

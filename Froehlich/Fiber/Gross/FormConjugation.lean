@@ -23,7 +23,7 @@ open scoped NNReal Topology InnerProductSpace
 
 namespace Froehlich.Fiber.Gross
 
-theorem interaction_weyl (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Momentum)
+theorem interaction_weyl (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Fock.Momentum)
     (u v : EnergySpace P) :
     interaction α P (energyEquiv α K hK P u) (energyEquiv α K hK P v) =
       interaction α P u v +
@@ -54,7 +54,7 @@ theorem interaction_weyl (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Momentum)
   exact tendsto_nhds_unique hin hout
 
 /-- The whole physical form is transformed into the explicit dressed form. -/
-theorem form_weyl (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Momentum) (u v : EnergySpace P) :
+theorem form_weyl (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Fock.Momentum) (u v : EnergySpace P) :
     (Froehlich.Fiber.form α P).form (energyEquiv α K hK P u) (energyEquiv α K hK P v) =
       (kineticEnergy P).dressingForm (cutoffL2 α K)
         (Froehlich.Gross.momentumCoefficient α K hK) (Froehlich.Gross.energyShift α K) u v := by

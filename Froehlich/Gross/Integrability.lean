@@ -21,20 +21,20 @@ open scoped NNReal
 
 namespace Froehlich.Gross
 
-def radialFactor (k : Momentum) : ℂ := -(‖k‖ / (1 + ‖k‖ ^ 2) : ℝ)
+def radialFactor (k : Fock.Momentum) : ℂ := -(‖k‖ / (1 + ‖k‖ ^ 2) : ℝ)
 
 theorem radialFactor_measurable : Measurable radialFactor := by
   unfold radialFactor
   fun_prop
 
-theorem radialFactor_bound (k : Momentum) : ‖radialFactor k‖ ≤ 1 := by
+theorem radialFactor_bound (k : Fock.Momentum) : ‖radialFactor k‖ ≤ 1 := by
   have hd : 0 < 1 + ‖k‖ ^ 2 := by positivity
   simp only [radialFactor, norm_neg, Complex.norm_real, Real.norm_eq_abs,
     abs_div, abs_of_nonneg (norm_nonneg k), abs_of_pos hd]
   apply (div_le_one hd).mpr
   nlinarith [sq_nonneg (‖k‖ - 1 / 2)]
 
-theorem coefficient_factorization (α : ℝ≥0) (K : ℝ) (k : Momentum) :
+theorem coefficient_factorization (α : ℝ≥0) (K : ℝ) (k : Fock.Momentum) :
     (coefficient α K k : ℂ) = radialFactor k * (tailFormFactor α K k : ℂ) := by
   by_cases hk : K < ‖k‖
   · simp only [coefficient, tailFormFactor, ite_eq_left hk, radialFactor, formFactor,
@@ -45,7 +45,7 @@ theorem coefficient_factorization (α : ℝ≥0) (K : ℝ) (k : Momentum) :
     · field_simp [hz]
   · simp [coefficient, tailFormFactor, hk]
 
-theorem coefficient_abs_le_tail (α : ℝ≥0) (K : ℝ) (k : Momentum) :
+theorem coefficient_abs_le_tail (α : ℝ≥0) (K : ℝ) (k : Fock.Momentum) :
     |coefficient α K k| ≤ tailFormFactor α K k := by
   have h := mul_le_mul_of_nonneg_right (radialFactor_bound k)
     (norm_nonneg (tailFormFactor α K k : ℂ))
@@ -54,7 +54,7 @@ theorem coefficient_abs_le_tail (α : ℝ≥0) (K : ℝ) (k : Momentum) :
     abs_of_nonneg (tailFormFactor_nonneg α K k)] using h
 
 /-- The infinite-cutoff Gross dressing coefficient as an actual L² vector. -/
-def coefficientL2 (α : ℝ≥0) (K : ℝ) (hK : 0 < K) : OneParticleSpace :=
+def coefficientL2 (α : ℝ≥0) (K : ℝ) (hK : 0 < K) : Fock.OneParticleSpace :=
   MathPhys.L2.boundedMultiplier radialFactor radialFactor_measurable
     (Filter.Eventually.of_forall radialFactor_bound) (tailL2 α K hK)
 
@@ -72,7 +72,7 @@ theorem coefficient_memLp (α : ℝ≥0) (K : ℝ) (hK : 0 < K) :
 
 theorem coefficientL2_norm_le (α : ℝ≥0) (K : ℝ) (hK : 0 < K) :
     ‖coefficientL2 α K hK‖ ≤ ‖tailL2 α K hK‖ := by
-  let T : OneParticleSpace →L[ℂ] OneParticleSpace :=
+  let T : Fock.OneParticleSpace →L[ℂ] Fock.OneParticleSpace :=
     MathPhys.L2.boundedMultiplier radialFactor radialFactor_measurable
       (Filter.Eventually.of_forall radialFactor_bound)
   have hb : ‖T‖ ≤ 1 := MathPhys.L2.boundedMultiplier_opNorm_le _ _ zero_le_one _

@@ -4,6 +4,7 @@ import Lean
 # Exhaustive axiom audit
 
 Run with `lake env lean --run verification/Axioms.lean` from the project root.
+An optional output path receives a machine-readable report on success.
 The release check in `scripts/check.sh` builds all current sources first;
 running this program alone audits the existing compiled objects.
 Every source module in `MathPhys` and `Froehlich` is imported with its private
@@ -76,7 +77,7 @@ private def check (modules : Array Name) : CoreM Nat := do
 
 /-- Loading Lean's environment extensions executes trusted compiler initializers.
 This IO entry point is not imported by the mathematical libraries. -/
-unsafe def run : IO Unit := do
+unsafe def run (output : Option FilePath) : IO Unit := do
   let modules ← sourceModules
   initSearchPath (← findSysroot)
   enableInitializersExecution
@@ -87,14 +88,25 @@ unsafe def run : IO Unit := do
     fileMap := FileMap.ofString ""
     options := ({} : Options).set `maxRecDepth (10000 : Nat) }
   let count ← (check modules).toIO' context { env }
+  if let some path := output then
+    IO.FS.writeFile path <| (Json.mkObj [
+      ("status", toJson ("passed" : String)),
+      ("declarations", toJson count),
+      ("source_modules", toJson modules.size),
+      ("modules", toJson (modules.map Name.toString)),
+      ("allowed_axioms", toJson (allowed.map Name.toString))]).pretty ++ "\n"
   IO.println s!"Axiom audit passed: {count} declarations in {modules.size} source modules."
   IO.println "Allowed axioms: propext, Classical.choice, Quot.sound."
 
 end AxiomAudit
 
-unsafe def main : IO UInt32 := do
+unsafe def main (args : List String) : IO UInt32 := do
   try
-    AxiomAudit.run
+    let output ← match args with
+      | [] => pure none
+      | [path] => pure (some (System.FilePath.mk path))
+      | _ => throw <| IO.userError "Usage: Axioms.lean [report.json]"
+    AxiomAudit.run output
     return 0
   catch error =>
     IO.eprintln s!"Axiom audit failed: {error}"

@@ -26,39 +26,39 @@ open scoped InnerProductSpace Topology
 namespace Froehlich.Fiber
 
 /-- The reciprocal of the free energy weight. -/
-def reciprocalWeight (P : Momentum) (n : ℕ) (k : Fock.Configuration n) : ℂ :=
+def reciprocalWeight (P : Fock.Momentum) (n : ℕ) (k : Fock.Configuration n) : ℂ :=
   (((energyWeight P n k)⁻¹ : ℝ) : ℂ)
 
-theorem reciprocalWeight_measurable (P : Momentum) (n : ℕ) :
+theorem reciprocalWeight_measurable (P : Fock.Momentum) (n : ℕ) :
     Measurable (reciprocalWeight P n) :=
   Complex.continuous_ofReal.measurable.comp (energyWeight_measurable P n).inv
 
-theorem reciprocalWeight_bound (P : Momentum) (n : ℕ) (k : Fock.Configuration n) :
+theorem reciprocalWeight_bound (P : Fock.Momentum) (n : ℕ) (k : Fock.Configuration n) :
     ‖reciprocalWeight P n k‖ ≤ 1 := by
   rw [reciprocalWeight, Complex.norm_real, Real.norm_eq_abs,
     abs_of_nonneg (inv_nonneg.mpr (zero_le_one.trans (one_le_energyWeight P n k)))]
   exact inv_le_one_of_one_le₀ (one_le_energyWeight P n k)
 
-theorem reciprocalWeight_permutation (P : Momentum) (n : ℕ) (τ : Equiv.Perm (Fin n))
+theorem reciprocalWeight_permutation (P : Fock.Momentum) (n : ℕ) (τ : Equiv.Perm (Fin n))
     (k : Fock.Configuration n) :
     reciprocalWeight P n (fun i => k (τ i)) = reciprocalWeight P n k := by
   simp only [reciprocalWeight, energyWeight_permutation]
 
 /-- The reciprocal energy multiplier on one particle sector. -/
-def sectorEnergyEmbedding (P : Momentum) (n : ℕ) : Fock.Sector n →L[ℂ] Fock.Sector n :=
+def sectorEnergyEmbedding (P : Fock.Momentum) (n : ℕ) : Fock.Sector n →L[ℂ] Fock.Sector n :=
   Fock.sectorMultiplier n (reciprocalWeight P n) (reciprocalWeight_measurable P n)
     (reciprocalWeight_permutation P n) (reciprocalWeight_bound P n)
 
-theorem sectorEnergyEmbedding_norm (P : Momentum) (n : ℕ) :
+theorem sectorEnergyEmbedding_norm (P : Fock.Momentum) (n : ℕ) :
     ‖sectorEnergyEmbedding P n‖ ≤ 1 :=
   Fock.sectorMultiplier_opNorm_le n _ _ _ zero_le_one _
 
-theorem sectorEnergyEmbedding_ae (P : Momentum) (n : ℕ) (u : Fock.Sector n) :
+theorem sectorEnergyEmbedding_ae (P : Fock.Momentum) (n : ℕ) (u : Fock.Sector n) :
     (fun k => reciprocalWeight P n k • Fock.sectorEmbedding n u k) =ᵐ[Fock.sectorMeasure n]
       Fock.sectorEmbedding n (sectorEnergyEmbedding P n u) :=
   Fock.sectorMultiplier_ae n _ _ _ _ u
 
-theorem sectorEnergyEmbedding_weighted_ae (P : Momentum) (n : ℕ) (u : Fock.Sector n) :
+theorem sectorEnergyEmbedding_weighted_ae (P : Fock.Momentum) (n : ℕ) (u : Fock.Sector n) :
     (fun k => (energyWeight P n k : ℂ) •
       Fock.sectorEmbedding n (sectorEnergyEmbedding P n u) k) =ᵐ[Fock.sectorMeasure n]
       Fock.sectorEmbedding n u := by
@@ -67,7 +67,7 @@ theorem sectorEnergyEmbedding_weighted_ae (P : Momentum) (n : ℕ) (u : Fock.Sec
   have hn : energyWeight P n k ≠ 0 := ne_of_gt (zero_lt_one.trans_le (one_le_energyWeight P n k))
   simp [reciprocalWeight, hn]
 
-theorem sectorEnergyEmbedding_injective (P : Momentum) (n : ℕ) :
+theorem sectorEnergyEmbedding_injective (P : Fock.Momentum) (n : ℕ) :
     Function.Injective (sectorEnergyEmbedding P n) := by
   intro u v huv
   apply (Fock.sectorEmbedding n).injective
@@ -76,11 +76,11 @@ theorem sectorEnergyEmbedding_injective (P : Momentum) (n : ℕ) :
     sectorEnergyEmbedding_weighted_ae P n v] with k hu hv
   rw [← hu, ← hv, huv]
 
-theorem energyWeight_invariant (P : Momentum) (n : ℕ) :
+theorem energyWeight_invariant (P : Fock.Momentum) (n : ℕ) :
     MathPhys.L2.MultiplierInvariant (Fock.symmetricSector n) (energyWeight_measurable P n) :=
   Fock.symmetricWeight_invariant n (energyWeight_measurable P n) (energyWeight_permutation P n)
 
-theorem sectorEnergyEmbedding_dense (P : Momentum) (n : ℕ) :
+theorem sectorEnergyEmbedding_dense (P : Fock.Momentum) (n : ℕ) :
     DenseRange (sectorEnergyEmbedding P n) := by
   cases n with
   | zero =>
@@ -107,29 +107,29 @@ theorem sectorEnergyEmbedding_dense (P : Momentum) (n : ℕ) :
     exact (energyWeight_invariant P (n + 1)).reciprocal_dense (one_le_energyWeight P (n + 1))
 
 /-- Complete normalized energy coordinates; the ambient norm is used only after embedding. -/
-def EnergySpace (_P : Momentum) : Type := Fock.Space
+def EnergySpace (_P : Fock.Momentum) : Type := Fock.Space
 
-instance (P : Momentum) : NormedAddCommGroup (EnergySpace P) :=
+instance (P : Fock.Momentum) : NormedAddCommGroup (EnergySpace P) :=
   inferInstanceAs (NormedAddCommGroup Fock.Space)
 
-instance (P : Momentum) : InnerProductSpace ℂ (EnergySpace P) :=
+instance (P : Fock.Momentum) : InnerProductSpace ℂ (EnergySpace P) :=
   inferInstanceAs (InnerProductSpace ℂ Fock.Space)
 
-instance (P : Momentum) : CompleteSpace (EnergySpace P) :=
+instance (P : Fock.Momentum) : CompleteSpace (EnergySpace P) :=
   inferInstanceAs (CompleteSpace Fock.Space)
 
-def energyCoordinates (P : Momentum) : EnergySpace P ≃ₗᵢ[ℂ] Fock.Space :=
+def energyCoordinates (P : Fock.Momentum) : EnergySpace P ≃ₗᵢ[ℂ] Fock.Space :=
   LinearIsometryEquiv.refl ℂ Fock.Space
 
 /-- The physical inclusion of the complete energy domain. -/
-def energyEmbedding (P : Momentum) : EnergySpace P →L[ℂ] Fock.Space :=
+def energyEmbedding (P : Fock.Momentum) : EnergySpace P →L[ℂ] Fock.Space :=
   (lp.diagonalMap (sectorEnergyEmbedding P) zero_le_one (sectorEnergyEmbedding_norm P)).comp
     (energyCoordinates P).toLinearIsometry.toContinuousLinearMap
 
-@[simp] theorem energyEmbedding_apply (P : Momentum) (u : EnergySpace P) (n : ℕ) :
+@[simp] theorem energyEmbedding_apply (P : Fock.Momentum) (u : EnergySpace P) (n : ℕ) :
     energyEmbedding P u n = sectorEnergyEmbedding P n (energyCoordinates P u n) := rfl
 
-theorem energyEmbedding_norm_le (P : Momentum) (u : EnergySpace P) :
+theorem energyEmbedding_norm_le (P : Fock.Momentum) (u : EnergySpace P) :
     ‖energyEmbedding P u‖ ≤ ‖u‖ := by
   have h := lp.diagonalMap_norm_le (sectorEnergyEmbedding P) zero_le_one
     (sectorEnergyEmbedding_norm P) (energyCoordinates P u)
@@ -137,11 +137,11 @@ theorem energyEmbedding_norm_le (P : Momentum) (u : EnergySpace P) :
     (sectorEnergyEmbedding_norm P) (energyCoordinates P u)‖ ≤ ‖u‖
   exact h.trans_eq ((one_mul _).trans ((energyCoordinates P).norm_map u))
 
-theorem energyEmbedding_injective (P : Momentum) : Function.Injective (energyEmbedding P) :=
+theorem energyEmbedding_injective (P : Fock.Momentum) : Function.Injective (energyEmbedding P) :=
   (lp.diagonalMap_injective _ zero_le_one (sectorEnergyEmbedding_norm P)
     (sectorEnergyEmbedding_injective P)).comp (energyCoordinates P).injective
 
-theorem energyEmbedding_dense (P : Momentum) : DenseRange (energyEmbedding P) := by
+theorem energyEmbedding_dense (P : Fock.Momentum) : DenseRange (energyEmbedding P) := by
   intro u
   have hd := lp.diagonalMap_denseRange _ zero_le_one (sectorEnergyEmbedding_norm P)
     (sectorEnergyEmbedding_dense P)
@@ -158,17 +158,17 @@ theorem energyEmbedding_dense (P : Momentum) : DenseRange (energyEmbedding P) :=
   exact hd u
 
 /-- The free fiber form, with its complete energy norm. -/
-def freeForm (P : Momentum) : MathPhys.Form (EnergySpace P) :=
+def freeForm (P : Fock.Momentum) : MathPhys.Form (EnergySpace P) :=
   innerₛₗ ℂ - MathPhys.Form.pullbackInner (energyEmbedding P)
 
-@[simp] theorem freeForm_apply (P : Momentum) (u v : EnergySpace P) :
+@[simp] theorem freeForm_apply (P : Fock.Momentum) (u v : EnergySpace P) :
     freeForm P u v = ⟪u, v⟫_ℂ - ⟪energyEmbedding P u, energyEmbedding P v⟫_ℂ := rfl
 
-theorem freeForm_hermitian (P : Momentum) : (freeForm P).IsHermitian := by
+theorem freeForm_hermitian (P : Fock.Momentum) : (freeForm P).IsHermitian := by
   intro u v
   simp only [freeForm_apply, star_sub, Complex.star_def, inner_conj_symm]
 
-theorem freeForm_diagonal (P : Momentum) (u : EnergySpace P) :
+theorem freeForm_diagonal (P : Fock.Momentum) (u : EnergySpace P) :
     (freeForm P).diagonal u = ‖u‖ ^ 2 - ‖energyEmbedding P u‖ ^ 2 := by
   change (freeForm P u u).re = _
   rw [freeForm_apply, Complex.sub_re]
@@ -179,7 +179,7 @@ theorem freeForm_diagonal (P : Momentum) (u : EnergySpace P) :
   rw [← hu, ← hj]
 
 /-- The actual closed nonnegative free form at momentum `P`. -/
-def freeEnergyForm (P : Momentum) : MathPhys.EnergyForm (EnergySpace P) Fock.Space where
+def freeEnergyForm (P : Fock.Momentum) : MathPhys.EnergyForm (EnergySpace P) Fock.Space where
   embedding := energyEmbedding P
   embedding_injective := energyEmbedding_injective P
   embedding_dense := energyEmbedding_dense P

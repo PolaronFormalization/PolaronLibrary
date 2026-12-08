@@ -1,15 +1,14 @@
 module
 
-public import Froehlich.Full.Gross.FormConjugation
+public import Froehlich.Full.Fourier
+public import Froehlich.Full.Position.Gross.Hamiltonian
 
 /-!
-# The full Gross Hamiltonian and its exact operator domain
+# Gross transformation in electron momentum
 
-The explicit physical dressed form defines a self-adjoint operator on
-precisely `D(p²+N)`. Its equality with the Gross conjugate of the independently
-defined physical Fröhlich Hamiltonian identifies the entire interacting
-domain. The auxiliary cutoff is chosen by proved uniform estimates, so
-the public operator and domain statements require only the coupling.
+Fourier conjugation transfers the existing physical Gross unitary and
+explicit dressed operator. The conjugation and exact free-domain theorem
+are then statements about the canonical cutoff-limit momentum Hamiltonian.
 -/
 
 @[expose] public section
@@ -21,81 +20,86 @@ open scoped NNReal
 
 namespace Froehlich.Full.Gross
 
-/-- The physical Gross unitary at the same admissible cutoff as every fiber. -/
-def transform (α : ℝ≥0) : ParticleField.Space ≃ₗᵢ[ℂ] ParticleField.Space :=
-  unitary α (Fiber.Gross.cutoff α) (Fiber.Gross.cutoff_pos α)
+open ParticleField (Space EnergySpace)
+open ParticleField.Momentum
 
-/-- The operator associated with the explicit dressed physical form. -/
-def hamiltonian (α : ℝ≥0) : ParticleField.Space →ₗ.[ℂ] ParticleField.Space :=
-  (form α).associatedOperator
+/-- Fock.Momentum realization of the physical Gross unitary. -/
+def transform (α : ℝ≥0) : Space ≃ₗᵢ[ℂ] Space :=
+  ((MathPhys.L2.physicalFourier Fock.Momentum Fock.Space).symm.trans (Froehlich.Full.Position.Gross.transform α)).trans (MathPhys.L2.physicalFourier Fock.Momentum Fock.Space)
 
-/-- LLP identifies the literal physical Gross transform with the constant fiber transform. -/
-theorem llp_transform (α : ℝ≥0) (u : ParticleField.Space) :
-    ParticleField.llp (transform α u) =
-      (Fiber.Gross.transform α : Fock.Space →L[ℂ] Fock.Space).compLp (ParticleField.llp u) :=
-  llp_unitary α (Fiber.Gross.cutoff α) (Fiber.Gross.cutoff_pos α) u
+/-- Fock.Momentum realization of the explicit dressed Hamiltonian. -/
+def hamiltonian (α : ℝ≥0) : Space →ₗ.[ℂ] Space :=
+  (Froehlich.Full.Position.Gross.hamiltonian α).unitaryConj (MathPhys.L2.physicalFourier Fock.Momentum Fock.Space)
 
 theorem hamiltonian_isSelfAdjoint (α : ℝ≥0) : IsSelfAdjoint (hamiltonian α) :=
-  (form α).associatedOperator_isSelfAdjoint
+  LinearPMap.unitaryConj_isSelfAdjoint _ (MathPhys.L2.physicalFourier Fock.Momentum Fock.Space)
+    (Position.Gross.hamiltonian_isSelfAdjoint α)
 
-/-- The dressed Hamiltonian acts on the complete free operator domain. -/
+theorem hamiltonian_isClosed (α : ℝ≥0) : (hamiltonian α).IsClosed :=
+  (hamiltonian_isSelfAdjoint α).isClosed
+
 theorem hamiltonian_domain (α : ℝ≥0) :
-    (hamiltonian α).domain = ParticleField.freeHamiltonian.domain := form_domain α
+    (hamiltonian α).domain = freeHamiltonian.domain := by
+  rw [hamiltonian, freeHamiltonian_eq_fourier, LinearPMap.unitaryConj_domain,
+    LinearPMap.unitaryConj_domain, Froehlich.Full.Position.Gross.hamiltonian_domain]
 
-/-- The physical action is the integrated explicit perturbation in LLP coordinates. -/
-theorem hamiltonian_eq_sum (α : ℝ≥0) :
-    hamiltonian α = (dressingOperator α).unitaryConj ParticleField.llp.symm :=
-  form_operator_eq_sum α
-
-/-- The full dressed Hamiltonian decomposes into the actual dressed fiber operators. -/
-theorem llp_hamiltonian (α : ℝ≥0) :
-    (hamiltonian α).unitaryConj ParticleField.llp = (fiberForm α).associatedOperator := by
-  rw [hamiltonian, form_associatedOperator]
-  exact LinearPMap.unitaryConj_symm _ ParticleField.llp.symm
-
-/-- The independent physical Hamiltonian equals its explicit Gross representation. -/
+/-- The Gross unitary conjugates the full operator to the dressed operator. -/
 theorem transform_hamiltonian (α : ℝ≥0) :
     (Froehlich.Full.hamiltonian α).unitaryConj (transform α) = hamiltonian α := by
-  apply MathPhys.CoerciveForm.associatedOperator_unitaryConj_eq
-    (Froehlich.Full.form α) (form α)
-    (energyEquiv α (Fiber.Gross.cutoff α) (Fiber.Gross.cutoff_pos α)).symm.toLinearEquiv
-  · intro u
-    rw [form_embedding, Froehlich.Full.form_embedding]
-    exact energyEquiv_symm_embedding α (Fiber.Gross.cutoff α) (Fiber.Gross.cutoff_pos α) u
-  · intro u v
-    have h := form_weyl α
-      ((energyEquiv α (Fiber.Gross.cutoff α) (Fiber.Gross.cutoff_pos α)).symm u)
-      ((energyEquiv α (Fiber.Gross.cutoff α) (Fiber.Gross.cutoff_pos α)).symm v)
-    rw [ContinuousLinearEquiv.apply_symm_apply, ContinuousLinearEquiv.apply_symm_apply] at h
-    exact h.symm
+  apply LinearPMap.eq_of_eq_graph
+  apply Submodule.ext
+  rintro ⟨u, v⟩
+  rw [Froehlich.Full.hamiltonian_eq_fourier, LinearPMap.unitaryConj_graph_iff,
+    LinearPMap.unitaryConj_graph_iff, hamiltonian, LinearPMap.unitaryConj_graph_iff,
+    ← Froehlich.Full.Position.Gross.transform_hamiltonian, LinearPMap.unitaryConj_graph_iff]
+  have h (x : Space) : (MathPhys.L2.physicalFourier Fock.Momentum Fock.Space).symm ((transform α).symm x) =
+      (Froehlich.Full.Position.Gross.transform α).symm ((MathPhys.L2.physicalFourier Fock.Momentum Fock.Space).symm x) := by
+    change (MathPhys.L2.physicalFourier Fock.Momentum Fock.Space).symm ((MathPhys.L2.physicalFourier Fock.Momentum Fock.Space) ((Froehlich.Full.Position.Gross.transform α).symm
+      ((MathPhys.L2.physicalFourier Fock.Momentum Fock.Space).symm x))) = _
+    exact (MathPhys.L2.physicalFourier Fock.Momentum Fock.Space).symm_apply_apply _
+  rw [h, h]
 
-/-- The full interacting domain is exactly the inverse Gross image of the free domain. -/
+/-- Exact interacting domain in electron momentum. -/
+theorem mem_domain_iff (α : ℝ≥0) (u : Space) :
+    u ∈ (Froehlich.Full.hamiltonian α).domain ↔
+      transform α u ∈ freeHamiltonian.domain := by
+  rw [Froehlich.Full.hamiltonian_eq_fourier, freeHamiltonian_eq_fourier]
+  change (MathPhys.L2.physicalFourier Fock.Momentum Fock.Space).symm u ∈ (Froehlich.Full.Position.hamiltonian α).domain ↔
+    (MathPhys.L2.physicalFourier Fock.Momentum Fock.Space).symm (transform α u) ∈ ParticleField.freeHamiltonian.domain
+  rw [Froehlich.Full.Position.Gross.mem_domain_iff]
+  change Froehlich.Full.Position.Gross.transform α ((MathPhys.L2.physicalFourier Fock.Momentum Fock.Space).symm u) ∈
+      ParticleField.freeHamiltonian.domain ↔
+    (MathPhys.L2.physicalFourier Fock.Momentum Fock.Space).symm ((MathPhys.L2.physicalFourier Fock.Momentum Fock.Space) (Froehlich.Full.Position.Gross.transform α ((MathPhys.L2.physicalFourier Fock.Momentum Fock.Space).symm u))) ∈
+      ParticleField.freeHamiltonian.domain
+  rw [(MathPhys.L2.physicalFourier Fock.Momentum Fock.Space).symm_apply_apply]
+
+/-- The full interacting domain is the inverse Gross image of the free domain. -/
 theorem domain_eq (α : ℝ≥0) :
     (Froehlich.Full.hamiltonian α).domain =
-      ParticleField.freeHamiltonian.domain.map (transform α).symm.toLinearMap := by
-  have h := congrArg (fun A : ParticleField.Space →ₗ.[ℂ] ParticleField.Space =>
+      freeHamiltonian.domain.map (transform α).symm.toLinearMap := by
+  have h := congrArg (fun A : Space →ₗ.[ℂ] Space =>
     (A.unitaryConj (transform α).symm).domain) (transform_hamiltonian α)
-  simpa only [LinearPMap.unitaryConj_symm, LinearPMap.unitaryConj_domain, hamiltonian_domain] using h
+  simpa only [LinearPMap.unitaryConj_symm, LinearPMap.unitaryConj_domain,
+    hamiltonian_domain] using h
 
-/-- Membership is the free graph condition after applying the literal physical Gross unitary. -/
-theorem mem_domain_iff (α : ℝ≥0) (u : ParticleField.Space) :
-    u ∈ (Froehlich.Full.hamiltonian α).domain ↔
-      transform α u ∈ ParticleField.freeHamiltonian.domain := by
-  rw [domain_eq]
-  constructor
-  · rintro ⟨v, hv, rfl⟩
-    change transform α ((transform α).symm v) ∈ ParticleField.freeHamiltonian.domain
-    rw [LinearIsometryEquiv.apply_symm_apply]
-    exact hv
-  · intro h
-    exact ⟨transform α u, h, (transform α).symm_apply_apply u⟩
-
-/-- The dressed full graph is exactly the square-integrable family of dressed fiber graphs. -/
-theorem hamiltonian_graph_iff (α : ℝ≥0) (u v : ParticleField.Space) :
+/-- The complete dressed graph decomposes into the explicit dressed fiber graphs. -/
+theorem hamiltonian_graph_iff (α : ℝ≥0) (u v : Space) :
     (u, v) ∈ (hamiltonian α).graph ↔
-      ∀ᵐ P ∂volume, ((ParticleField.llp u) P, (ParticleField.llp v) P) ∈
-        (Fiber.Gross.hamiltonian α P).graph := by
-  rw [hamiltonian, form_associatedOperator, LinearPMap.unitaryConj_graph_iff]
-  exact fiberForm_graph_iff α _ _
+      ∀ᵐ P ∂volume,
+        ((ParticleField.momentumShift u) P, (ParticleField.momentumShift v) P) ∈
+          (Fiber.Gross.hamiltonian α P).graph := by
+  rw [hamiltonian, LinearPMap.unitaryConj_graph_iff,
+    Position.Gross.hamiltonian_graph_iff]
+  simp only [ParticleField.llp_fourier_symm]
+
+/-- The literal momentum shear sends the Gross unitary to its fiber action. -/
+theorem transform_shift (α : ℝ≥0) (u : Space) :
+    ParticleField.momentumShift (transform α u) =
+      (Fiber.Gross.transform α : Fock.Space →L[ℂ] Fock.Space).compLp
+        (ParticleField.momentumShift u) := by
+  change ParticleField.llp ((MathPhys.L2.physicalFourier Fock.Momentum Fock.Space).symm
+    ((MathPhys.L2.physicalFourier Fock.Momentum Fock.Space) (Position.Gross.transform α ((MathPhys.L2.physicalFourier Fock.Momentum Fock.Space).symm u)))) = _
+  rw [(MathPhys.L2.physicalFourier Fock.Momentum Fock.Space).symm_apply_apply, Position.Gross.llp_transform]
+  rfl
 
 end Froehlich.Full.Gross

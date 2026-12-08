@@ -21,30 +21,23 @@ open scoped InnerProductSpace
 
 namespace Fock.FieldClosure
 
-/-- A particle truncation of an arbitrary vector in the actual number-root domain. -/
-def cutoffInput (R : ℕ) (u : Space) : NumberRoot :=
-  numberRootInput (cutoffNumberInput R u)
-
-@[simp] theorem cutoffInput_coe (R : ℕ) (u : Space) :
-    (cutoffInput R u : Space) = cutoff R u := numberRootInput_coe _
-
 /-- Only the creation output in sector `R+1` lies outside the particle cutoff. -/
 theorem boundary (f : OneParticleSpace) (R : ℕ) (u : Space) :
-    field f (cutoffInput R u) - cutoff R (field f (cutoffInput R u)) =
+    field f (cutoffRoot R u) - cutoff R (field f (cutoffRoot R u)) =
       lp.single 2 (R+1) (creationSector f R (u R)) := by
   apply lp.ext
   funext n
-  change field f (cutoffInput R u) n - cutoff R (field f (cutoffInput R u)) n = _
+  change field f (cutoffRoot R u) n - cutoff R (field f (cutoffRoot R u)) n = _
   rw [cutoff_apply]
   by_cases hn : n ≤ R
   · rw [ite_eq_left hn,sub_self,lp.single_apply_ne _ _ _ (by omega)]
   · rw [ite_eq_right hn,sub_zero,field_apply]
-    change creationOnRoot f (cutoffInput R u) n + annihilationOnRoot f (cutoffInput R u) n = _
-    rw [annihilationOnRoot_apply,cutoffInput_coe,cutoff_apply,ite_eq_right (by omega),map_zero,add_zero]
+    change creationOnRoot f (cutoffRoot R u) n + annihilationOnRoot f (cutoffRoot R u) n = _
+    rw [annihilationOnRoot_apply,cutoffRoot_coe,cutoff_apply,ite_eq_right (by omega),map_zero,add_zero]
     cases n with
     | zero => exact (hn (Nat.zero_le _)).elim
     | succ n =>
-      rw [creationOnRoot_succ,cutoffInput_coe,cutoff_apply]
+      rw [creationOnRoot_succ,cutoffRoot_coe,cutoff_apply]
       by_cases h : n = R
       · subst n
         rw [ite_eq_left le_rfl,lp.single_apply_self]
@@ -62,14 +55,14 @@ theorem adjoint_boundary_im (f : OneParticleSpace) (z : ℂ)
     (u : (field f).adjoint.domain) (hu : (field f).adjoint u = z • (u : Space)) (R : ℕ) :
     z.im * ‖cutoff R (u : Space)‖ ^ 2 =
       (⟪creationSector f R ((u : Space) R),(u : Space) (R+1)⟫_ℂ).im := by
-  have hp := (field f).adjoint_pairing (field_dense f) (cutoffInput R u) u
-  rw [hu,inner_smul_right,cutoffInput_coe,cutoff_inner] at hp
-  have hd : (⟪field f (cutoffInput R u),cutoff R (u : Space)⟫_ℂ).im = 0 := by
-    have hs := field_symmetric f (cutoffInput R u) (cutoffInput R u)
-    rw [cutoffInput_coe] at hs
+  have hp := (field f).adjoint_pairing (field_dense f) (cutoffRoot R u) u
+  rw [hu,inner_smul_right,cutoffRoot_coe,cutoff_inner] at hp
+  have hd : (⟪field f (cutoffRoot R u),cutoff R (u : Space)⟫_ℂ).im = 0 := by
+    have hs := field_symmetric f (cutoffRoot R u) (cutoffRoot R u)
+    rw [cutoffRoot_coe] at hs
     rw [hs]
-    simpa only [cutoffInput_coe] using
-      (field f).symmetric_diagonal_im (field_symmetric f) (cutoffInput R u)
+    simpa only [cutoffRoot_coe] using
+      (field f).symmetric_diagonal_im (field_symmetric f) (cutoffRoot R u)
   have hb := congrArg (fun v : Space => ⟪v,(u : Space)⟫_ℂ) (boundary f R u)
   rw [inner_sub_left,cutoff_pairing,lp.inner_single_left] at hb
   have h := congrArg Complex.im (hp.symm.trans (sub_eq_iff_eq_add.mp hb))

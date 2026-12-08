@@ -31,10 +31,10 @@ theorem cutoffEnergyShift_eq_integral (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (Λ 
       ∫ k, (closedBall 0 Λ).indicator (energyDensity α K) k := by
   let b := cutoffCoefficientL2 α K hK Λ
   let v := cutoffL2 α Λ
-  have hb : Integrable (fun k : Momentum => ‖b k‖ ^ 2) volume :=
+  have hb : Integrable (fun k : Fock.Momentum => ‖b k‖ ^ 2) volume :=
     (Lp.memLp b).integrable_norm_pow (p := 2) (by norm_num)
   have hi := MeasureTheory.L2.integrable_inner (𝕜 := ℂ) b v
-  have hire : Integrable (fun k : Momentum => (⟪b k, v k⟫_ℂ).re) volume := hi.re
+  have hire : Integrable (fun k : Fock.Momentum => (⟪b k, v k⟫_ℂ).re) volume := hi.re
   have hir := integral_re hi
   change (∫ k, (⟪b k, v k⟫_ℂ).re) = (∫ k, ⟪b k, v k⟫_ℂ).re at hir
   change ‖b‖ ^ 2 + 2 * (⟪b, v⟫_ℂ).re = _
@@ -55,12 +55,12 @@ theorem cutoffEnergyShift_eq_integral (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (Λ 
 theorem cutoffEnergyShift_tendsto (α : ℝ≥0) (K : ℝ) (hK : 0 < K) :
     Tendsto (cutoffEnergyShift α K hK) atTop (𝓝 (energyShift α K)) := by
   have hm (Λ : ℝ) : AEStronglyMeasurable
-      ((closedBall (0 : Momentum) Λ).indicator (energyDensity α K)) volume :=
+      ((closedBall (0 : Fock.Momentum) Λ).indicator (energyDensity α K)) volume :=
     ((energyDensity_measurable α K).indicator measurableSet_closedBall).aestronglyMeasurable
-  have hb (Λ : ℝ) : ∀ᵐ k : Momentum ∂volume,
+  have hb (Λ : ℝ) : ∀ᵐ k : Fock.Momentum ∂volume,
       ‖(closedBall 0 Λ).indicator (energyDensity α K) k‖ ≤ ‖energyDensity α K k‖ :=
     Eventually.of_forall fun k => norm_indicator_le_norm_self _ _
-  have hl : ∀ᵐ k : Momentum ∂volume,
+  have hl : ∀ᵐ k : Fock.Momentum ∂volume,
       Tendsto (fun Λ : ℝ => (closedBall 0 Λ).indicator (energyDensity α K) k) atTop
         (𝓝 (energyDensity α K k)) := by
     filter_upwards [] with k

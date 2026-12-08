@@ -21,21 +21,21 @@ open MeasureTheory
 
 namespace Froehlich.Signed
 
-def formFactor (g : ℝ) (k : Momentum) : ℝ := g / ‖k‖
+def formFactor (g : ℝ) (k : Fock.Momentum) : ℝ := g / ‖k‖
 
-def cutoffFormFactor (g Λ : ℝ) (k : Momentum) : ℝ :=
+def cutoffFormFactor (g Λ : ℝ) (k : Fock.Momentum) : ℝ :=
   if ‖k‖ ≤ Λ then formFactor g k else 0
 
-theorem formFactor_eq (g : ℝ) (k : Momentum) :
+theorem formFactor_eq (g : ℝ) (k : Fock.Momentum) :
     formFactor g k = couplingSign g * Froehlich.formFactor (coupling g) k :=
   signed_formFactor g k
 
-theorem cutoffFormFactor_eq (g Λ : ℝ) (k : Momentum) :
+theorem cutoffFormFactor_eq (g Λ : ℝ) (k : Fock.Momentum) :
     cutoffFormFactor g Λ k = couplingSign g * Froehlich.cutoffFormFactor (coupling g) Λ k :=
   signed_cutoffFormFactor g Λ k
 
 /-- The actual signed ultraviolet coefficient as an L² vector. -/
-def cutoffL2 (g Λ : ℝ) : OneParticleSpace :=
+def cutoffL2 (g Λ : ℝ) : Fock.OneParticleSpace :=
   (couplingSign g : ℂ) • Froehlich.cutoffL2 (coupling g) Λ
 
 theorem cutoffL2_ae (g Λ : ℝ) :

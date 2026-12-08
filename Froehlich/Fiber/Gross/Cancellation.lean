@@ -24,7 +24,7 @@ open scoped NNReal Topology
 namespace Froehlich.Fiber.Gross
 
 theorem cutoff_form_cancel (α : ℝ≥0) (K : ℝ) (hK : 0 < K) {Λ : ℝ} (hKΛ : K ≤ Λ)
-    (P : Momentum) :
+    (P : Fock.Momentum) :
     cutoffInteraction α Λ P +
       (kineticEnergy P).fieldForm (Froehlich.Gross.cutoffCoefficientL2 α K hK Λ) +
       (kineticEnergy P).momentumForm (Froehlich.Gross.cutoffMomentumCoefficient α K hK Λ) =
@@ -41,7 +41,7 @@ theorem cutoff_form_cancel (α : ℝ≥0) (K : ℝ) (hK : 0 < K) {Λ : ℝ} (hK�
     Froehlich.Gross.cutoff_cancel α K hK hKΛ]
 
 /-- Exact cancellation after removal of the ultraviolet cutoff. -/
-theorem form_cancel (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Momentum) :
+theorem form_cancel (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Fock.Momentum) :
     interaction α P + (kineticEnergy P).fieldForm (Froehlich.Gross.coefficientL2 α K hK) +
       (kineticEnergy P).momentumForm (Froehlich.Gross.momentumCoefficient α K hK) =
         cutoffInteraction α K P := by

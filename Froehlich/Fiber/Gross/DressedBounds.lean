@@ -33,7 +33,7 @@ theorem dressingGraphError_nonneg (α : ℝ≥0) {K : ℝ} (hK : 0 < K) :
   unfold dressingGraphError
   positivity
 
-theorem dressingCorrection_bound (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Momentum) :
+theorem dressingCorrection_bound (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Fock.Momentum) :
     ‖dressingCorrection α K hK P‖ ≤ dressingGraphError α K := by
   have hg (j : Fin 3) : ‖Froehlich.Gross.momentumCoefficient α K hK j‖ ≤
       Real.sqrt (4 * Real.pi * (α : ℝ) / K) := by
@@ -88,7 +88,7 @@ theorem dressingRemainder_nonneg (α : ℝ≥0) {K a : ℝ} (hK : 0 < K) (ha : 0
 
 /-- A uniform relative operator bound for the actual dressed graph action. -/
 theorem dressingRestriction_relative_bound (α : ℝ≥0) (K : ℝ) (hK : 0 < K)
-    (P : Momentum) {a : ℝ} (ha : 0 < a) (u : (freeHamiltonian P).domain) :
+    (P : Fock.Momentum) {a : ℝ} (ha : 0 < a) (u : (freeHamiltonian P).domain) :
     ‖dressingRestriction α K hK P u‖ ≤
       (a + dressingGraphError α K) * ‖freeHamiltonian P u‖ +
         dressingRemainder α K a * ‖(u : Fock.Space)‖ := by

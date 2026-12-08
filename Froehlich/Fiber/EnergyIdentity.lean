@@ -22,7 +22,7 @@ open scoped InnerProductSpace
 namespace Froehlich.Fiber
 
 /-- The free energy decomposition in each physical particle sector. -/
-theorem energy_sector_identity (P : Momentum) (u : EnergySpace P) (n : ℕ) :
+theorem energy_sector_identity (P : Fock.Momentum) (u : EnergySpace P) (n : ℕ) :
     (∑ j : Fin 3, ‖kinetic P j u n‖ ^ 2) +
       (n : ℝ) * ‖energyEmbedding P u n‖ ^ 2 + ‖energyEmbedding P u n‖ ^ 2 =
       ‖energyCoordinates P u n‖ ^ 2 := by
@@ -62,7 +62,7 @@ theorem energy_sector_identity (P : Momentum) (u : EnergySpace P) (n : ℕ) :
   ring
 
 /-- The complete energy norm is precisely kinetic, number, and physical norm. -/
-theorem energy_norm_identity (P : Momentum) (u : EnergySpace P) :
+theorem energy_norm_identity (P : Fock.Momentum) (u : EnergySpace P) :
     (∑ j : Fin 3, ‖kinetic P j u‖ ^ 2) + ‖numberAction P u‖ ^ 2 +
       ‖energyEmbedding P u‖ ^ 2 = ‖u‖ ^ 2 := by
   have hd (j : Fin 3) : Summable (fun n => ‖kinetic P j u n‖ ^ 2) :=
@@ -87,7 +87,7 @@ theorem energy_norm_identity (P : Momentum) (u : EnergySpace P) :
   rw [← Fock.norm_sq_eq_tsum, LinearIsometryEquiv.norm_map]
 
 /-- The literal fiber energy instantiates the model-independent kinetic-energy interface. -/
-def kineticEnergy (P : Momentum) : Fock.KineticEnergy (EnergySpace P) (Fin 3) where
+def kineticEnergy (P : Fock.Momentum) : Fock.KineticEnergy (EnergySpace P) (Fin 3) where
   energy := freeEnergyForm P
   numberInput := numberInput P
   numberInput_coe := numberInput_coe P

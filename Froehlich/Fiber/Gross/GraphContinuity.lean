@@ -25,23 +25,24 @@ open scoped NNReal Topology
 
 namespace Froehlich.Fiber.Gross
 
-theorem graphEmbedding_eq (P : Momentum) :
-    graphEmbedding P = (embeddingMap P).comp (embeddingMap P).adjoint := by
+theorem graphEmbedding_eq (P : Fock.Momentum) :
+    graphEmbedding P = (energyEmbedding P).comp (energyEmbedding P).adjoint := by
   apply ContinuousLinearMap.ext
   intro u
   change graphEmbedding P u = energyEmbedding P ((energyEmbedding P).adjoint u)
   rw [← graphEnergyInput_eq_adjoint, graphEnergyInput_embedding]
 
 theorem graphEmbedding_continuous : Continuous graphEmbedding := by
-  change Continuous (fun P => graphEmbedding P)
-  simpa only [graphEmbedding_eq, Function.comp_def] using embeddingMap_continuous.clm_comp
-    (ContinuousLinearMap.adjoint.continuous.comp embeddingMap_continuous)
+  apply (energyEmbedding_continuous.clm_comp
+    (ContinuousLinearMap.adjoint.continuous.comp energyEmbedding_continuous)).congr
+  intro P
+  exact (graphEmbedding_eq P).symm
 
-theorem graphEmbedding_norm_le (P : Momentum) : ‖graphEmbedding P‖ ≤ 1 :=
+theorem graphEmbedding_norm_le (P : Fock.Momentum) : ‖graphEmbedding P‖ ≤ 1 :=
   lp.diagonalMap_opNorm_le _ zero_le_one (sectorGraphEmbedding_norm_le P)
 
-theorem annihilationGraph_eq (P : Momentum) (f : Fock.OneParticleSpace) :
-    annihilationGraph P f = ((coordinateEnergy P).annihilationMap f).comp (embeddingMap P).adjoint := by
+theorem annihilationGraph_eq (P : Fock.Momentum) (f : Fock.OneParticleSpace) :
+    annihilationGraph P f = ((kineticEnergy P).annihilationMap f).comp (energyEmbedding P).adjoint := by
   apply ContinuousLinearMap.ext
   intro u
   change Fock.annihilationOnRoot f (numberInput P (graphEnergyInput P u)) =
@@ -50,17 +51,20 @@ theorem annihilationGraph_eq (P : Momentum) (f : Fock.OneParticleSpace) :
 
 theorem annihilationGraph_continuous (f : Fock.OneParticleSpace) :
     Continuous (fun P => annihilationGraph P f) := by
-  simpa only [annihilationGraph_eq, Function.comp_def] using (annihilationMap_continuous f).clm_comp
-    (ContinuousLinearMap.adjoint.continuous.comp embeddingMap_continuous)
+  apply ((annihilationMap_continuous f).clm_comp
+    (ContinuousLinearMap.adjoint.continuous.comp energyEmbedding_continuous)).congr
+  intro P
+  exact (annihilationGraph_eq P f).symm
 
-theorem fieldGraph_eq (P : Momentum) (f : Fock.OneParticleSpace) :
-    fieldGraph P f = ((coordinateEnergy P).creationMap f + (coordinateEnergy P).annihilationMap f).comp
-      (embeddingMap P).adjoint := rfl
+theorem fieldGraph_eq (P : Fock.Momentum) (f : Fock.OneParticleSpace) :
+    fieldGraph P f = ((kineticEnergy P).creationMap f + (kineticEnergy P).annihilationMap f).comp
+      (energyEmbedding P).adjoint := rfl
 
 theorem fieldGraph_continuous (f : Fock.OneParticleSpace) : Continuous (fun P => fieldGraph P f) := by
-  simpa only [fieldGraph_eq, Function.comp_def, Pi.add_apply] using
-    ((creationMap_continuous f).add (annihilationMap_continuous f)).clm_comp
-    (ContinuousLinearMap.adjoint.continuous.comp embeddingMap_continuous)
+  apply (((creationMap_continuous f).add (annihilationMap_continuous f)).clm_comp
+    (ContinuousLinearMap.adjoint.continuous.comp energyEmbedding_continuous)).congr
+  intro P
+  exact (fieldGraph_eq P f).symm
 
 theorem fieldMomentumGraph_continuous (j : Fin 3) (f : Fock.OneParticleSpace) :
     Continuous (fun P => fieldMomentumGraph P j f) :=
@@ -107,7 +111,7 @@ theorem dressingGraph_continuous (α : ℝ≥0) (K : ℝ) (hK : 0 < K) :
   ((fieldGraph_continuous (cutoffL2 α K)).add (dressingCorrection_continuous α K hK)).add
     (graphEmbedding_continuous.const_smul (Froehlich.Gross.energyShift α K : ℂ))
 
-theorem dressingGraph_norm_le (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Momentum) :
+theorem dressingGraph_norm_le (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Fock.Momentum) :
     ‖dressingGraph α K hK P‖ ≤
       2 * ‖cutoffL2 α K‖ + dressingGraphError α K + |Froehlich.Gross.energyShift α K| := by
   have hs : ‖(Froehlich.Gross.energyShift α K : ℂ) • graphEmbedding P‖ ≤
@@ -119,7 +123,7 @@ theorem dressingGraph_norm_le (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (P : Momentu
       (add_le_add (fieldGraph_norm_le P (cutoffL2 α K)) (dressingCorrection_bound α K hK P))) hs)
 
 /-- The actual complete free resolvent as a bounded measurable field. -/
-def graphEmbeddingField : MathPhys.OperatorField (volume : Measure Momentum) Fock.Space Fock.Space where
+def graphEmbeddingField : MathPhys.OperatorField (volume : Measure Fock.Momentum) Fock.Space Fock.Space where
   operator := graphEmbedding
   measurable := graphEmbedding_continuous.aestronglyMeasurable
   bound := 1
@@ -128,7 +132,7 @@ def graphEmbeddingField : MathPhys.OperatorField (volume : Measure Momentum) Foc
 
 /-- The explicit Gross perturbation is an actual bounded measurable graph-action field. -/
 def dressingGraphField (α : ℝ≥0) (K : ℝ) (hK : 0 < K) :
-    MathPhys.OperatorField (volume : Measure Momentum) Fock.Space Fock.Space where
+    MathPhys.OperatorField (volume : Measure Fock.Momentum) Fock.Space Fock.Space where
   operator := dressingGraph α K hK
   measurable := (dressingGraph_continuous α K hK).aestronglyMeasurable
   bound := 2 * ‖cutoffL2 α K‖ + dressingGraphError α K + |Froehlich.Gross.energyShift α K|

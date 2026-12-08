@@ -5,7 +5,7 @@ public import MathPhys.QFT.Fock.MomentumForm
 public import MathPhys.Analysis.Forms.RelativeBound
 
 /-!
-# The singular interaction form
+# Auxiliary commutator estimates for the singular interaction
 
 Split the coefficient at the explicit radius `R = 1 + 768π α`. Below
 `R` use the ordinary field form. Above `R`, the vector coefficients
@@ -13,9 +13,10 @@ Split the coefficient at the explicit radius `R = 1 + 768π α`. Below
 The high part has relative energy-norm bound at most `1/4`; the low
 part has arbitrarily small relative free-energy bound.
 
-The resulting form is defined without an ultraviolet cutoff. Applying
-it to the actual fiber kinematics constructs the interacting Hamiltonian.
-Its identification with cutoff limits uses the momentum commutator law.
+The resulting form is an explicit comparison used to prove Cauchy and
+relative bounds for cutoff fields. The canonical fiber interaction is
+defined by their ultraviolet limit; uniqueness of that limit identifies
+it with this comparison form.
 -/
 
 @[expose] public section

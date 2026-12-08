@@ -23,7 +23,7 @@ open scoped NNReal
 namespace Froehlich.Gross
 
 theorem singularCutoff_sub_bound (α : ℝ≥0) (K : ℝ) {L R S : ℝ}
-    (hKL : K ≤ L) (hLR : L ≤ R) (hLS : L ≤ S) (k : Momentum) :
+    (hKL : K ≤ L) (hLR : L ≤ R) (hLS : L ≤ S) (k : Fock.Momentum) :
     ‖(if ‖k‖ ≤ R then singularCoefficient α K k else 0) -
       (if ‖k‖ ≤ S then singularCoefficient α K k else 0)‖ ^ 2 ≤
         (α : ℝ) * tailFormFactor 1 L k := by
@@ -39,10 +39,10 @@ theorem singularCutoff_sub_bound (α : ℝ≥0) (K : ℝ) {L R S : ℝ}
     by_cases hr : ‖k‖ ≤ R <;> by_cases hs : ‖k‖ ≤ S <;> simp [hr, hs] <;> assumption
 
 theorem singularCutoff_convolution_sub_le (α : ℝ≥0) (K : ℝ) {L R S : ℝ}
-    (hL : 0 < L) (hKL : K ≤ L) (hLR : L ≤ R) (hLS : L ≤ S) (q : Momentum) :
+    (hL : 0 < L) (hKL : K ≤ L) (hLR : L ≤ R) (hLS : L ≤ S) (q : Fock.Momentum) :
     Fock.convolutionIntegral (singularCutoffL2 α K R - singularCutoffL2 α K S) q ≤
       convolutionError α L := by
-  let f (k : Momentum) := (if ‖k‖ ≤ R then singularCoefficient α K k else 0) -
+  let f (k : Fock.Momentum) := (if ‖k‖ ≤ R then singularCoefficient α K k else 0) -
     (if ‖k‖ ≤ S then singularCoefficient α K k else 0)
   have hf : Measurable f :=
     ((singularCoefficient_measurable α K).ite

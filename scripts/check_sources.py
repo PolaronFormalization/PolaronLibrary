@@ -110,6 +110,19 @@ def check() -> None:
 
     for name in graph:
         visit(name)
+    # A user importing either public root must receive the complete layer.
+    # The build and audit also enumerate files independently of these roots.
+    for layer in LAYERS:
+        expected = {name for name in modules if name.startswith(layer + ".")}
+        actual = set(graph.get(layer, []))
+        missing = sorted(expected - actual)
+        extra = sorted(actual - expected)
+        if missing or extra:
+            errors.append(
+                f"{layer}: umbrella is out of date; run python3 scripts/update_index.py "
+                f"(missing: {', '.join(missing) or 'none'}; "
+                f"extra: {', '.join(extra) or 'none'})"
+            )
     if errors:
         sys.exit("\n".join(errors))
     print(f"Source checks passed: {len(paths)} library modules; no forbidden layer imports or cycles.")

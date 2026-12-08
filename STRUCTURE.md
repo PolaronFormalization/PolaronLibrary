@@ -1,6 +1,6 @@
 # Source hierarchy and mathematical index
 
-This index covers all 374 mathematical source files in the two base layers.
+This index covers all 410 mathematical source files in the two base layers.
 The two additional umbrella modules import every file in their layer.
 
 `MathPhys` contains reusable mathematics and QFT constructions; `Froehlich`
@@ -14,7 +14,7 @@ Run `python3 scripts/update_index.py` after adding or renaming modules.
 
 | Directory | Mathematical files |
 | --- | ---: |
-| `MathPhys/Analysis/Forms` | 36 |
+| `MathPhys/Analysis/Forms` | 37 |
 | `MathPhys/Analysis/Fourier` | 5 |
 | `MathPhys/Analysis/Measure` | 31 |
 | `MathPhys/Analysis/Operators` | 36 |
@@ -23,13 +23,19 @@ Run `python3 scripts/update_index.py` after adding or renaming modules.
 | `MathPhys/Analysis/Spectral` | 6 |
 | `MathPhys/QFT/Fock` | 102 |
 | `MathPhys/QFT/ParticleField` | 28 |
-| `Froehlich` | 2 |
-| `Froehlich/Coupling` | 10 |
-| `Froehlich/Fiber` | 27 |
-| `Froehlich/Fiber/Gross` | 28 |
+| `MathPhys/QFT/ParticleField/Momentum` | 9 |
+| `Froehlich` | 1 |
+| `Froehlich/Coupling` | 15 |
+| `Froehlich/Decomposition` | 4 |
+| `Froehlich/DirectIntegral` | 10 |
+| `Froehlich/DirectIntegral/Gross` | 6 |
+| `Froehlich/Fiber` | 34 |
+| `Froehlich/Fiber/Gross` | 25 |
 | `Froehlich/FormFactor` | 9 |
-| `Froehlich/Full` | 22 |
-| `Froehlich/Full/Gross` | 11 |
+| `Froehlich/Full` | 10 |
+| `Froehlich/Full/Gross` | 2 |
+| `Froehlich/Full/Position` | 13 |
+| `Froehlich/Full/Position/Gross` | 6 |
 | `Froehlich/Gross` | 11 |
 | `Froehlich/Interaction` | 3 |
 
@@ -71,6 +77,7 @@ Run `python3 scripts/update_index.py` after adding or renaming modules.
 | [Semibounded.lean](MathPhys/Analysis/Forms/Semibounded.lean) | Closed form of a semibounded self-adjoint operator |
 | [Shift.lean](MathPhys/Analysis/Forms/Shift.lean) | Shifts of forms |
 | [Solution.lean](MathPhys/Analysis/Forms/Solution.lean) | Solving the coercive form equation |
+| [TailApproximation.lean](MathPhys/Analysis/Forms/TailApproximation.lean) | Constructing a form limit from tail estimates |
 | [UniformLimit.lean](MathPhys/Analysis/Forms/UniformLimit.lean) | Uniform limits of Hermitian forms |
 | [Unitary.lean](MathPhys/Analysis/Forms/Unitary.lean) | Unitary transport of forms |
 
@@ -329,11 +336,24 @@ Run `python3 scripts/update_index.py` after adding or renaming modules.
 | [Weyl.lean](MathPhys/QFT/ParticleField/Weyl.lean) | Position-dependent Weyl displacement |
 | [WeylLLP.lean](MathPhys/QFT/ParticleField/WeylLLP.lean) | LLP transformation of position-dependent displacement |
 
+## MathPhys/QFT/ParticleField/Momentum
+
+| File | Mathematical content |
+| --- | --- |
+| [Core.lean](MathPhys/QFT/ParticleField/Momentum/Core.lean) | A finite-sector core of the momentum-space free Hamiltonian |
+| [Domain.lean](MathPhys/QFT/ParticleField/Momentum/Domain.lean) | The free momentum-space form domain |
+| [Field.lean](MathPhys/QFT/ParticleField/Momentum/Field.lean) | Creation, annihilation and fields in electron momentum |
+| [Free.lean](MathPhys/QFT/ParticleField/Momentum/Free.lean) | Free particle-field energy in electron momentum |
+| [Graph.lean](MathPhys/QFT/ParticleField/Momentum/Graph.lean) | Global momentum-space field outputs and pairings |
+| [Parity.lean](MathPhys/QFT/ParticleField/Momentum/Parity.lean) | Phonon parity in electron momentum |
+| [Scaling.lean](MathPhys/QFT/ParticleField/Momentum/Scaling.lean) | Real scaling of momentum-space field forms |
+| [Sector.lean](MathPhys/QFT/ParticleField/Momentum/Sector.lean) | Normalized momentum-sector field actions |
+| [Shift.lean](MathPhys/QFT/ParticleField/Momentum/Shift.lean) | Momentum fields under the joint momentum shear |
+
 ## Froehlich
 
 | File | Mathematical content |
 | --- | --- |
-| [Basic.lean](Froehlich/Basic.lean) | State spaces of the Fröhlich model |
 | [Coupling.lean](Froehlich/Coupling.lean) | Signed and nonnegative coupling conventions |
 
 ## Froehlich/Coupling
@@ -344,12 +364,52 @@ Run `python3 scripts/update_index.py` after adding or renaming modules.
 | [Fiber.lean](Froehlich/Coupling/Fiber.lean) | Signed fiber Hamiltonians and their coupling equivalence |
 | [FiberForm.lean](Froehlich/Coupling/FiberForm.lean) | Fiber forms with signed coupling |
 | [FiberParity.lean](Froehlich/Coupling/FiberParity.lean) | Parity on fiber energy and interaction forms |
-| [Full.lean](Froehlich/Coupling/Full.lean) | Signed full physical Hamiltonians |
-| [FullForm.lean](Froehlich/Coupling/FullForm.lean) | Physical full forms with signed coupling |
-| [FullParity.lean](Froehlich/Coupling/FullParity.lean) | Parity of the physical ultraviolet limit |
+| [Fourier.lean](Froehlich/Coupling/Fourier.lean) | Fourier equivalence for signed full Hamiltonians |
+| [Full.lean](Froehlich/Coupling/Full.lean) | Signed full momentum Hamiltonians |
+| [FullForm.lean](Froehlich/Coupling/FullForm.lean) | Full momentum forms with signed coupling |
+| [FullParity.lean](Froehlich/Coupling/FullParity.lean) | Parity of the momentum ultraviolet limit |
 | [Normalization.lean](Froehlich/Coupling/Normalization.lean) | Nonnegative and zero signed coupling |
+| [Position.lean](Froehlich/Coupling/Position.lean) | Signed full physical Hamiltonians |
+| [PositionForm.lean](Froehlich/Coupling/PositionForm.lean) | Physical full forms with signed coupling |
+| [PositionParity.lean](Froehlich/Coupling/PositionParity.lean) | Parity of the physical ultraviolet limit |
+| [PositionSpectrum.lean](Froehlich/Coupling/PositionSpectrum.lean) | Signed coupling in the position realization |
 | [Sign.lean](Froehlich/Coupling/Sign.lean) | Signed form coefficients |
 | [Spectrum.lean](Froehlich/Coupling/Spectrum.lean) | Spectral consequences of the signed coupling convention |
+
+## Froehlich/Decomposition
+
+| File | Mathematical content |
+| --- | --- |
+| [Cutoff.lean](Froehlich/Decomposition/Cutoff.lean) | LLP decomposition before removing the cutoff |
+| [Field.lean](Froehlich/Decomposition/Field.lean) | Identifying the physical and fiber cutoff interactions |
+| [Free.lean](Froehlich/Decomposition/Free.lean) | The free-energy LLP equivalence |
+| [Hamiltonian.lean](Froehlich/Decomposition/Hamiltonian.lean) | Decomposition of the momentum-space Hamiltonian |
+
+## Froehlich/DirectIntegral
+
+| File | Mathematical content |
+| --- | --- |
+| [Cutoff.lean](Froehlich/DirectIntegral/Cutoff.lean) | Full cutoff operators in total momentum |
+| [CutoffForm.lean](Froehlich/DirectIntegral/CutoffForm.lean) | Integrated ultraviolet cutoff forms |
+| [CutoffLimit.lean](Froehlich/DirectIntegral/CutoffLimit.lean) | Uniform ultraviolet removal for the integrated forms |
+| [Energy.lean](Froehlich/DirectIntegral/Energy.lean) | The global free energy form in total momentum |
+| [Form.lean](Froehlich/DirectIntegral/Form.lean) | The integrated fiber energy form |
+| [Free.lean](Froehlich/DirectIntegral/Free.lean) | The full free Hamiltonian and its LLP decomposition |
+| [Hamiltonian.lean](Froehlich/DirectIntegral/Hamiltonian.lean) | The full Hamiltonian in total momentum coordinates |
+| [Interaction.lean](Froehlich/DirectIntegral/Interaction.lean) | Uniform global interaction bounds |
+| [ResolventLimit.lean](Froehlich/DirectIntegral/ResolventLimit.lean) | Ultraviolet convergence of the direct-integral resolvents |
+| [Weyl.lean](Froehlich/DirectIntegral/Weyl.lean) | Integrated Weyl equivalence on fiber energy coordinates |
+
+## Froehlich/DirectIntegral/Gross
+
+| File | Mathematical content |
+| --- | --- |
+| [Core.lean](Froehlich/DirectIntegral/Gross/Core.lean) | Cores of the integrated dressed operator |
+| [Form.lean](Froehlich/DirectIntegral/Gross/Form.lean) | Integrating the canonical Gross forms |
+| [FormConjugation.lean](Froehlich/DirectIntegral/Gross/FormConjugation.lean) | Gross identity for the integrated form |
+| [Operator.lean](Froehlich/DirectIntegral/Gross/Operator.lean) | The full dressed perturbation on the free graph domain |
+| [Representation.lean](Froehlich/DirectIntegral/Gross/Representation.lean) | The integrated dressed form and the full free domain |
+| [Transform.lean](Froehlich/DirectIntegral/Gross/Transform.lean) | Gross transport of integrated energy coordinates |
 
 ## Froehlich/Fiber
 
@@ -362,16 +422,20 @@ Run `python3 scripts/update_index.py` after adding or renaming modules.
 | [Continuity.lean](Froehlich/Fiber/Continuity.lean) | Norm continuity of the interacting fiber resolvent |
 | [Core.lean](Froehlich/Fiber/Core.lean) | A finite-sector core for the free fiber Hamiltonian |
 | [Cutoff.lean](Froehlich/Fiber/Cutoff.lean) | Cutoff interaction forms and the ultraviolet commutator |
+| [CutoffBounds.lean](Froehlich/Fiber/CutoffBounds.lean) | Uniform relative bounds for cutoff fields |
 | [CutoffContinuity.lean](Froehlich/Fiber/CutoffContinuity.lean) | Measurability of the cutoff resolvents |
 | [CutoffConvergence.lean](Froehlich/Fiber/CutoffConvergence.lean) | Norm-resolvent convergence of the cutoff fibers |
 | [CutoffDomain.lean](Froehlich/Fiber/CutoffDomain.lean) | The full operator domain of a cutoff fiber Hamiltonian |
 | [CutoffHamiltonian.lean](Froehlich/Fiber/CutoffHamiltonian.lean) | Ultraviolet cutoff Hamiltonians |
-| [CutoffLimit.lean](Froehlich/Fiber/CutoffLimit.lean) | Identification with the ultraviolet cutoff limit |
+| [CutoffLimit.lean](Froehlich/Fiber/CutoffLimit.lean) | Quantitative ultraviolet convergence |
+| [CutoffTail.lean](Froehlich/Fiber/CutoffTail.lean) | Ultraviolet tail estimates on the fiber energy domain |
 | [Energy.lean](Froehlich/Fiber/Energy.lean) | The complete fiber energy space |
 | [EnergyDomain.lean](Froehlich/Fiber/EnergyDomain.lean) | The physical fiber form domain |
 | [EnergyIdentity.lean](Froehlich/Fiber/EnergyIdentity.lean) | The physical free energy identity |
+| [Form.lean](Froehlich/Fiber/Form.lean) | Total fiber form |
 | [Free.lean](Froehlich/Fiber/Free.lean) | The free fiber Hamiltonian |
 | [Hamiltonian.lean](Froehlich/Fiber/Hamiltonian.lean) | The interacting Fröhlich fiber Hamiltonian |
+| [Interaction.lean](Froehlich/Fiber/Interaction.lean) | Fiber interaction as a limit of cutoff fields |
 | [Kinetic.lean](Froehlich/Fiber/Kinetic.lean) | Momentum and number on the fiber energy domain |
 | [MomentumDomain.lean](Froehlich/Fiber/MomentumDomain.lean) | The fiber form domain as a joint momentum domain |
 | [Reflection.lean](Froehlich/Fiber/Reflection.lean) | Momentum reflection of the physical fiber forms |
@@ -381,6 +445,9 @@ Run `python3 scripts/update_index.py` after adding or renaming modules.
 | [Symbol.lean](Froehlich/Fiber/Symbol.lean) | Free fiber energy |
 | [WeightContinuity.lean](Froehlich/Fiber/WeightContinuity.lean) | Momentum dependence of normalized fiber coefficients |
 | [Weights.lean](Froehlich/Fiber/Weights.lean) | Fiber energy and graph weights |
+| [Weyl.lean](Froehlich/Fiber/Weyl.lean) | Weyl displacement on the fiber energy domain |
+| [WeylBounds.lean](Froehlich/Fiber/WeylBounds.lean) | Uniform bounds for Weyl energy transport |
+| [WeylContinuity.lean](Froehlich/Fiber/WeylContinuity.lean) | Continuous Weyl transport in common fiber energy coordinates |
 | [Zero.lean](Froehlich/Fiber/Zero.lean) | The fiber Hamiltonian at zero coupling |
 
 ## Froehlich/Fiber/Gross
@@ -397,9 +464,6 @@ Run `python3 scripts/update_index.py` after adding or renaming modules.
 | [DressedGraph.lean](Froehlich/Fiber/Gross/DressedGraph.lean) | The explicit Gross perturbation on the free operator domain |
 | [DressedOperator.lean](Froehlich/Fiber/Gross/DressedOperator.lean) | The dressed fiber operator has the full free domain |
 | [DressedPairing.lean](Froehlich/Fiber/Gross/DressedPairing.lean) | The dressed form represents the explicit graph action |
-| [Energy.lean](Froehlich/Fiber/Gross/Energy.lean) | Weyl displacement on the fiber energy domain |
-| [EnergyBounds.lean](Froehlich/Fiber/Gross/EnergyBounds.lean) | Uniform bounds for Weyl energy transport |
-| [EnergyContinuity.lean](Froehlich/Fiber/Gross/EnergyContinuity.lean) | Continuous Weyl transport in common fiber energy coordinates |
 | [FieldGraph.lean](Froehlich/Fiber/Gross/FieldGraph.lean) | Ordinary fields on complete free graph coordinates |
 | [FormConjugation.lean](Froehlich/Fiber/Gross/FormConjugation.lean) | Identification of the Gross-transformed fiber form |
 | [FormContinuity.lean](Froehlich/Fiber/Gross/FormContinuity.lean) | Measurable canonical dressed forms |
@@ -435,43 +499,51 @@ Run `python3 scripts/update_index.py` after adding or renaming modules.
 | File | Mathematical content |
 | --- | --- |
 | [Characterization.lean](Froehlich/Full/Characterization.lean) | Physical characterizations of the full Hamiltonian |
-| [Cutoff.lean](Froehlich/Full/Cutoff.lean) | Full ultraviolet cutoff Hamiltonians |
-| [CutoffDomain.lean](Froehlich/Full/CutoffDomain.lean) | The full operator domain of the physical cutoff Hamiltonian |
-| [CutoffFiberForm.lean](Froehlich/Full/CutoffFiberForm.lean) | Integrated ultraviolet cutoff forms |
-| [CutoffLimit.lean](Froehlich/Full/CutoffLimit.lean) | Full norm-resolvent convergence of the ultraviolet cutoffs |
-| [FiberEnergyForm.lean](Froehlich/Full/FiberEnergyForm.lean) | The global free energy form in total momentum |
-| [FiberForm.lean](Froehlich/Full/FiberForm.lean) | The integrated fiber energy form |
-| [FiberFormBounds.lean](Froehlich/Full/FiberFormBounds.lean) | Uniform global interaction bounds |
-| [FiberFormLimit.lean](Froehlich/Full/FiberFormLimit.lean) | Uniform ultraviolet removal for the integrated forms |
-| [Fibered.lean](Froehlich/Full/Fibered.lean) | The full Hamiltonian in total momentum coordinates |
-| [FiberedCutoff.lean](Froehlich/Full/FiberedCutoff.lean) | Full cutoff operators in total momentum |
-| [FieldLLP.lean](Froehlich/Full/FieldLLP.lean) | Identifying the physical and fiber cutoff interactions |
-| [FormFactor.lean](Froehlich/Full/FormFactor.lean) | Position-dependent Fröhlich form factor |
-| [Free.lean](Froehlich/Full/Free.lean) | The full free Hamiltonian and its LLP decomposition |
-| [FreeLLP.lean](Froehlich/Full/FreeLLP.lean) | The free-energy LLP equivalence |
-| [Hamiltonian.lean](Froehlich/Full/Hamiltonian.lean) | The full Fröhlich Hamiltonian in particle position |
-| [PositionApproximation.lean](Froehlich/Full/PositionApproximation.lean) | The physical ultraviolet approximation |
-| [PositionError.lean](Froehlich/Full/PositionError.lean) | Uniform errors for the physical cutoff family |
-| [PositionForm.lean](Froehlich/Full/PositionForm.lean) | The physical full-space Fröhlich form |
-| [PositionInteraction.lean](Froehlich/Full/PositionInteraction.lean) | The physical full-space cutoff interaction |
-| [Spectrum.lean](Froehlich/Full/Spectrum.lean) | Basic spectral bounds for the physical Hamiltonian |
-| [Zero.lean](Froehlich/Full/Zero.lean) | The physical full Hamiltonian at zero coupling |
+| [Cutoff.lean](Froehlich/Full/Cutoff.lean) | Full Hamiltonians with ultraviolet cutoff |
+| [CutoffDomain.lean](Froehlich/Full/CutoffDomain.lean) | The full operator domain of the momentum-space cutoff Hamiltonian |
+| [CutoffLimit.lean](Froehlich/Full/CutoffLimit.lean) | Norm-resolvent convergence in electron momentum |
+| [Form.lean](Froehlich/Full/Form.lean) | Total full form in electron momentum |
+| [Fourier.lean](Froehlich/Full/Fourier.lean) | Position and electron momentum representations |
+| [Hamiltonian.lean](Froehlich/Full/Hamiltonian.lean) | Full Hamiltonian in electron momentum |
+| [Interaction.lean](Froehlich/Full/Interaction.lean) | Full interaction in electron momentum |
+| [Spectrum.lean](Froehlich/Full/Spectrum.lean) | Basic spectral bounds for the momentum-space Hamiltonian |
+| [Zero.lean](Froehlich/Full/Zero.lean) | The momentum-space full Hamiltonian at zero coupling |
 
 ## Froehlich/Full/Gross
 
 | File | Mathematical content |
 | --- | --- |
-| [Core.lean](Froehlich/Full/Gross/Core.lean) | Cores of the physical dressed and interacting Hamiltonians |
-| [Energy.lean](Froehlich/Full/Gross/Energy.lean) | The physical Weyl equivalence of full form domains |
-| [FiberEnergy.lean](Froehlich/Full/Gross/FiberEnergy.lean) | Integrated Weyl equivalence on fiber energy coordinates |
-| [Form.lean](Froehlich/Full/Gross/Form.lean) | The explicit Gross form in physical coordinates |
-| [FormConjugation.lean](Froehlich/Full/Gross/FormConjugation.lean) | Gross conjugation of the independently defined physical form |
-| [FormField.lean](Froehlich/Full/Gross/FormField.lean) | Integrating the canonical Gross forms |
-| [Graph.lean](Froehlich/Full/Gross/Graph.lean) | The full dressed perturbation on the free graph domain |
-| [GraphPairing.lean](Froehlich/Full/Gross/GraphPairing.lean) | The integrated dressed form and the full free domain |
-| [Hamiltonian.lean](Froehlich/Full/Gross/Hamiltonian.lean) | The full Gross Hamiltonian and its exact operator domain |
-| [Transform.lean](Froehlich/Full/Gross/Transform.lean) | Gross transport of the entire physical form domain |
-| [Unitary.lean](Froehlich/Full/Gross/Unitary.lean) | The physical Gross unitary and its LLP representation |
+| [Core.lean](Froehlich/Full/Gross/Core.lean) | Cores in electron momentum |
+| [Hamiltonian.lean](Froehlich/Full/Gross/Hamiltonian.lean) | Gross transformation in electron momentum |
+
+## Froehlich/Full/Position
+
+| File | Mathematical content |
+| --- | --- |
+| [Approximation.lean](Froehlich/Full/Position/Approximation.lean) | The physical ultraviolet approximation |
+| [Characterization.lean](Froehlich/Full/Position/Characterization.lean) | Physical characterizations of the full Hamiltonian |
+| [Cutoff.lean](Froehlich/Full/Position/Cutoff.lean) | Full ultraviolet cutoff Hamiltonians |
+| [CutoffDomain.lean](Froehlich/Full/Position/CutoffDomain.lean) | The full operator domain of the physical cutoff Hamiltonian |
+| [CutoffLimit.lean](Froehlich/Full/Position/CutoffLimit.lean) | Full norm-resolvent convergence of the ultraviolet cutoffs |
+| [Error.lean](Froehlich/Full/Position/Error.lean) | Uniform errors for the physical cutoff family |
+| [Form.lean](Froehlich/Full/Position/Form.lean) | The physical full-space Fröhlich form |
+| [FormFactor.lean](Froehlich/Full/Position/FormFactor.lean) | Position-dependent Fröhlich form factor |
+| [Hamiltonian.lean](Froehlich/Full/Position/Hamiltonian.lean) | The full Fröhlich Hamiltonian in particle position |
+| [Interaction.lean](Froehlich/Full/Position/Interaction.lean) | The physical full-space cutoff interaction |
+| [Spectrum.lean](Froehlich/Full/Position/Spectrum.lean) | Basic spectral bounds for the physical Hamiltonian |
+| [Weyl.lean](Froehlich/Full/Position/Weyl.lean) | The physical Weyl equivalence of full form domains |
+| [Zero.lean](Froehlich/Full/Position/Zero.lean) | The physical full Hamiltonian at zero coupling |
+
+## Froehlich/Full/Position/Gross
+
+| File | Mathematical content |
+| --- | --- |
+| [Core.lean](Froehlich/Full/Position/Gross/Core.lean) | Cores of the physical dressed and interacting Hamiltonians |
+| [Form.lean](Froehlich/Full/Position/Gross/Form.lean) | The explicit Gross form in physical coordinates |
+| [FormConjugation.lean](Froehlich/Full/Position/Gross/FormConjugation.lean) | Gross conjugation of the independently defined physical form |
+| [Hamiltonian.lean](Froehlich/Full/Position/Gross/Hamiltonian.lean) | The full Gross Hamiltonian and its exact operator domain |
+| [Transform.lean](Froehlich/Full/Position/Gross/Transform.lean) | Gross transport of the entire physical form domain |
+| [Unitary.lean](Froehlich/Full/Position/Gross/Unitary.lean) | The physical Gross unitary and its LLP representation |
 
 ## Froehlich/Gross
 
@@ -493,6 +565,6 @@ Run `python3 scripts/update_index.py` after adding or renaming modules.
 
 | File | Mathematical content |
 | --- | --- |
-| [Basic.lean](Froehlich/Interaction/Basic.lean) | The singular interaction form |
+| [Basic.lean](Froehlich/Interaction/Basic.lean) | Auxiliary commutator estimates for the singular interaction |
 | [TailBound.lean](Froehlich/Interaction/TailBound.lean) | Uniform ultraviolet tail estimate |
 | [Zero.lean](Froehlich/Interaction/Zero.lean) | Zero coupling |

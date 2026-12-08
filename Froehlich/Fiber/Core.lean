@@ -24,10 +24,10 @@ open scoped Topology
 namespace Froehlich.Fiber
 
 /-- The finite-particle part of the actual maximal free operator domain. -/
-def freeCore (P : Momentum) : Submodule ℂ Fock.Space :=
+def freeCore (P : Fock.Momentum) : Submodule ℂ Fock.Space :=
   Fock.finiteParticle ⊓ (freeHamiltonian P).domain
 
-theorem freeHamiltonian_cutoff_graph (P : Momentum) (m : ℕ)
+theorem freeHamiltonian_cutoff_graph (P : Fock.Momentum) (m : ℕ)
     (u : (freeHamiltonian P).domain) :
     (Fock.cutoff m u, Fock.cutoff m (freeHamiltonian P u)) ∈ (freeHamiltonian P).graph := by
   apply (freeHamiltonian_graph_iff P _ _).mpr
@@ -38,11 +38,11 @@ theorem freeHamiltonian_cutoff_graph (P : Momentum) (m : ℕ)
       (show (0, 0) ∈ (freeHamiltonian P).graph from Submodule.zero_mem _) n
     simpa only [Fock.cutoff_apply, ite_eq_right hn, lp.coeFn_zero, Pi.zero_apply] using hz
 
-theorem cutoff_mem_freeDomain (P : Momentum) (m : ℕ) (u : (freeHamiltonian P).domain) :
+theorem cutoff_mem_freeDomain (P : Fock.Momentum) (m : ℕ) (u : (freeHamiltonian P).domain) :
     Fock.cutoff m u ∈ (freeHamiltonian P).domain :=
   (freeHamiltonian P).mem_domain_of_mem_graph (freeHamiltonian_cutoff_graph P m u)
 
-theorem freeHamiltonian_cutoff (P : Momentum) (m : ℕ) (u : (freeHamiltonian P).domain) :
+theorem freeHamiltonian_cutoff (P : Fock.Momentum) (m : ℕ) (u : (freeHamiltonian P).domain) :
     freeHamiltonian P ⟨Fock.cutoff m u, cutoff_mem_freeDomain P m u⟩ =
       Fock.cutoff m (freeHamiltonian P u) :=
   (freeHamiltonian P).mem_graph_snd_inj
@@ -50,7 +50,7 @@ theorem freeHamiltonian_cutoff (P : Momentum) (m : ℕ) (u : (freeHamiltonian P)
     (freeHamiltonian_cutoff_graph P m u) rfl
 
 /-- Finite-sector vectors in the maximal free domain determine the whole free graph. -/
-theorem freeHamiltonian_hasCore (P : Momentum) : (freeHamiltonian P).HasCore (freeCore P) := by
+theorem freeHamiltonian_hasCore (P : Fock.Momentum) : (freeHamiltonian P).HasCore (freeCore P) := by
   apply LinearPMap.hasCore_of_approximation _ (freeHamiltonian_isClosed P) _ inf_le_right
   intro u
   refine ⟨fun m => ⟨Fock.cutoff m u, cutoff_mem_freeDomain P m u⟩,

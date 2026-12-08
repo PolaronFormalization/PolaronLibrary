@@ -1,14 +1,14 @@
 module
 
-public import Froehlich.Full.PositionForm
-public import MathPhys.QFT.ParticleField.Parity
+public import Froehlich.Full.Form
+public import MathPhys.QFT.ParticleField.Momentum.Parity
 
 /-!
-# Parity of the physical ultraviolet limit
+# Parity of the momentum ultraviolet limit
 
-The independently defined full position-space cutoff field is odd under
+The independently defined full momentum-space cutoff field is odd under
 phonon parity. Uniqueness of its ultraviolet limit gives the same identity
-for the singular physical interaction. No full/fiber decomposition is
+for the singular momentum interaction. No full/fiber decomposition is
 used to identify this sign transformation.
 -/
 
@@ -24,7 +24,7 @@ namespace Froehlich.Full
 theorem cutoffInteraction_parity (α : ℝ≥0) (Λ : ℝ) (u v : ParticleField.EnergySpace) :
     cutoffInteraction α Λ (ParticleField.parityEnergy u) (ParticleField.parityEnergy v) =
       -cutoffInteraction α Λ u v :=
-  ParticleField.fieldForm_parity (cutoffL2 α Λ) u v
+  ParticleField.Momentum.fieldForm_parity (cutoffL2 α Λ) u v
 
 theorem interaction_parity (α : ℝ≥0) (u v : ParticleField.EnergySpace) :
     interaction α (ParticleField.parityEnergy u) (ParticleField.parityEnergy v) =

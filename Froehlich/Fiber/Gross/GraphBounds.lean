@@ -41,7 +41,7 @@ theorem freeGraphConstant_nonneg (α : ℝ≥0) {K : ℝ} (hK : 0 < K)
   positivity
 
 theorem dressingOperator_graph_bound (α : ℝ≥0) (K : ℝ) (hK : 0 < K)
-    (P : Momentum) (u : (freeHamiltonian P).domain) :
+    (P : Fock.Momentum) (u : (freeHamiltonian P).domain) :
     ‖(u : Fock.Space)‖ + ‖dressingOperator α K hK P u‖ ≤
       dressingGraphConstant α K * (‖(u : Fock.Space)‖ + ‖freeHamiltonian P u‖) := by
   have ha : 0 ≤ 1 / 4 + dressingGraphError α K := by
@@ -52,7 +52,7 @@ theorem dressingOperator_graph_bound (α : ℝ≥0) (K : ℝ) (hK : 0 < K)
     (dressingRestriction_relative_bound α K hK P (by norm_num : (0 : ℝ) < 1 / 4)) u
 
 theorem dressingOperator_graph_reverse_bound (α : ℝ≥0) (K : ℝ) (hK : 0 < K)
-    (hsmall : dressingGraphError α K < 1 / 2) (P : Momentum) (u : (freeHamiltonian P).domain) :
+    (hsmall : dressingGraphError α K < 1 / 2) (P : Fock.Momentum) (u : (freeHamiltonian P).domain) :
     ‖(u : Fock.Space)‖ + ‖freeHamiltonian P u‖ ≤
       freeGraphConstant α K * (‖(u : Fock.Space)‖ + ‖dressingOperator α K hK P u‖) :=
   (freeHamiltonian P).perturb_graph_reverse_bound (dressingRestriction α K hK P)
@@ -61,13 +61,13 @@ theorem dressingOperator_graph_reverse_bound (α : ℝ≥0) (K : ℝ) (hK : 0 < 
     (dressingRestriction_relative_bound α K hK P (by norm_num : (0 : ℝ) < 1 / 4)) u
 
 /-- Uniform forward graph comparison at the fixed admissible cutoff. -/
-theorem cutoff_graph_bound (α : ℝ≥0) (P : Momentum) (u : (freeHamiltonian P).domain) :
+theorem cutoff_graph_bound (α : ℝ≥0) (P : Fock.Momentum) (u : (freeHamiltonian P).domain) :
     ‖(u : Fock.Space)‖ + ‖dressingOperator α (cutoff α) (cutoff_pos α) P u‖ ≤
       dressingGraphConstant α (cutoff α) * (‖(u : Fock.Space)‖ + ‖freeHamiltonian P u‖) :=
   dressingOperator_graph_bound α (cutoff α) (cutoff_pos α) P u
 
 /-- Uniform reverse graph comparison at the fixed admissible cutoff. -/
-theorem cutoff_graph_reverse_bound (α : ℝ≥0) (P : Momentum) (u : (freeHamiltonian P).domain) :
+theorem cutoff_graph_reverse_bound (α : ℝ≥0) (P : Fock.Momentum) (u : (freeHamiltonian P).domain) :
     ‖(u : Fock.Space)‖ + ‖freeHamiltonian P u‖ ≤
       freeGraphConstant α (cutoff α) *
         (‖(u : Fock.Space)‖ + ‖dressingOperator α (cutoff α) (cutoff_pos α) P u‖) :=

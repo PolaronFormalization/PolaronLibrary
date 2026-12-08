@@ -1,153 +1,110 @@
-# Mathematical provenance
+# Mathematical sources and conventions
 
-This library adapts selected definitions and proof arguments from the two
-read-only reference projects and develops additional general interfaces and
-new proofs for the cleaned constructions.
-The references were cloned at these exact revisions:
+PolaronLibrary contains general operator and quantum-field mathematics in
+`MathPhys`, and the concrete Fröhlich model in `Froehlich`. Its definitions
+and proof arguments draw on the following formalization projects and the
+pinned Mathlib dependency recorded in [lake-manifest.json](lake-manifest.json).
 
-- [The-Froehlich-Hamiltonian — d9bc530](https://github.com/PolaronFormalization/The-Froehlich-Hamiltonian/tree/d9bc5305084d8ed4c0fbf507d6d44620e36629a9)
-- [Absence-of-eigenvalues-at-weak-coupling — 3108f80](https://github.com/PolaronFormalization/Absence-of-eigenvalues-at-weak-coupling/tree/3108f80264a36b5b5ca04bb0beb1db113b9ecbe6)
+## Reference revisions and license
 
-The old repositories have not been edited. This library does not import them.
-The initial source draft was recovered unchanged from the conversation's
-starter archive before any changes were made.
-
-[verification/references.json](verification/references.json) records the
-full commit identifiers, the starter archive digest, and SHA-256 digests of
-the selected reference files. The shared `GW/` files in that inventory were
-checked to be byte-for-byte identical between the two recorded revisions.
-The Apache-2.0 license from the second repository is preserved in [LICENSE](LICENSE).
-
-## Source correspondence
-
-All migrated modules have been renamed, reorganized, documented and adapted
-to the new interfaces. This is a mathematical source map, not a proof of
-whole-repository equivalence.
-
-| Current mathematics | Reference source / change |
+| Reference project | Recorded revision |
 | --- | --- |
-| Operators/Adjoint, SelfAdjoint | `GW/Operators/Adjoints.lean`, `GW/Conventions.lean`; reuse Mathlib's self-adjointness predicate, with an explicit equivalence theorem. |
-| Operators/Inverse, Shift | Relevant parts of `GW/Operators/InverseOperator.lean` and `SelfadjointCriterion.lean`; use actual partially defined shifts and shortened namespaces. |
-| Operators/Resolvent, Unitary | `GW/Operators/ResolventAlgebra.lean`; preserve full bounded two-sided inverse conditions; unitary conjugation generalized to distinct ambient spaces with orientation `U A U⁻¹`. |
-| Spectral/Basic, Eigenvalues, GroundEnergy | `Froehlich/Nodes/DF01.lean`; extract model-independent concepts into `LinearPMap`. |
-| Spectral/Unitary | Newly assembled general spectral/eigenvalue invariance proofs using the exact unitary and resolvent APIs. |
-| Forms/Polarization, Riesz | `GW/Operators/Polarization.lean`; preserve the conjugate-linear first-slot convention. |
-| Forms/CoerciveInverse | `GW/Operators/CoerciveBounded.lean`; bounded inverse via coercivity and orthogonal range. |
-| Other Forms modules | Selected parts of `GW/Operators/FormRepresentation.lean`; separate coercive data, solution, energy space, operator construction and exact representation. |
-| Forms/Unitary | New embedding-transport construction and graph-uniqueness proof, generalized to different ambient Hilbert spaces. |
-| Forms/Equivalence | New identification theorem for separately defined forms with different complete energy coordinates. The proof compares both directions of the exact weak graphs and includes the operator domains. |
-| Measure/L2 | `GW/Conventions.lean` and `GW/Analysis/L2Quotient.lean`, extending Mathlib's L² representation. |
-| Fock/Configuration, Sectors, Basic, Vacuum | `GW/Fock/Sectors.lean`; preserve scalar vacuum, symmetric L² sectors and Hilbert direct-sum norm. |
-| Fock/Permutation, Symmetrization | `GW/Fock/Coordinates.lean`, `GW/Fock/Symmetrization.lean`; normalized permutation average and its exact range. |
-| Operators/Truncation, Diagonal, DiagonalCore | `GW/Fock/Sectors.lean`, `Number.lean`, `NumberCore.lean`; extract arbitrary Hilbert-sum results from the concrete Fock setting. |
-| Fock/FiniteParticle, Number, NumberPower | Specializations of the general diagonal theory; real-power coefficient simplified using `Real.rpow_zero`. |
-| Fock/Parity | Newly proved unitary involution on the canonical sectors and number-domain commutation. |
-| ParticleField/Basic, Phase | `GW/Fock/Sectors.lean`, `GW/Analysis/BridgePhaseDerivative.lean`; preserve the negative plane-wave convention. |
-| Fock/Momentum, Fiber/Symbol, Fiber/Weights | `Froehlich/Nodes/EN01.lean`; retain the symbol `‖Σ kᵢ - P‖² + n` and the corresponding weights. |
-| FormFactor/Basic, Cutoff, Gross/Coefficient | `GW/Model/Coefficient.lean`; canonical nonnegative coupling, closed cutoff ball and negative dressing coefficient. |
-| Measure/Radial, FormFactor/Integrability | New concise proofs using pinned Mathlib radial-power integration and ball volume; recover cutoff L² existence from `GW/Model/ModelFrohlichEstimates.lean` and strengthen its upper norm bound to an exact formula. |
-| Full/FormFactor | The original position-dependent scalar coefficient with its negative phase convention. |
-| Coupling/Coefficient, Sign, FiberForm, FullForm, Fiber, Full, Spectrum, Normalization | `Froehlich/Nodes/GW05.lean` supplies the convention. The new implementation proves the actual signed cutoff limit, constructs its associated operators, and proves parity/identity equivalence with exact domains, resolvents, spectra and eigenvalues. |
-| Measure/Multiplier, Operators/Multiplier and its extensions | `GW/Analysis/L2Quotient.lean`, `GW/Analysis/RealMultiplier.lean`, and the range criterion from `GW/Operators/SelfadjointCriterion.lean`; maximal domains and the bounded multiplier interface are separated. |
-| Spaces/WeightedL2, WeightedSubspace, WeightedEstimates | `GW/Spaces/WeightedL2.lean`, `WeightedCarrier.lean`; use complete normalized coordinates and bounded-Borel invariance for closed sector subspaces. |
-| Operators/BlockShift, Fock/Coordinates, Creation, Operators, NumberRoot, Field | Adjacent-sector formulas and estimates from `GW/Fock/CreationSymmetrization.lean`, `FockFieldDefinition.lean`, and related Fock sources, reorganized through general block shifts and exact number-root-domain inputs. |
-| Fock/Commutator, EnergyCommutator, EnergyField, MomentumForm | New proofs against the cleaned sector and energy-domain APIs; the mathematical momentum-commutator argument corresponds to the absence project's `FB01` low/high decomposition. No mixed momentum-number domain is silently required. |
-| Forms/EnergyForm, RelativeBound, Bounded, Cross, CrossOperator, Continuity | New modular perturbation, comparison and continuity interfaces. They construct operators from concrete form data through the existing representation proof. |
-| Forms/UniformLimit | The bounded-form Cauchy construction used in `GW/Operators/UniformFormLimit.lean`, extracted as a general `FormApproximation` interface with a directed index set, diagonal error, operator-norm limit, uniqueness and inherited bounds. |
-| Measure/RadialTail, FormFactor/Tail, TailVector, Shell, ShellMomentum | New direct radial integration and coefficient proofs for the Lieb–Yamazaki tail; corresponding estimates occur in absence `FB01TailNorm`, `FB01FormFactors`, and `FB01LiebYamazaki`. |
-| Fiber/Energy, Kinetic, EnergyIdentity | Absence `EN01`, `EN02Number`, `FB01KineticDomain`, `FB01KineticAssembly`; direct full-domain sector integration replaces the old bounded-core detour. |
-| Fiber/EnergyDomain, Free, Zero | Exact physical weighted domain, a new reciprocal-adjoint proof of the free maximal graph, and associated-operator uniqueness at zero coupling. Same free symbol as absence `EN01Graph` and `FD02FreeForm`. |
-| Fiber/Hamiltonian, Cutoff, CutoffLimit, Splitting, Characterization | Concrete singular commutator form construction, proof of its identification with the original cutoff fields, arbitrary split independence, and the complete ultraviolet-limit graph characterization. These are new definitions and proofs in the new interfaces, not imports of legacy constructors. |
-| Fiber/WeightContinuity, ActionContinuity, Continuity | New uniform coefficient estimates and a continuous bounded representative of the shifted form; these prove norm continuity of the actual fiber resolvent. |
-| Measure/OperatorField, Operators/DirectIntegral, Full/Fibered | New resolvent-based direct-integral construction. The measurability and uniform bound are proved for the model, and the graph/domain include global L² integrability of the action. |
-| Measure/Dilation, Fourier/Physical | Generalize `GW/Analysis/Fourier.lean` to arbitrary finite-dimensional real inner-product spaces, retaining the physical `2π` normalization. |
-| Measure/ProductSimple, ProductIsometry, IndicatorLimit, RectangleDensity, Product | Extract and reorganize the general iterated/product L² construction from `GW/Fock/FockAmplification.lean`: simple-function extension, finite-rectangle density, and a surjective linear isometry. |
-| Measure/Dominated, ProductAE, ProductSwap | General dominated-convergence and product-space arguments, with new almost-everywhere slice interfaces and coordinate-swap formulas. The construction avoids assuming joint measurability of arbitrary nested L² representatives. |
-| Fourier/Map, Modulation, Product, Shear; Measure/Shear | Generalize the Fourier modulation argument in `GW/Analysis/Fourier.lean` and add bounded-map naturality, partial Fourier on product L², and the measurable spectator-dependent Fourier–shear identity on the complete spaces. |
-| Spaces/HilbertSum, Measure/MultiplierContinuity | Generalized dominated-convergence arguments corresponding to `GW/Analysis/SeriesDomination.lean` and `L2Domination.lean`. |
-| Measure/UnitaryFamily, Fock/Translation, TranslationField, ParticleField/Gauge, Field, LLP | New strong-continuity, L² lifting, exact phase action and field-covariance proofs. They use the same negative physical smearing as `GW/Fock/FockGeneralizedBounds.lean`. |
-| ParticleField/Coordinates, JointCoordinates, MomentumShift | New faithful joint-sector coordinate maps and proof that the actual LLP unitary, expressed in electron momentum, is the literal measure-preserving shear `p = P - Σkᵢ`. |
-| ParticleField/EnergySymbol, EnergyMultiplier, Energy, EnergyAction, EnergyNumber, EnergyIdentity, EnergyDomain, Free | Independently construct the physical free form with weight `√(1+‖p‖²+n)`, its exact global weighted domain, and the maximal free graph. These preserve the physical free symbol and normalization of `GW/Operators/BasicFree.lean`. |
-| Fock/NumberEnergy, NumberTranslation, SmearingContinuity; ParticleField/EnergyShifted, EnergyField, EnergyInteraction | New normalized number coordinates and actual position-dependent creation/annihilation actions. Their field form has the same negative-phase integral pairing as `uvFieldForm` in `GW/Gross/MainUvForm.lean` and its kernel in `GW/Fock/FockGeneralizedBounds.lean`. |
-| Forms/DirectIntegralData, DirectIntegralEmbedding, DirectIntegralForm, DirectIntegralOperator; Full/FiberForm, FiberEnergyForm, CutoffFiberForm, FiberFormBounds, FiberFormLimit | New integration of the concrete forms and their embeddings, exact association with the independently assembled fiber operators, and global relative/ultraviolet bounds. |
-| ParticleField/EnergyCoordinates, LLPMap, EnergyLLPField; Full/FreeLLP, FieldLLP | New full-domain intertwining proofs. The actual momentum shear identifies the independent free weights, and normalized field covariance identifies the physical cutoff pairing with its integrated fiber pairing. |
-| Full/PositionInteraction, PositionError, PositionApproximation, PositionForm | Construct the limit of the literal physical cutoff forms by bounded-form completeness, following the mathematical specification in `GW/Gross/MainUvForm.lean`, `MainUniformFormBound.lean`, and `MainFormH.lean`. The new existence estimates reuse proved fiber bounds through LLP; equality of the separately defined limits follows from uniqueness. |
-| Full/Hamiltonian, Cutoff | Canonical definitions as the associated operators of the physical singular and cutoff forms. Form equivalence proves their LLP decomposition, including complete graphs/domains, and identifies their genuine resolvents with the fiber resolvents. |
-| Full/Characterization, Zero | Physical weak and ultraviolet-limit graph/domain descriptions, a literal cutoff-field integral graph, and zero-coupling equality with the independent maximal free operator. These expose the physical specification corresponding to `GW/Gross/MainFormH.lean` without legacy carrier imports. |
-| Forms/Comparison, Fiber/CutoffHamiltonian, CutoffContinuity, CutoffConvergence | New common-shift perturbation and inverse comparison proofs give actual cutoff operators for every real cutoff and quantitative norm-resolvent convergence, uniform in momentum. |
-| Measure/OperatorFieldBounds, Operators/UnitaryBounds, Full/CutoffLimit | The uniform fiber estimate is lifted to the genuine full cutoff resolvents in both total momentum and particle position, using the proved resolvent identification and preserving the bound under LLP. |
+| [The Fröhlich Hamiltonian](https://github.com/PolaronFormalization/The-Froehlich-Hamiltonian) | [`d9bc5305084d8ed4c0fbf507d6d44620e36629a9`](https://github.com/PolaronFormalization/The-Froehlich-Hamiltonian/tree/d9bc5305084d8ed4c0fbf507d6d44620e36629a9) |
+| [Absence of eigenvalues at weak coupling](https://github.com/PolaronFormalization/Absence-of-eigenvalues-at-weak-coupling) | [`3108f80264a36b5b5ca04bb0beb1db113b9ecbe6`](https://github.com/PolaronFormalization/Absence-of-eigenvalues-at-weak-coupling/tree/3108f80264a36b5b5ca04bb0beb1db113b9ecbe6) |
 
-## Additional foundation constructions
+[verification/references.json](verification/references.json) records these
+revisions and SHA-256 digests of the selected reference files. It also records
+which `GW/` sources are identical in the two references.
 
-The following additions complete the shared model foundations in the current
-release. The proofs use the new carriers and domain APIs throughout.
+The **Apache-2.0** license from the second repository is preserved in
+[LICENSE](LICENSE). The released library builds from its own sources and
+the pinned Mathlib packages.
 
-| Current mathematics | Reference source / change |
+## General mathematics
+
+Paths beginning with `GW/` below refer to the recorded reference projects.
+Paths in the first column are relative to `MathPhys/Analysis`.
+
+| Library area | Mathematical content | Reference arguments |
+| --- | --- | --- |
+| `Operators/Adjoint`, `SelfAdjoint`, `Inverse`, `Shift`, `Resolvent`, `Unitary` | Partially defined operators, adjoints, self-adjointness, bounded resolvents and unitary conjugation of complete graphs. | `GW/Operators/Adjoints.lean`, `InverseOperator.lean`, `SelfadjointCriterion.lean`, `ResolventAlgebra.lean`. |
+| `Operators/Nonreal*`, `Perturbation`, `RelativeResolvent`, `KatoRellich` | Nonreal inverses and self-adjoint relatively bounded perturbations on the operator domain. | `GW/Operators/KatoRellich.lean`. |
+| `Operators/Core*`, `SymmetricClosure` | Graph approximation, core transport and closed symmetric operators. | `GW/Operators/CoreInterface.lean`, `ClosureCore.lean`; Mathlib's `HasCore`. |
+| `Forms/Polarization`, `Riesz`, `Coercive*`, `AssociatedOperator`, `Representation` | Sesquilinear forms, coercive inverses and the exact form-to-operator representation. | `GW/Operators/Polarization.lean`, `CoerciveBounded.lean`, `FormRepresentation.lean`. |
+| `Forms/OperatorDomain`, `OperatorCompletion`, `Canonical`, `ScalarShift`, `Semibounded` | Canonical energy completion and recovery of a semibounded self-adjoint operator from its form. | `GW/Operators/CanonicalForm.lean`. |
+| `Forms/UniformLimit`, `TailApproximation`, `Comparison` | Bounded-form limits, inherited relative bounds, uniqueness and resolvent comparison. | `GW/Operators/UniformFormLimit.lean` and the cutoff-form estimates in `GW/Gross/`. |
+| `Measure/L2`, `Multiplier*`, `Spaces/Weighted*` | L² representatives, maximal multiplier domains, weighted Hilbert spaces and normalized energy coordinates. | `GW/Analysis/L2Quotient.lean`, `RealMultiplier.lean`; `GW/Spaces/WeightedL2.lean`, `WeightedCarrier.lean`. |
+| `Measure/Product*`, `RectangleDensity`, `Fourier/*` | Iterated/product L² isometries, physical Fourier transform, modulation and measurable shears. | `GW/Fock/FockAmplification.lean`; `GW/Analysis/Fourier.lean`. |
+| `Measure/Dominated`, `MultiplierContinuity`, `Spaces/HilbertSum*` | Dominated convergence for L² maps, Hilbert sums and operator families. | `GW/Analysis/L2Domination.lean`, `SeriesDomination.lean`. |
+| `Spectral/*`, `Operators/Schur`, `Forms/Schur` | Spectra, eigenvalues, lower bounds, unitary invariance and bounded Schur elimination. | The absence project's `Froehlich/Nodes/DF01.lean` and Schur arguments. |
+
+## Fock and particle-field mathematics
+
+Paths in the first column are relative to `MathPhys/QFT`.
+
+| Library area | Mathematical content | Reference arguments |
+| --- | --- | --- |
+| `Fock/Configuration`, `Sectors`, `Permutation`, `Symmetrization`, `Basic`, `Vacuum` | Scalar vacuum, symmetric L² sectors, normalized permutation average and the Hilbert direct sum. | `GW/Fock/Sectors.lean`, `Coordinates.lean`, `Symmetrization.lean`. |
+| `Fock/Creation`, `Operators`, `Adjoints`, `NumberRoot`, `Field` | Adjacent-sector creation and annihilation, their maximal domains and the field on the number-root domain. | `GW/Fock/CreationSymmetrization.lean`, `FockFieldDefinition.lean`, `FockAdjoints.lean`. |
+| `Fock/Number*`, `Momentum*`, `SecondQuantization*`, `SupportCutoff*` | Number, total momentum and second-quantized multipliers, including exact graph domains and cutoffs. | `GW/Fock/Number.lean`, `NumberCore.lean`; the absence project's energy-sector constructions. |
+| `Fock/Tensor*`, `Exponential*`, `Weyl*` | Exponential-vector density, Weyl unitaries, continuity and number/momentum covariance. | `GW/Fock/FockExponential.lean`, `FockExponentialTotality.lean`, `FockWeyl.lean`, `FockWeylLipschitz.lean`, `FockNumberConjugation.lean`, `FockFieldConjugation.lean`. |
+| `Fock/FieldCutoff`, `FieldSelfAdjoint`, `FieldCore`, `CCR*` | Essential self-adjointness, field cores, weak CCR on the number-root domain and operator CCR on the number domain. | `GW/Fock/FockFieldSelfadjoint.lean`; the absence project's creation norm identity. |
+| `Fock/Convolution*`, `FieldSquare*`, `Dressing*` | Singular-annihilation limits, double-field estimates and Weyl energy identities. | `GW/Gross/MainSingularAnnihilationLimit.lean`, `MainDressedSmall.lean` and related Gross estimates. |
+| `ParticleField/Phase`, `Field`, `Energy*`, `Momentum/*`, `LLP*`, `MomentumShift`, `Weyl*` | Physical particle-field spaces, momentum and position actions, free form domains, momentum shear and Weyl covariance. | `GW/Fock/FockGeneralizedBounds.lean`, `FockFiberWeyl.lean`; `GW/Analysis/BridgePhaseDerivative.lean`; `GW/Operators/BasicFree.lean`. |
+
+## Fröhlich model
+
+Paths in the first column are relative to `Froehlich`.
+
+| Library area | Mathematical content | Reference arguments |
+| --- | --- | --- |
+| `FormFactor/*`, `Gross/Coefficient`, `Integrability`, `Momentum` | Singular coefficient, cutoff L² functions, radial tail integrals and Gross dressing coefficients. | `GW/Model/Coefficient.lean`, `ModelFrohlichEstimates.lean`; the absence project's `FB01` form-factor and Lieb–Yamazaki estimates. |
+| `Fiber/Symbol`, `Weights`, `Energy*`, `Kinetic`, `Free` | Free symbol `‖Σkᵢ − P‖² + n`, weighted form domain and maximal free operator graph. | The absence project's `EN01`, `EN02Number`, `FB01KineticDomain`, `FB01KineticAssembly`, `FD02FreeForm`. |
+| `Fiber/Interaction`, `Form`, `Hamiltonian`, `Cutoff*`, `Splitting` | Cutoff fields, ultraviolet form limit, low/high commutator identity, self-adjoint Hamiltonian and norm-resolvent convergence. | The absence project's `FB01` decomposition and tail bounds; `GW/Gross/MainUvForm.lean`, `MainUniformFormBound.lean`, `MainFormH.lean`. |
+| `Full/Interaction`, `Form`, `Hamiltonian`, `Cutoff*`, `Position/*` | Independently defined full forms, position and momentum Hamiltonians, exact operator domains and cutoff convergence. | `GW/Gross/MainUvForm.lean`, `MainUniformFormBound.lean`, `MainFormH.lean`. |
+| `DirectIntegral/*`, `Decomposition/*` | Integration of the fiber forms and operators over total momentum, and exact free, field and Hamiltonian LLP identities. | The uniform fiber estimates above and the full-space form specifications in `GW/Gross/`. |
+| `Fiber/Weyl*`, `DirectIntegral/Weyl`, `Full/Position/Weyl` | General Weyl transformations of fiber and full energy domains, with norm and continuity estimates. | `GW/Fock/FockFiberWeyl.lean` and the Weyl energy arguments in `GW/Gross/`. |
+| `Gross/*`, `Fiber/Gross/*`, `DirectIntegral/Gross/*`, `Full/Gross/*` | Dressed operators, coefficient cancellation, relative bounds, free dressed domains, inverse-Gross interacting domains and cores. | `GW/Gross/MainTails.lean`, `MainDressedSmall.lean`, `MainGrossConvergence.lean`, `MainDomain.lean`. |
+| `Coupling/*`, `Fiber/Reflection*`, `Conjugation*` | Signed-coupling normalization, parity, momentum reflection and scalar conjugation. | The absence project's `GW05` convention and `SY01` symmetry arguments. |
+
+## Current conventions
+
+- The concrete bosonic Fock space uses one-particle momentum space `ℝ³`,
+  symmetric L² sectors and a scalar vacuum sector. Its canonical carrier
+  names are `Fock.Momentum`, `Fock.OneParticleSpace` and `Fock.Space`;
+  the particle-field carrier is `ParticleField.Space`.
+- The canonical coupling is `α : ℝ≥0`, with coefficient
+  `v_α(k) = √α / ‖k‖`. Its point value at `k = 0` is zero. Ultraviolet
+  cutoffs use closed balls `‖k‖ ≤ Λ`.
+- Inner products and sesquilinear forms are conjugate-linear in their first
+  argument and linear in their second argument.
+- The physical Fourier normalization is `(2π)^(-3/2)` with phase
+  `exp(-i p·x)`. Position-dependent smearing has phase `exp(-i k·x)`.
+- Unitary conjugation means `U A U⁻¹` and transports the complete operator
+  graph and domain.
+- The full Hamiltonian uses electron momentum `p`; the fiber Hamiltonian
+  uses fixed total momentum `P`. The LLP map in momentum coordinates is
+  the measure-preserving shear `p = P − Σkᵢ`.
+- The signed coefficient `g/‖k‖` corresponds to `α = g²`, with the proved
+  parity relation accounting for the sign of `g`.
+
+## Mathematical identifications
+
+The following equalities connect useful descriptions of the same model:
+
+| Theorem | Identification |
 | --- | --- |
-| Forms/OperatorDomain, OperatorCompletion, Canonical, ScalarShift, Semibounded | Canonical energy completion argument in `GW/Operators/CanonicalForm.lean`, reorganized around Mathlib self-adjoint operators and exact recovery of the original operator. |
-| Operators/NonrealBounds, NonrealRange, NonrealResolvent, Perturbation, RelativeResolvent, KatoRellich | `GW/Operators/KatoRellich.lean`; actual nonreal inverse construction, relative-resolvent factorization and self-adjointness on the full original domain. |
-| Operators/Invertibility, LowerResolvent; Spectral/SelfAdjoint, LowerBound | New short consequences of the actual self-adjoint graph/range theory: bounded inverses from lower norm bounds, real-axis confinement, and resolvents below a quadratic lower bound. |
-| Forms/EnergyRestriction, EnergyPerturbation; Fiber/CutoffDomain, Full/CutoffDomain | New common abstraction for bounded energy-space fields. It recovers the whole finite-cutoff free domain and literal operator-sum action corresponding to the cutoff conclusions in `GW/Gross/MainDomain.lean`. |
-| Operators/BlockShiftAdjoint; Fock/Adjoints | Single-coordinate test argument from `GW/Fock/FockAdjoints.lean`, extracted for general maximal block shifts and then specialized to actual creation/annihilation. |
-| Fock/Tensor*, Exponential*, WeylCore, Weyl, WeylContinuity | Exponential-vector construction and totality from `GW/Fock/FockExponential.lean`, `FockExponentialTotality.lean`, `FockWeyl.lean` and `FockWeylLipschitz.lean`, split into tensor density, totality, extension, group and continuity proofs. |
-| Operators/SymmetricClosure; Fock/FieldCutoff, FieldSelfAdjoint, FieldCore | Prove the field essential self-adjointness conclusion of `GW/Fock/FockFieldSelfadjoint.lean` by a new short deficiency-vector argument: particle-cutoff boundary estimates and harmonic divergence, followed by the actual symmetric-closure range criterion. Exact weak graph/domain and finite-particle/exponential core characterizations are included. |
-| Fock/NumberDomains, NumberGraph, ExponentialCore, WeylNumber*, WeylRoot*, WeylField | Actual number and number-root graph identities corresponding to `GW/Fock/FockNumberConjugation.lean` and `FockFieldConjugation.lean`; the new proof uses exponential graph cores and closed maximal operators. |
-| Fock/RealMultiplier, SecondQuantization, MomentumCutoff, WeylSecondQuantization* | New maximal real-multiplier and second-quantization interface with literal Weyl graph identities. Bounded one-particle cutoffs and closed-graph limits preserve cancellations in total momentum. |
-| Fock/SupportCutoff*, NumberCutoff; Measure/CutoffProjection, CutoffLimit | New exact configuration-indicator second quantization, contraction/projection identities and strong or graph convergence under almost-everywhere exhausting measurable cutoffs. |
-| Fock/Convolution*, FieldNumberBounds, FieldSquare, FieldSquareContinuity | The singular-annihilation and double-field estimates of `GW/Gross/MainSingularAnnihilationLimit.lean`, `MainDressedSmall.lean` and adjacent sources, rebuilt on normalized graph coordinates with explicit operator-norm limits. |
-| Gross/Coefficient, Integrability, Momentum, Convolution, Singular, Cutoff*, Energy*, Cancellation, Centering | The negative dressing specification in `GW/Model/Coefficient.lean` and estimates in `GW/Gross/MainTails.lean`, `MainDressedSmall.lean`, `MainGrossConvergence.lean`; the new common coefficient layer serves both physical and fiber constructions. |
-| Fock/DressingForm, DressingBounds, WeylEnergy; Fiber/Gross/Transform, Cancellation, FormConjugation | New explicit abstract dressing form and actual Weyl energy identity. The concrete form conjugation follows by the fixed-dressing ultraviolet limit, using proved coefficient cancellation, rather than assuming the target identity. |
-| Fiber/Gross/Graph*, Singular, MomentumGraph, FieldGraph, NumberGraph, Dressed*, Admissible, Hamiltonian | Actual dressed sum, singular action limit, form pairing, uniform Kato–Rellich estimates and exact free domain. They implement the mathematical Gross-domain foundation of `GW/Gross/MainDomain.lean` on the cleaned fiber carrier. |
-| ParticleField/Weyl, WeylLLP; Fiber/Gross/Energy*, Full/Gross/Energy, FiberEnergy, Transform, Unitary | Literal position-dependent Weyl unitary and complete physical energy-domain transformation, with the proved LLP identification. Mathematical normalization agrees with `GW/Fock/FockFiberWeyl.lean`. |
-| Full/Free; Full/Gross/FormField, Graph, GraphPairing, Form, FormConjugation, Hamiltonian | Integrate actual continuous dressed forms and graph maps with uniform constants. Prove the complete physical free domain, actual physical Gross form identity, interacting operator conjugation and full inverse-Gross domain formula. |
-| Operators/Core, CoreUnitary, CorePerturbation; ParticleField/FiniteParticle, Core; Fiber/Core; Fiber/Gross/Core, Full/Gross/Core | Extend Mathlib’s existing `HasCore` with graph approximation and transport arguments from `GW/Operators/CoreInterface.lean`, `ClosureCore.lean` and `GW/Gross/MainDomain.lean`, retaining actual domains and canonical finite-sector approximation. |
-| Fock/CCRCore, CCR, CCRCommutation | The actual vacuum-sector calculation and proved Weyl covariance yield the weak CCR on the entire number-root domain, the creation norm identity corresponding to absence `FC06.smeared_creation_norm_identity`, and all three operator CCR identities on `D(N)` with explicit product domains. |
-| Fock/ParityNumber, ParityField; ParticleField/Parity*; Coupling/*Parity | Actual `(-1)^n` covariance, including number-root coordinates and physical fields, used to prove the negative signed-coupling case. |
-| Fock/Reflection*, Conjugation*; FormFactor/Reflection; Fiber/Reflection*, Conjugation* | The independent symmetries in absence `Froehlich/Nodes/SY01SectorMaps.lean`, `SY01Creation.lean`, `SY01Annihilation.lean`, `SY01FieldReflection.lean`, `SY01FieldConjugation.lean`, and `SY01Hamiltonian.lean`, implemented on literal sector wave functions and complete operator graphs. |
-| Operators/Schur; Forms/Schur | General bounded block elimination, inverse/kernel identities and Hermitian completion of the square, extracting the algebra used by the absence paper's Schur argument. Its physical low/high-sector compression is a later paper specialization. |
+| `Fiber.interaction_eq_splitForm` | The ultraviolet cutoff limit equals the low/high commutator form. |
+| `Fiber.form_eq_splitForm` | The total fiber form equals the closed form supplied by the commutator bounds. |
+| `Full.hamiltonian_eq_fourier` | The full momentum and position Hamiltonians are Fourier conjugates. |
+| `Decomposition.llp_hamiltonian` | The full momentum Hamiltonian is conjugate to the direct integral of the fiber Hamiltonians. |
 
-## The full-space comparison boundary
+The full cutoff estimates use the proved free and cutoff LLP identities to
+transfer uniform fiber bounds. The full and fiber interacting forms each
+have their own cutoff-limit definition. Operator identifications include
+the exact domains; the direct-integral domain requires one global L²
+representative of the fiber action.
 
-The legacy `GW/Gross/MainFormH.lean` and the new `Full.hamiltonian` both
-specify the full operator through the ultraviolet limit of physical field
-forms on the free form domain. The new library proves the full free-energy
-and domain transport, global cutoff-field covariance, equality of the
-ultraviolet limits, and exact operator decomposition under the actual LLP
-unitary. The direct-integral form and physical form have separate definitions.
-
-The physical cutoff bounds and Cauchy estimates reuse the already proved
-fiber estimates through the energy and field identities. Thus the physical
-definition is independent, while the proof of its existence benefits from
-the fiber analysis. No decomposition identity is assumed to construct the
-physical operator.
-
-The current library also proves the finite-cutoff equality with the complete
-free operator domain, the literal operator-sum action there, the actual Gross
-conjugation, and the inverse-Gross formula for the complete interacting domain.
-Signed-coupling equivalence is proved for actual form-associated operators.
-
-Formal equality across every legacy and new carrier is not claimed. Such a
-comparison would need explicit carrier identifications and matching old
-definitions. The remaining paper work consists of the GW fractional/domain
-regularity conclusions and the absence-of-eigenvalues argument, including its
-specialized compressed operators and estimates.
-
-## Changes requiring attention in later migration
-
-- The library uses Mathlib's `IsSelfAdjoint`, not the old custom conjunction.
-  The density-and-adjoint equivalence is proved in the new library.
-- The general conjugation convention is `U A U⁻¹`. The old
-  `unitaryTransport U A` uses the inverse orientation. The current LLP, Gross and parity identities
-  use this orientation consistently; future comparisons must select `U` or
-  `U.symm` according to their mathematical formula.
-- The canonical coupling is nonnegative `α`, with `√α` in the coefficient.
-  The signed `g` convention remains a compatibility result, not a second model.
-- Number powers retain the original value at the vacuum for all real exponents.
-  Removing the piecewise exponent-zero clause is justified by `Real.rpow_zero`.
-- Three-dimensional concrete Fock sectors are retained. Independence of the
-  Fröhlich interaction does not imply a newly generalized arbitrary-measure
-  Fock construction.
-
-The mathematical review and compilation apply to the completed two base layers.
-They do not claim completion of either paper migration or formal equivalence of
-the entire old and new repositories.
+[REVIEW.md](REVIEW.md) gives the concrete definitions and theorem statements
+for mathematical review. Sharp fractional-domain regularity and absence of
+eigenvalues are paper-specific statements outside these two source layers.

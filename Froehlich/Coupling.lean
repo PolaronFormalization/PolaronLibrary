@@ -48,14 +48,14 @@ theorem couplingSign_mul_abs (g : ℝ) : couplingSign g * |g| = g := by
   · simp [couplingSign, hg, abs_of_neg (lt_of_not_ge hg)]
 
 /-- The signed form factor is a sign times the canonical coefficient. -/
-theorem signed_formFactor (g : ℝ) (k : Momentum) :
+theorem signed_formFactor (g : ℝ) (k : Fock.Momentum) :
     g / ‖k‖ = couplingSign g * formFactor (coupling g) k := by
   unfold formFactor coupling
   change g / ‖k‖ = couplingSign g * (Real.sqrt (g ^ 2) / ‖k‖)
   rw [Real.sqrt_sq_eq_abs, ← mul_div_assoc, couplingSign_mul_abs]
 
 /-- The same identity holds for the closed-ball cutoff coefficients. -/
-theorem signed_cutoffFormFactor (g Λ : ℝ) (k : Momentum) :
+theorem signed_cutoffFormFactor (g Λ : ℝ) (k : Fock.Momentum) :
     (if ‖k‖ ≤ Λ then g / ‖k‖ else 0) = couplingSign g * cutoffFormFactor (coupling g) Λ k := by
   by_cases hk : ‖k‖ ≤ Λ
   · simp only [cutoffFormFactor, ite_eq_left hk]

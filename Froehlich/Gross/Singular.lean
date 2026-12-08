@@ -21,7 +21,7 @@ open scoped NNReal
 namespace Froehlich.Gross
 
 /-- The second momentum moment, without asserting L² membership. -/
-def singularCoefficient (α : ℝ≥0) (K : ℝ) (k : Momentum) : ℂ :=
+def singularCoefficient (α : ℝ≥0) (K : ℝ) (k : Fock.Momentum) : ℂ :=
   (‖k‖ ^ 2 : ℝ) * (coefficient α K k : ℂ)
 
 theorem singularCoefficient_measurable (α : ℝ≥0) (K : ℝ) :
@@ -30,7 +30,7 @@ theorem singularCoefficient_measurable (α : ℝ≥0) (K : ℝ) :
   exact (Complex.continuous_ofReal.measurable.comp (measurable_norm.pow_const 2)).mul
     (Complex.continuous_ofReal.measurable.comp (coefficient_measurable α K))
 
-theorem singularCoefficient_norm_le (α : ℝ≥0) (K : ℝ) (k : Momentum) :
+theorem singularCoefficient_norm_le (α : ℝ≥0) (K : ℝ) (k : Fock.Momentum) :
     ‖singularCoefficient α K k‖ ≤ formFactor α k := by
   by_cases hk : K < ‖k‖
   · have hd : 0 < 1 + ‖k‖ ^ 2 := by positivity
@@ -45,7 +45,7 @@ theorem singularCoefficient_norm_le (α : ℝ≥0) (K : ℝ) (k : Momentum) :
       _ = _ := mul_one _
   · simpa [singularCoefficient, coefficient, hk] using formFactor_nonneg α k
 
-theorem singularCoefficient_norm_sq_le (α : ℝ≥0) (K : ℝ) (k : Momentum) :
+theorem singularCoefficient_norm_sq_le (α : ℝ≥0) (K : ℝ) (k : Fock.Momentum) :
     ‖singularCoefficient α K k‖ ^ 2 ≤ (α : ℝ) * tailFormFactor 1 K k := by
   by_cases hk : K < ‖k‖
   · have hs := pow_le_pow_left₀ (norm_nonneg _) (singularCoefficient_norm_le α K k) 2
@@ -58,13 +58,13 @@ theorem singularCoefficient_norm_sq_le (α : ℝ≥0) (K : ℝ) (k : Momentum) :
   · simp [singularCoefficient, coefficient, tailFormFactor, hk]
 
 theorem singularCoefficient_convolution_integrable (α : ℝ≥0) (K : ℝ) (hK : 0 < K)
-    (q : Momentum) :
+    (q : Fock.Momentum) :
     Integrable (fun k => ‖singularCoefficient α K k‖ ^ 2 / (1 + ‖q - k‖ ^ 2)) volume :=
   convolution_integrable α hK (singularCoefficient_measurable α K)
     (singularCoefficient_norm_sq_le α K) q
 
 theorem singularCoefficient_convolution_le (α : ℝ≥0) (K : ℝ) (hK : 0 < K)
-    (q : Momentum) :
+    (q : Fock.Momentum) :
     (∫ k, ‖singularCoefficient α K k‖ ^ 2 / (1 + ‖q - k‖ ^ 2)) ≤ convolutionError α K :=
   convolution_le α hK (singularCoefficient_measurable α K)
     (singularCoefficient_norm_sq_le α K) q

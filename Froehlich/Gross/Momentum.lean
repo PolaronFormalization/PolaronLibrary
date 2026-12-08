@@ -19,14 +19,14 @@ open scoped NNReal
 
 namespace Froehlich.Gross
 
-def momentumFactor (j : Fin 3) (k : Momentum) : ℂ :=
+def momentumFactor (j : Fin 3) (k : Fock.Momentum) : ℂ :=
   -(k j * ‖k‖ / (1 + ‖k‖ ^ 2) : ℝ)
 
 theorem momentumFactor_measurable (j : Fin 3) : Measurable (momentumFactor j) := by
   unfold momentumFactor
   fun_prop
 
-theorem momentumFactor_bound (j : Fin 3) (k : Momentum) :
+theorem momentumFactor_bound (j : Fin 3) (k : Fock.Momentum) :
     ‖momentumFactor j k‖ ≤ 1 := by
   have hd : 0 < 1 + ‖k‖ ^ 2 := by positivity
   have hj : |k j| ≤ ‖k‖ := by simpa only [Real.norm_eq_abs] using PiLp.norm_apply_le k j
@@ -36,7 +36,7 @@ theorem momentumFactor_bound (j : Fin 3) (k : Momentum) :
   nlinarith [mul_le_mul_of_nonneg_right hj (norm_nonneg k)]
 
 private theorem momentum_factorization (α : ℝ≥0) (K : ℝ) (j : Fin 3)
-    (k : Momentum) :
+    (k : Fock.Momentum) :
     (k j : ℂ) * (coefficient α K k : ℂ) =
       momentumFactor j k * (tailFormFactor α K k : ℂ) := by
   by_cases hk : K < ‖k‖
@@ -49,7 +49,7 @@ private theorem momentum_factorization (α : ℝ≥0) (K : ℝ) (j : Fin 3)
   · simp [coefficient, tailFormFactor, hk]
 
 /-- A first momentum moment of the dressing as an actual one-particle vector. -/
-def momentumCoefficient (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (j : Fin 3) : OneParticleSpace :=
+def momentumCoefficient (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (j : Fin 3) : Fock.OneParticleSpace :=
   MathPhys.L2.boundedMultiplier (momentumFactor j) (momentumFactor_measurable j)
     (Filter.Eventually.of_forall (momentumFactor_bound j)) (tailL2 α K hK)
 
@@ -74,7 +74,7 @@ theorem coefficient_momentum_ae (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (j : Fin 3
 
 theorem momentumCoefficient_norm_le (α : ℝ≥0) (K : ℝ) (hK : 0 < K) (j : Fin 3) :
     ‖momentumCoefficient α K hK j‖ ≤ ‖tailL2 α K hK‖ := by
-  let T : OneParticleSpace →L[ℂ] OneParticleSpace :=
+  let T : Fock.OneParticleSpace →L[ℂ] Fock.OneParticleSpace :=
     MathPhys.L2.boundedMultiplier (momentumFactor j) (momentumFactor_measurable j)
       (Filter.Eventually.of_forall (momentumFactor_bound j))
   have hb : ‖T‖ ≤ 1 := MathPhys.L2.boundedMultiplier_opNorm_le _ _ zero_le_one _

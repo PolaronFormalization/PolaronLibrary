@@ -22,7 +22,7 @@ open scoped NNReal
 namespace Froehlich
 
 /-- The high-momentum coefficient divided by one power of momentum. -/
-def tailFormFactor (α : ℝ≥0) (R : ℝ) (k : Momentum) : ℝ :=
+def tailFormFactor (α : ℝ≥0) (R : ℝ) (k : Fock.Momentum) : ℝ :=
   if R < ‖k‖ then Real.sqrt (α : ℝ) / ‖k‖ ^ 2 else 0
 
 theorem tailFormFactor_measurable (α : ℝ≥0) (R : ℝ) :
@@ -32,8 +32,8 @@ theorem tailFormFactor_measurable (α : ℝ≥0) (R : ℝ) :
     (measurable_const.div (measurable_norm.pow_const 2)) measurable_const
 
 private theorem tail_norm_sq_indicator (α : ℝ≥0) (R : ℝ) :
-    (fun k : Momentum => ‖(tailFormFactor α R k : ℂ)‖ ^ 2) =
-      (closedBall (0 : Momentum) R)ᶜ.indicator
+    (fun k : Fock.Momentum => ‖(tailFormFactor α R k : ℂ)‖ ^ 2) =
+      (closedBall (0 : Fock.Momentum) R)ᶜ.indicator
         (fun k => (α : ℝ) * (‖k‖ ^ 4)⁻¹) := by
   funext k
   by_cases hk : R < ‖k‖
@@ -43,17 +43,17 @@ private theorem tail_norm_sq_indicator (α : ℝ≥0) (R : ℝ) :
   · simp [tailFormFactor, hk, Set.indicator, not_le]
 
 theorem tailFormFactor_memLp (α : ℝ≥0) {R : ℝ} (hR : 0 < R) :
-    MemLp (fun k : Momentum => (tailFormFactor α R k : ℂ)) 2 volume := by
+    MemLp (fun k : Fock.Momentum => (tailFormFactor α R k : ℂ)) 2 volume := by
   apply (memLp_two_iff_integrable_sq_norm
     (Complex.continuous_ofReal.measurable.comp
       (tailFormFactor_measurable α R)).aestronglyMeasurable).mpr
-  change Integrable (fun k : Momentum => ‖(tailFormFactor α R k : ℂ)‖ ^ 2) volume
+  change Integrable (fun k : Fock.Momentum => ‖(tailFormFactor α R k : ℂ)‖ ^ 2) volume
   rw [tail_norm_sq_indicator]
   apply (integrable_indicator_iff measurableSet_closedBall.compl).mpr
   exact (MathPhys.integrableOn_compl_closedBall_inv_norm_pow_four
-    (E := Momentum) (μ := volume) (by simp) hR).const_mul (α : ℝ)
+    (E := Fock.Momentum) (μ := volume) (by simp) hR).const_mul (α : ℝ)
 
-theorem tailFormFactor_nonneg (α : ℝ≥0) (R : ℝ) (k : Momentum) :
+theorem tailFormFactor_nonneg (α : ℝ≥0) (R : ℝ) (k : Fock.Momentum) :
     0 ≤ tailFormFactor α R k := by
   unfold tailFormFactor
   split_ifs <;> positivity
@@ -64,11 +64,11 @@ theorem tailFormFactor_real_memLp (α : ℝ≥0) {R : ℝ} (hR : 0 < R) :
     (Filter.Eventually.of_forall fun k => by simp)
 
 /-- The radial ultraviolet tail as an actual one-phonon vector. -/
-def tailL2 (α : ℝ≥0) (R : ℝ) (hR : 0 < R) : OneParticleSpace :=
+def tailL2 (α : ℝ≥0) (R : ℝ) (hR : 0 < R) : Fock.OneParticleSpace :=
   (tailFormFactor_memLp α hR).toLp _
 
 theorem tailL2_ae (α : ℝ≥0) (R : ℝ) (hR : 0 < R) :
-    tailL2 α R hR =ᵐ[volume] (fun k : Momentum => (tailFormFactor α R k : ℂ)) :=
+    tailL2 α R hR =ᵐ[volume] (fun k : Fock.Momentum => (tailFormFactor α R k : ℂ)) :=
   MemLp.coeFn_toLp _
 
 /-- Exact ultraviolet decay of the radial tail. -/

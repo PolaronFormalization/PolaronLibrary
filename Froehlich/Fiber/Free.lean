@@ -24,16 +24,16 @@ open scoped InnerProductSpace
 namespace Froehlich.Fiber
 
 /-- The free Hamiltonian represented by the actual closed energy form. -/
-def freeHamiltonian (P : Momentum) : Fock.Space →ₗ.[ℂ] Fock.Space :=
+def freeHamiltonian (P : Fock.Momentum) : Fock.Space →ₗ.[ℂ] Fock.Space :=
   (freeEnergyForm P).toCoerciveForm.associatedOperator
 
-theorem freeHamiltonian_isSelfAdjoint (P : Momentum) : IsSelfAdjoint (freeHamiltonian P) :=
+theorem freeHamiltonian_isSelfAdjoint (P : Fock.Momentum) : IsSelfAdjoint (freeHamiltonian P) :=
   (freeEnergyForm P).toCoerciveForm.associatedOperator_isSelfAdjoint
 
-theorem freeHamiltonian_isClosed (P : Momentum) : (freeHamiltonian P).IsClosed :=
+theorem freeHamiltonian_isClosed (P : Fock.Momentum) : (freeHamiltonian P).IsClosed :=
   (freeHamiltonian_isSelfAdjoint P).isClosed
 
-theorem freeForm_weak_iff (P : Momentum) (u : EnergySpace P) (f : Fock.Space) :
+theorem freeForm_weak_iff (P : Fock.Momentum) (u : EnergySpace P) (f : Fock.Space) :
     (∀ v, freeForm P v u = ⟪energyEmbedding P v, f⟫_ℂ) ↔
       u = (energyEmbedding P).adjoint (f + energyEmbedding P u) := by
   constructor
@@ -49,7 +49,7 @@ theorem freeForm_weak_iff (P : Momentum) (u : EnergySpace P) (f : Fock.Space) :
     rw [← h]
     exact add_sub_cancel_right _ _
 
-theorem energyWeight_product_iff (P : Momentum) (n : ℕ) (k : Fock.Configuration n) (a b : ℂ) :
+theorem energyWeight_product_iff (P : Fock.Momentum) (n : ℕ) (k : Fock.Configuration n) (a b : ℂ) :
     (energyWeight P n k : ℂ) * a = reciprocalWeight P n k * (b + a) ↔
       (freeSymbol P n k : ℂ) * a = b := by
   have hn : (energyWeight P n k : ℂ) ≠ 0 := by
@@ -75,7 +75,7 @@ theorem energyWeight_product_iff (P : Momentum) (n : ℕ) (k : Fock.Configuratio
       _ = _ := by rw [← mul_assoc, mul_inv_cancel₀ hn, one_mul]
 
 /-- The maximal graph, expressed by the literal free-energy symbol. -/
-theorem freeHamiltonian_graph_iff (P : Momentum) (u v : Fock.Space) :
+theorem freeHamiltonian_graph_iff (P : Fock.Momentum) (u v : Fock.Space) :
     (u, v) ∈ (freeHamiltonian P).graph ↔ ∀ n,
       (fun k => (freeSymbol P n k : ℂ) • Fock.sectorEmbedding n (u n) k)
         =ᵐ[Fock.sectorMeasure n] Fock.sectorEmbedding n (v n) := by
@@ -116,7 +116,7 @@ theorem freeHamiltonian_graph_iff (P : Momentum) (u v : Fock.Space) :
     rw [hx]
 
 /-- The weighted output must belong to Fock space; sectorwise integrability alone is insufficient. -/
-theorem freeHamiltonian_domain_iff (P : Momentum) (u : Fock.Space) :
+theorem freeHamiltonian_domain_iff (P : Fock.Momentum) (u : Fock.Space) :
     u ∈ (freeHamiltonian P).domain ↔ ∃ v : Fock.Space, ∀ n,
       (fun k => (freeSymbol P n k : ℂ) • Fock.sectorEmbedding n (u n) k)
         =ᵐ[Fock.sectorMeasure n] Fock.sectorEmbedding n (v n) := by
@@ -127,7 +127,7 @@ theorem freeHamiltonian_domain_iff (P : Momentum) (u : Fock.Space) :
   · rintro ⟨v, hv⟩
     exact (freeHamiltonian P).mem_domain_of_mem_graph ((freeHamiltonian_graph_iff P u v).mpr hv)
 
-theorem freeHamiltonian_ae (P : Momentum) (u : (freeHamiltonian P).domain) (n : ℕ) :
+theorem freeHamiltonian_ae (P : Fock.Momentum) (u : (freeHamiltonian P).domain) (n : ℕ) :
     (fun k => (freeSymbol P n k : ℂ) • Fock.sectorEmbedding n ((u : Fock.Space) n) k)
       =ᵐ[Fock.sectorMeasure n] Fock.sectorEmbedding n (freeHamiltonian P u n) :=
   (freeHamiltonian_graph_iff P u (freeHamiltonian P u)).mp ((freeHamiltonian P).mem_graph u) n

@@ -22,11 +22,12 @@ open scoped InnerProductSpace
 
 namespace Froehlich.Fiber
 
-@[simp] theorem interaction_zero (P : Momentum) : interaction 0 P = 0 :=
-  Interaction.form_zero (kineticEnergy P)
+@[simp] theorem interaction_zero (P : Fock.Momentum) : interaction 0 P = 0 := by
+  rw [interaction_eq_splitForm]
+  exact Interaction.form_zero (kineticEnergy P)
 
 /-- Zero coupling recovers the full maximal free operator, including its domain. -/
-@[simp] theorem hamiltonian_zero (P : Momentum) : hamiltonian 0 P = freeHamiltonian P := by
+@[simp] theorem hamiltonian_zero (P : Fock.Momentum) : hamiltonian 0 P = freeHamiltonian P := by
   apply MathPhys.CoerciveForm.associated_unique (q := (freeEnergyForm P).toCoerciveForm)
   · intro x y
     change (x, y) ∈ (hamiltonian 0 P).graph ↔

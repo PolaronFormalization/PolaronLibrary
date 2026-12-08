@@ -22,14 +22,14 @@ open scoped Topology
 
 namespace Froehlich.Fiber.Gross
 
-theorem annihilationGraph_difference (P : Momentum) (d : Fock.ConvolutionApproximation)
+theorem annihilationGraph_difference (P : Fock.Momentum) (d : Fock.ConvolutionApproximation)
     (L R S : ℝ) (hL : d.lowerCutoff ≤ L) (hR : L ≤ R) (hS : L ≤ S) :
     ‖annihilationGraph P (d.coefficient R) - annihilationGraph P (d.coefficient S)‖ ≤
       (1 / 2 : ℝ) * Real.sqrt (d.error L) := by
   rw [← annihilationGraph_sub]
   exact annihilationGraph_norm_le P _ (d.error_nonneg L) (d.difference_bound L R S hL hR hS)
 
-theorem annihilationGraph_cauchy (P : Momentum) (d : Fock.ConvolutionApproximation) :
+theorem annihilationGraph_cauchy (P : Fock.Momentum) (d : Fock.ConvolutionApproximation) :
     CauchySeq (fun R => annihilationGraph P (d.coefficient R)) := by
   apply Metric.cauchySeq_iff.mpr
   intro ε hε
@@ -40,16 +40,16 @@ theorem annihilationGraph_cauchy (P : Momentum) (d : Fock.ConvolutionApproximati
     (hR _ (le_max_right _ _))
 
 /-- The singular annihilation action, constructed by completeness of the bounded-map space. -/
-def annihilationLimit (P : Momentum) (d : Fock.ConvolutionApproximation) :
+def annihilationLimit (P : Fock.Momentum) (d : Fock.ConvolutionApproximation) :
     Fock.Space →L[ℂ] Fock.Space :=
   (cauchySeq_tendsto_of_complete (annihilationGraph_cauchy P d)).choose
 
-theorem annihilationGraph_tendsto (P : Momentum) (d : Fock.ConvolutionApproximation) :
+theorem annihilationGraph_tendsto (P : Fock.Momentum) (d : Fock.ConvolutionApproximation) :
     Tendsto (fun R => annihilationGraph P (d.coefficient R)) atTop (𝓝 (annihilationLimit P d)) :=
   (cauchySeq_tendsto_of_complete (annihilationGraph_cauchy P d)).choose_spec
 
 /-- The limit retains the quantitative convolution-tail approximation estimate. -/
-theorem annihilationLimit_error (P : Momentum) (d : Fock.ConvolutionApproximation)
+theorem annihilationLimit_error (P : Fock.Momentum) (d : Fock.ConvolutionApproximation)
     (L R : ℝ) (hL : d.lowerCutoff ≤ L) (hR : L ≤ R) :
     ‖annihilationLimit P d - annihilationGraph P (d.coefficient R)‖ ≤
       (1 / 2 : ℝ) * Real.sqrt (d.error L) := by
@@ -58,13 +58,13 @@ theorem annihilationLimit_error (P : Momentum) (d : Fock.ConvolutionApproximatio
   filter_upwards [eventually_ge_atTop L] with S hS
   exact annihilationGraph_difference P d L S R hL hS hR
 
-theorem annihilationLimit_apply_tendsto (P : Momentum) (d : Fock.ConvolutionApproximation)
+theorem annihilationLimit_apply_tendsto (P : Fock.Momentum) (d : Fock.ConvolutionApproximation)
     (u : Fock.Space) :
     Tendsto (fun R => annihilationGraph P (d.coefficient R) u) atTop (𝓝 (annihilationLimit P d u)) :=
   ((ContinuousLinearMap.apply ℂ Fock.Space u).continuous.tendsto _).comp
     (annihilationGraph_tendsto P d)
 
-theorem annihilationLimit_norm_le (P : Momentum) (d : Fock.ConvolutionApproximation)
+theorem annihilationLimit_norm_le (P : Fock.Momentum) (d : Fock.ConvolutionApproximation)
     {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ R, d.lowerCutoff ≤ R → ∀ q, Fock.convolutionIntegral (d.coefficient R) q ≤ C) :
     ‖annihilationLimit P d‖ ≤ (1 / 2 : ℝ) * Real.sqrt C := by
@@ -72,7 +72,7 @@ theorem annihilationLimit_norm_le (P : Momentum) (d : Fock.ConvolutionApproximat
   filter_upwards [eventually_ge_atTop d.lowerCutoff] with R hR
   exact annihilationGraph_norm_le P _ hC (h R hR)
 
-theorem annihilationLimit_unique (P : Momentum) (d : Fock.ConvolutionApproximation)
+theorem annihilationLimit_unique (P : Fock.Momentum) (d : Fock.ConvolutionApproximation)
     (T : Fock.Space →L[ℂ] Fock.Space)
     (hT : Tendsto (fun R => annihilationGraph P (d.coefficient R)) atTop (𝓝 T)) :
     T = annihilationLimit P d := tendsto_nhds_unique hT (annihilationGraph_tendsto P d)

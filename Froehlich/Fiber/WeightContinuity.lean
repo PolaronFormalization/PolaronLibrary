@@ -18,14 +18,14 @@ noncomputable section
 
 namespace Froehlich.Fiber
 
-theorem norm_le_energyWeight (P : Momentum) (n : ℕ) (k : Fock.Configuration n) :
+theorem norm_le_energyWeight (P : Fock.Momentum) (n : ℕ) (k : Fock.Configuration n) :
     ‖Fock.sectorMomentum n k - P‖ ≤ energyWeight P n k := by
   apply (sq_le_sq₀ (norm_nonneg _) (zero_le_one.trans (one_le_energyWeight P n k))).mp
   rw [energyWeight_sq]
   unfold freeSymbol
   linarith [Nat.cast_nonneg (α := ℝ) n]
 
-theorem energyWeight_le_add (P Q : Momentum) (n : ℕ) (k : Fock.Configuration n) :
+theorem energyWeight_le_add (P Q : Fock.Momentum) (n : ℕ) (k : Fock.Configuration n) :
     energyWeight P n k ≤ energyWeight Q n k + ‖P - Q‖ := by
   have hnorm : ‖Fock.sectorMomentum n k - P‖ ≤ ‖Fock.sectorMomentum n k - Q‖ + ‖P - Q‖ := by
     calc
@@ -41,14 +41,14 @@ theorem energyWeight_le_add (P Q : Momentum) (n : ℕ) (k : Fock.Configuration n
   unfold freeSymbol at hp hq
   nlinarith
 
-theorem energyWeight_sub_le (P Q : Momentum) (n : ℕ) (k : Fock.Configuration n) :
+theorem energyWeight_sub_le (P Q : Fock.Momentum) (n : ℕ) (k : Fock.Configuration n) :
     |energyWeight P n k - energyWeight Q n k| ≤ ‖P - Q‖ := by
   have hp := energyWeight_le_add P Q n k
   have hq := energyWeight_le_add Q P n k
   rw [norm_sub_rev Q P] at hq
   exact abs_le.mpr ⟨by linarith, by linarith⟩
 
-theorem reciprocalWeight_sub_le (P Q : Momentum) (n : ℕ) (k : Fock.Configuration n) :
+theorem reciprocalWeight_sub_le (P Q : Fock.Momentum) (n : ℕ) (k : Fock.Configuration n) :
     ‖reciprocalWeight P n k - reciprocalWeight Q n k‖ ≤ ‖P - Q‖ := by
   have h := MathPhys.normalized_sub_le 1 1 (energyWeight P n k) (energyWeight Q n k)
     (one_le_energyWeight P n k) (zero_lt_one.trans_le (one_le_energyWeight Q n k))
@@ -57,7 +57,7 @@ theorem reciprocalWeight_sub_le (P Q : Momentum) (n : ℕ) (k : Fock.Configurati
   rw [reciprocalWeight, reciprocalWeight, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
   exact h.trans (energyWeight_sub_le P Q n k)
 
-theorem kineticRatio_sub_le (P Q : Momentum) (j : Fin 3) (n : ℕ) (k : Fock.Configuration n) :
+theorem kineticRatio_sub_le (P Q : Fock.Momentum) (j : Fin 3) (n : ℕ) (k : Fock.Configuration n) :
     |kineticRatio P j n k - kineticRatio Q j n k| ≤ 2 * ‖P - Q‖ := by
   have hb : |kineticSymbol Q j n k| ≤ energyWeight Q n k := by
     apply le_trans _ (norm_le_energyWeight Q n k)
@@ -75,7 +75,7 @@ theorem kineticRatio_sub_le (P Q : Momentum) (j : Fin 3) (n : ℕ) (k : Fock.Con
   change |kineticRatio P j n k - kineticRatio Q j n k| ≤ _ at h
   linarith [energyWeight_sub_le P Q n k]
 
-theorem numberRatio_sub_le (P Q : Momentum) (n : ℕ) (k : Fock.Configuration n) :
+theorem numberRatio_sub_le (P Q : Fock.Momentum) (n : ℕ) (k : Fock.Configuration n) :
     |numberRatio P n k - numberRatio Q n k| ≤ ‖P - Q‖ := by
   have hb : |Real.sqrt (n : ℝ)| ≤ energyWeight Q n k := by
     rw [abs_of_nonneg (Real.sqrt_nonneg _)]

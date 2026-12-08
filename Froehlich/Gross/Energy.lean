@@ -20,7 +20,7 @@ open scoped NNReal
 
 namespace Froehlich.Gross
 
-theorem formFactor_mul_coefficient_bound (α : ℝ≥0) (K : ℝ) (k : Momentum) :
+theorem formFactor_mul_coefficient_bound (α : ℝ≥0) (K : ℝ) (k : Fock.Momentum) :
     |formFactor α k * coefficient α K k| ≤ tailFormFactor α K k ^ 2 := by
   by_cases hk : K < ‖k‖
   · by_cases hz : ‖k‖ = 0
@@ -40,7 +40,7 @@ theorem formFactor_mul_coefficient_bound (α : ℝ≥0) (K : ℝ) (k : Momentum)
   · simp [coefficient, tailFormFactor, hk]
 
 /-- The pointwise scalar term produced by the displacement. -/
-def energyDensity (α : ℝ≥0) (K : ℝ) (k : Momentum) : ℝ :=
+def energyDensity (α : ℝ≥0) (K : ℝ) (k : Fock.Momentum) : ℝ :=
   coefficient α K k ^ 2 + 2 * (formFactor α k * coefficient α K k)
 
 theorem energyDensity_measurable (α : ℝ≥0) (K : ℝ) :
@@ -48,7 +48,7 @@ theorem energyDensity_measurable (α : ℝ≥0) (K : ℝ) :
   (coefficient_measurable α K).pow_const 2 |>.add
     (measurable_const.mul ((formFactor_measurable α).mul (coefficient_measurable α K)))
 
-theorem energyDensity_bound (α : ℝ≥0) (K : ℝ) (k : Momentum) :
+theorem energyDensity_bound (α : ℝ≥0) (K : ℝ) (k : Fock.Momentum) :
     ‖energyDensity α K k‖ ≤ 3 * tailFormFactor α K k ^ 2 := by
   have hb : coefficient α K k ^ 2 ≤ tailFormFactor α K k ^ 2 := by
     simpa only [sq_abs] using

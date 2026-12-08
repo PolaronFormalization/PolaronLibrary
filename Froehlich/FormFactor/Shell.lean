@@ -22,10 +22,10 @@ namespace Froehlich
 
 /-- A vector coefficient between two positive ultraviolet cutoffs. -/
 def shellVector (α : ℝ≥0) (R Λ : ℝ) (hR : 0 < R) (hΛ : 0 < Λ)
-    (j : Fin 3) : OneParticleSpace := tailVector α R hR j - tailVector α Λ hΛ j
+    (j : Fin 3) : Fock.OneParticleSpace := tailVector α R hR j - tailVector α Λ hΛ j
 
 /-- The pointwise representative of a vector shell. -/
-def shellVectorFunction (α : ℝ≥0) (R Λ : ℝ) (j : Fin 3) (k : Momentum) : ℂ :=
+def shellVectorFunction (α : ℝ≥0) (R Λ : ℝ) (j : Fin 3) (k : Fock.Momentum) : ℂ :=
   tailVectorFunction α R j k - tailVectorFunction α Λ j k
 
 theorem shellVector_ae (α : ℝ≥0) (R Λ : ℝ) (hR : 0 < R) (hΛ : 0 < Λ)
@@ -36,7 +36,7 @@ theorem shellVector_ae (α : ℝ≥0) (R Λ : ℝ) (hR : 0 < R) (hΛ : 0 < Λ)
   exact hk.trans (congrArg₂ (· - ·) hRk hΛk)
 
 theorem shellVectorFunction_eq (α : ℝ≥0) (R Λ : ℝ) (hRΛ : R ≤ Λ)
-    (j : Fin 3) (k : Momentum) :
+    (j : Fin 3) (k : Fock.Momentum) :
     shellVectorFunction α R Λ j k =
       if R < ‖k‖ ∧ ‖k‖ ≤ Λ then
         ((Real.sqrt (α : ℝ) * k j / ‖k‖ ^ 3 : ℝ) : ℂ) else 0 := by
@@ -47,7 +47,7 @@ theorem shellVectorFunction_eq (α : ℝ≥0) (R Λ : ℝ) (hRΛ : R ≤ Λ)
   · simp [shellVectorFunction, tailVectorFunction_eq, hkR, hkΛ]
 
 theorem shellVector_momentum_sum (α : ℝ≥0) (R Λ : ℝ) (hR : 0 < R)
-    (hΛ : 0 < Λ) (k : Momentum) :
+    (hΛ : 0 < Λ) (k : Fock.Momentum) :
     (∑ j : Fin 3, (k j : ℂ) * shellVectorFunction α R Λ j k) =
       (cutoffFormFactor α Λ k : ℂ) - (cutoffFormFactor α R k : ℂ) := by
   simp only [shellVectorFunction, mul_sub, Finset.sum_sub_distrib,

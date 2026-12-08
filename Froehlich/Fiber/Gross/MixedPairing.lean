@@ -26,8 +26,8 @@ open scoped InnerProductSpace
 namespace Froehlich.Fiber.Gross
 
 /-- A weak momentum commutator identifies one mixed form term on the free domain. -/
-theorem mixedGraph_pairing (P : Momentum) (j : Fin 3) (f g : Fock.OneParticleSpace)
-    (hfg : (f : Momentum → ℂ) =ᵐ[volume] fun k => (k j : ℂ) * g k)
+theorem mixedGraph_pairing (P : Fock.Momentum) (j : Fin 3) (f g : Fock.OneParticleSpace)
+    (hfg : (f : Fock.Momentum → ℂ) =ᵐ[volume] fun k => (k j : ℂ) * g k)
     (u : EnergySpace P) (v : Fock.Space) :
     ⟪kinetic P j u, (kineticEnergy P).annihilationMap g (graphEnergyInput P v)⟫_ℂ +
       ⟪(kineticEnergy P).annihilationMap g u, kinetic P j (graphEnergyInput P v)⟫_ℂ =
@@ -49,14 +49,14 @@ theorem mixedGraph_pairing (P : Momentum) (j : Fin 3) (f g : Fock.OneParticleSpa
     ⟪energyEmbedding P u, Fock.annihilationOnRoot f (numberInput P (graphEnergyInput P v))⟫_ℂ
   linear_combination -hc - hp
 
-theorem annihilationGraph_add (P : Momentum) (f g : Fock.OneParticleSpace) :
+theorem annihilationGraph_add (P : Fock.Momentum) (f g : Fock.OneParticleSpace) :
     annihilationGraph P (f + g) = annihilationGraph P f + annihilationGraph P g := by
   apply ContinuousLinearMap.ext
   intro u
   exact congrArg (fun L : Fock.NumberRoot →ₗ[ℂ] Fock.Space => L (graphNumberInput P u))
     (Fock.annihilationOnRoot_add f g)
 
-theorem annihilationGraph_sum (P : Momentum) {ι : Type*} (s : Finset ι)
+theorem annihilationGraph_sum (P : Fock.Momentum) {ι : Type*} (s : Finset ι)
     (f : ι → Fock.OneParticleSpace) :
     annihilationGraph P (∑ j ∈ s, f j) = ∑ j ∈ s, annihilationGraph P (f j) := by
   classical
@@ -64,13 +64,13 @@ theorem annihilationGraph_sum (P : Momentum) {ι : Type*} (s : Finset ι)
   | empty => simp only [Finset.sum_empty, annihilationGraph_zero]
   | @insert j s hj ih => rw [Finset.sum_insert hj, annihilationGraph_add, ih, Finset.sum_insert hj]
 
-theorem freeNumberInput_root (P : Momentum) (u : Fock.Space) :
+theorem freeNumberInput_root (P : Fock.Momentum) (u : Fock.Space) :
     Fock.numberRootInput (freeNumberInput P u) = graphNumberInput P u := by
   apply Subtype.ext
   rw [Fock.numberRootInput_coe, freeNumberInput_coe, graphNumberInput_coe]
 
 /-- The field-square graph action is the quadratic field form, on its exact intermediate domain. -/
-theorem fieldProductGraph_pairing (P : Momentum) (f : Fock.OneParticleSpace)
+theorem fieldProductGraph_pairing (P : Fock.Momentum) (f : Fock.OneParticleSpace)
     (u : EnergySpace P) (v : Fock.Space) :
     ⟪(kineticEnergy P).fieldMap f u,
       (kineticEnergy P).fieldMap f (graphEnergyInput P v)⟫_ℂ =

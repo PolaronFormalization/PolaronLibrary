@@ -5,8 +5,8 @@
 `MathPhys` may import Mathlib and its own modules. It must not import or
 refer to the Fröhlich model or a paper. `Froehlich` may import `MathPhys`
 and its own modules. Paper-specific work belongs outside these libraries
-until it has an independent reason to be promoted. Old repositories are
-read-only references, never dependencies of a release.
+until it has an independent reason to be promoted. Releases depend on
+the pinned Mathlib packages.
 
 ## Names and mathematical notation
 
@@ -47,8 +47,9 @@ Compile every increment with the pinned Lean and Mathlib versions. No
 unfinished proof terms, user-added axioms, unsafe trust shortcuts, or
 unproved domain claims. Run `bash scripts/check.sh` to build every module and inspect the axiom
 dependencies of every project declaration, including private and generated
-declarations (only `propext`, `Classical.choice`, `Quot.sound` are allowed). Compare definitions and
-recover all clauses of the two prior target results before claiming parity.
+declarations (only `propext`, `Classical.choice`, `Quot.sound` are allowed).
+Review concrete definitions and the full hypotheses and conclusions of major
+statements alongside kernel verification.
 In particular, do not claim a full-to-fiber decomposition before its domain
 and measurability conditions have been established.
 

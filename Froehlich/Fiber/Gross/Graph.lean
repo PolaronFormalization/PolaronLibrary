@@ -23,47 +23,47 @@ open scoped InnerProductSpace
 namespace Froehlich.Fiber.Gross
 
 /-- The reciprocal shifted free symbol. -/
-def graphReciprocal (P : Momentum) (n : ℕ) (k : Fock.Configuration n) : ℂ :=
+def graphReciprocal (P : Fock.Momentum) (n : ℕ) (k : Fock.Configuration n) : ℂ :=
   (((1 + freeSymbol P n k)⁻¹ : ℝ) : ℂ)
 
-theorem graphReciprocal_measurable (P : Momentum) (n : ℕ) :
+theorem graphReciprocal_measurable (P : Fock.Momentum) (n : ℕ) :
     Measurable (graphReciprocal P n) :=
   Complex.continuous_ofReal.measurable.comp
     (measurable_const.add (freeSymbol_measurable P n)).inv
 
-theorem graphReciprocal_permutation (P : Momentum) (n : ℕ) (τ : Equiv.Perm (Fin n))
+theorem graphReciprocal_permutation (P : Fock.Momentum) (n : ℕ) (τ : Equiv.Perm (Fin n))
     (k : Fock.Configuration n) :
     graphReciprocal P n (fun i => k (τ i)) = graphReciprocal P n k := by
   simp only [graphReciprocal, freeSymbol_permutation]
 
-theorem graphReciprocal_bound (P : Momentum) (n : ℕ) (k : Fock.Configuration n) :
+theorem graphReciprocal_bound (P : Fock.Momentum) (n : ℕ) (k : Fock.Configuration n) :
     ‖graphReciprocal P n k‖ ≤ 1 := by
   have h : 0 ≤ freeSymbol P n k := freeSymbol_nonneg P n k
   rw [graphReciprocal, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
   exact inv_le_one_of_one_le₀ (by linarith)
 
 /-- The free graph embedding on a single particle sector. -/
-def sectorGraphEmbedding (P : Momentum) (n : ℕ) : Fock.Sector n →L[ℂ] Fock.Sector n :=
+def sectorGraphEmbedding (P : Fock.Momentum) (n : ℕ) : Fock.Sector n →L[ℂ] Fock.Sector n :=
   Fock.sectorMultiplier n (graphReciprocal P n) (graphReciprocal_measurable P n)
     (graphReciprocal_permutation P n) (graphReciprocal_bound P n)
 
-theorem sectorGraphEmbedding_norm_le (P : Momentum) (n : ℕ) :
+theorem sectorGraphEmbedding_norm_le (P : Fock.Momentum) (n : ℕ) :
     ‖sectorGraphEmbedding P n‖ ≤ 1 :=
   Fock.sectorMultiplier_opNorm_le n _ _ _ zero_le_one _
 
 /-- The complete normalized graph carrier is Fock space itself. -/
-def graphEmbedding (P : Momentum) : Fock.Space →L[ℂ] Fock.Space :=
+def graphEmbedding (P : Fock.Momentum) : Fock.Space →L[ℂ] Fock.Space :=
   lp.diagonalMap (sectorGraphEmbedding P) zero_le_one (sectorGraphEmbedding_norm_le P)
 
-@[simp] theorem graphEmbedding_apply (P : Momentum) (u : Fock.Space) (n : ℕ) :
+@[simp] theorem graphEmbedding_apply (P : Fock.Momentum) (u : Fock.Space) (n : ℕ) :
     graphEmbedding P u n = sectorGraphEmbedding P n (u n) := rfl
 
-theorem graphEmbedding_ae (P : Momentum) (u : Fock.Space) (n : ℕ) :
+theorem graphEmbedding_ae (P : Fock.Momentum) (u : Fock.Space) (n : ℕ) :
     (fun k => graphReciprocal P n k * Fock.sectorEmbedding n (u n) k) =ᵐ[Fock.sectorMeasure n]
       Fock.sectorEmbedding n (graphEmbedding P u n) :=
   Fock.sectorMultiplier_ae n _ _ _ _ (u n)
 
-theorem graphEmbedding_graph (P : Momentum) (u : Fock.Space) :
+theorem graphEmbedding_graph (P : Fock.Momentum) (u : Fock.Space) :
     (graphEmbedding P u, u - graphEmbedding P u) ∈ (freeHamiltonian P).graph := by
   apply (freeHamiltonian_graph_iff P _ _).mpr
   intro n
@@ -82,21 +82,21 @@ theorem graphEmbedding_graph (P : Momentum) (u : Fock.Space) :
   ring
 
 /-- The physical vector represented by graph coordinates belongs to the exact free domain. -/
-def graphInput (P : Momentum) : Fock.Space →ₗ[ℂ] (freeHamiltonian P).domain where
+def graphInput (P : Fock.Momentum) : Fock.Space →ₗ[ℂ] (freeHamiltonian P).domain where
   toFun u := ⟨graphEmbedding P u,
     (freeHamiltonian P).mem_domain_iff.mpr ⟨u - graphEmbedding P u, graphEmbedding_graph P u⟩⟩
   map_add' u v := Subtype.ext (map_add (graphEmbedding P) u v)
   map_smul' c u := Subtype.ext (map_smul (graphEmbedding P) c u)
 
-@[simp] theorem graphInput_coe (P : Momentum) (u : Fock.Space) :
+@[simp] theorem graphInput_coe (P : Fock.Momentum) (u : Fock.Space) :
     (graphInput P u : Fock.Space) = graphEmbedding P u := rfl
 
-theorem graphInput_action (P : Momentum) (u : Fock.Space) :
+theorem graphInput_action (P : Fock.Momentum) (u : Fock.Space) :
     freeHamiltonian P (graphInput P u) = u - graphEmbedding P u :=
   (freeHamiltonian P).mem_graph_snd_inj ((freeHamiltonian P).mem_graph (graphInput P u))
     (graphEmbedding_graph P u) rfl
 
-theorem graphEmbedding_right (P : Momentum) (u : (freeHamiltonian P).domain) :
+theorem graphEmbedding_right (P : Fock.Momentum) (u : (freeHamiltonian P).domain) :
     graphEmbedding P (freeHamiltonian P u + (u : Fock.Space)) = (u : Fock.Space) := by
   have hfree := (freeHamiltonian_graph_iff P _ _).mp ((freeHamiltonian P).mem_graph u)
   apply lp.ext
@@ -119,7 +119,7 @@ theorem graphEmbedding_right (P : Momentum) (u : (freeHamiltonian P).domain) :
   ring
 
 /-- The graph embedding is the genuine two-sided free resolvent at `-1`. -/
-theorem graphEmbedding_isResolvent (P : Momentum) :
+theorem graphEmbedding_isResolvent (P : Fock.Momentum) :
     (freeHamiltonian P).IsResolvent (-1) (graphEmbedding P) where
   mem_domain u := (graphInput P u).property
   left_inv u := by
@@ -130,7 +130,7 @@ theorem graphEmbedding_isResolvent (P : Momentum) :
     rw [neg_one_smul, sub_neg_eq_add]
     exact graphEmbedding_right P u
 
-theorem graphEmbedding_range (P : Momentum) : (graphEmbedding P).range = (freeHamiltonian P).domain := by
+theorem graphEmbedding_range (P : Fock.Momentum) : (graphEmbedding P).range = (freeHamiltonian P).domain := by
   ext u
   constructor
   · rintro ⟨w, rfl⟩
@@ -139,30 +139,30 @@ theorem graphEmbedding_range (P : Momentum) : (graphEmbedding P).range = (freeHa
     exact ⟨freeHamiltonian P ⟨u, hu⟩ + u, graphEmbedding_right P ⟨u, hu⟩⟩
 
 /-- Normalized graph coordinates of a vector in the full free operator domain. -/
-def graphCoordinates (P : Momentum) : (freeHamiltonian P).domain →ₗ[ℂ] Fock.Space :=
+def graphCoordinates (P : Fock.Momentum) : (freeHamiltonian P).domain →ₗ[ℂ] Fock.Space :=
   (freeHamiltonian P).toFun + (freeHamiltonian P).domain.subtype
 
-@[simp] theorem graphCoordinates_apply (P : Momentum) (u : (freeHamiltonian P).domain) :
+@[simp] theorem graphCoordinates_apply (P : Fock.Momentum) (u : (freeHamiltonian P).domain) :
     graphCoordinates P u = freeHamiltonian P u + (u : Fock.Space) := rfl
 
-@[simp] theorem graphCoordinates_input (P : Momentum) (u : Fock.Space) :
+@[simp] theorem graphCoordinates_input (P : Fock.Momentum) (u : Fock.Space) :
     graphCoordinates P (graphInput P u) = u := by
   rw [graphCoordinates_apply, graphInput_action, graphInput_coe, sub_add_cancel]
 
-@[simp] theorem graphInput_coordinates (P : Momentum) (u : (freeHamiltonian P).domain) :
+@[simp] theorem graphInput_coordinates (P : Fock.Momentum) (u : (freeHamiltonian P).domain) :
     graphInput P (graphCoordinates P u) = u :=
   Subtype.ext (graphEmbedding_right P u)
 
 /-- Every complete free graph coordinate also determines its canonical energy coordinate. -/
-def graphEnergyInput (P : Momentum) : Fock.Space →ₗ[ℂ] EnergySpace P :=
+def graphEnergyInput (P : Fock.Momentum) : Fock.Space →ₗ[ℂ] EnergySpace P :=
   (freeEnergyForm P).toCoerciveForm.formCoordinate.comp (graphInput P)
 
-@[simp] theorem graphEnergyInput_embedding (P : Momentum) (u : Fock.Space) :
+@[simp] theorem graphEnergyInput_embedding (P : Fock.Momentum) (u : Fock.Space) :
     energyEmbedding P (graphEnergyInput P u) = graphEmbedding P u :=
   (freeEnergyForm P).toCoerciveForm.formCoordinate_embedding (graphInput P u)
 
 /-- The normalized source norm is exactly the shifted free graph norm. -/
-theorem graph_norm (P : Momentum) (u : Fock.Space) :
+theorem graph_norm (P : Fock.Momentum) (u : Fock.Space) :
     ‖freeHamiltonian P (graphInput P u) + (graphInput P u : Fock.Space)‖ = ‖u‖ := by
   rw [graphInput_action, graphInput_coe, sub_add_cancel]
 

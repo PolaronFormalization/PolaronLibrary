@@ -24,7 +24,7 @@ open scoped InnerProductSpace
 namespace Froehlich.Fiber
 
 /-- The energy-domain kinetic action belongs to the actual maximal momentum graph. -/
-theorem kinetic_momentum_graph (P : Momentum) (j : Fin 3) (u : EnergySpace P) :
+theorem kinetic_momentum_graph (P : Fock.Momentum) (j : Fin 3) (u : EnergySpace P) :
     (energyEmbedding P u, kinetic P j u + (P j : ℂ) • energyEmbedding P u) ∈
       (Fock.momentum j).graph := by
   rw [Fock.momentum_graph_iff]
@@ -39,23 +39,23 @@ theorem kinetic_momentum_graph (P : Momentum) (j : Fin 3) (u : EnergySpace P) :
   simp only [kineticSymbol, Complex.ofReal_sub, smul_eq_mul]
   ring
 
-theorem energyEmbedding_mem_momentum (P : Momentum) (j : Fin 3) (u : EnergySpace P) :
+theorem energyEmbedding_mem_momentum (P : Fock.Momentum) (j : Fin 3) (u : EnergySpace P) :
     energyEmbedding P u ∈ (Fock.momentum j).domain :=
   (Fock.momentum j).mem_domain_of_mem_graph (kinetic_momentum_graph P j u)
 
-theorem kinetic_coordinates_ae (P : Momentum) (j : Fin 3) (u : Fock.Space) (n : ℕ) :
+theorem kinetic_coordinates_ae (P : Fock.Momentum) (j : Fin 3) (u : Fock.Space) (n : ℕ) :
     (fun k => (kineticRatio P j n k : ℂ) • Fock.sectorEmbedding n (u n) k)
       =ᵐ[Fock.sectorMeasure n]
         Fock.sectorEmbedding n (kinetic P j ((energyCoordinates P).symm u) n) :=
   Fock.sectorMultiplier_ae n _ _ _ _ (u n)
 
-theorem numberAction_coordinates_ae (P : Momentum) (u : Fock.Space) (n : ℕ) :
+theorem numberAction_coordinates_ae (P : Fock.Momentum) (u : Fock.Space) (n : ℕ) :
     (fun k => (numberRatio P n k : ℂ) • Fock.sectorEmbedding n (u n) k)
       =ᵐ[Fock.sectorMeasure n]
         Fock.sectorEmbedding n (numberAction P ((energyCoordinates P).symm u) n) :=
   Fock.sectorMultiplier_ae n _ _ _ _ (u n)
 
-theorem energyWeight_reconstruction (P : Momentum) (n : ℕ) (k : Fock.Configuration n) :
+theorem energyWeight_reconstruction (P : Fock.Momentum) (n : ℕ) (k : Fock.Configuration n) :
     (energyWeight P n k)⁻¹ + numberRatio P n k * Real.sqrt n +
       (∑ j : Fin 3, kineticRatio P j n k * kineticSymbol P j n k) = energyWeight P n k := by
   have hn : energyWeight P n k ≠ 0 :=
@@ -79,14 +79,14 @@ theorem energyWeight_reconstruction (P : Momentum) (n : ℕ) (k : Fock.Configura
   nlinarith [Real.sq_sqrt (Nat.cast_nonneg (α := ℝ) n)]
 
 /-- Recover normalized energy coordinates from a vector and its physical first-order actions. -/
-def energyReconstruction (P : Momentum) (u z : Fock.Space) (v : Fin 3 → Fock.Space) :
+def energyReconstruction (P : Fock.Momentum) (u z : Fock.Space) (v : Fin 3 → Fock.Space) :
     EnergySpace P :=
   (energyCoordinates P).symm
     (energyEmbedding P ((energyCoordinates P).symm u) +
       numberAction P ((energyCoordinates P).symm z) +
       ∑ j : Fin 3, kinetic P j ((energyCoordinates P).symm (v j)))
 
-private theorem reconstruction_weighted_ae (P : Momentum) (u z : Fock.Space)
+private theorem reconstruction_weighted_ae (P : Fock.Momentum) (u z : Fock.Space)
     (v : Fin 3 → Fock.Space)
     (hz : ∀ n, z n = (Real.sqrt n : ℂ) • u n)
     (hv : ∀ j n, (fun k => (kineticSymbol P j n k : ℂ) •
@@ -137,7 +137,7 @@ private theorem reconstruction_weighted_ae (P : Momentum) (u z : Fock.Space)
     Complex.ofReal_sum] using hr.symm
 
 /-- The reconstruction recovers exactly the vector specified by its number and momentum graphs. -/
-theorem energyEmbedding_reconstruction (P : Momentum) (u z : Fock.Space)
+theorem energyEmbedding_reconstruction (P : Fock.Momentum) (u z : Fock.Space)
     (v : Fin 3 → Fock.Space) (hz : (u, z) ∈ (Fock.numberPower (1 / 2)).graph)
     (hv : ∀ j, (u, v j + (P j : ℂ) • u) ∈ (Fock.momentum j).graph) :
     energyEmbedding P (energyReconstruction P u z v) = u := by
@@ -170,7 +170,7 @@ theorem energyEmbedding_reconstruction (P : Momentum) (u z : Fock.Space)
   exact (smul_right_injective _ hw) (he.trans hr.symm)
 
 /-- The free form domain is the joint maximal number-root and field-momentum domain. -/
-theorem energyDomain_iff_momentum (P : Momentum) (u : Fock.Space) :
+theorem energyDomain_iff_momentum (P : Fock.Momentum) (u : Fock.Space) :
     u ∈ energyDomain P ↔ u ∈ (Fock.numberPower (1 / 2)).domain ∧
       ∀ j : Fin 3, u ∈ (Fock.momentum j).domain := by
   constructor
@@ -187,11 +187,11 @@ theorem energyDomain_iff_momentum (P : Momentum) (u : Fock.Space) :
     exact (Fock.momentum j).mem_graph ⟨u, hm j⟩
 
 /-- Changing the total momentum changes the energy norm, but not its physical domain. -/
-theorem energyDomain_eq (P Q : Momentum) : energyDomain P = energyDomain Q := by
+theorem energyDomain_eq (P Q : Fock.Momentum) : energyDomain P = energyDomain Q := by
   ext u
   rw [energyDomain_iff_momentum, energyDomain_iff_momentum]
 
-theorem energyReconstruction_actions (P : Momentum) (u : EnergySpace P) :
+theorem energyReconstruction_actions (P : Fock.Momentum) (u : EnergySpace P) :
     energyReconstruction P (energyEmbedding P u) (numberAction P u) (fun j => kinetic P j u) = u := by
   apply energyEmbedding_injective P
   apply energyEmbedding_reconstruction
@@ -200,7 +200,7 @@ theorem energyReconstruction_actions (P : Momentum) (u : EnergySpace P) :
   · exact fun j => kinetic_momentum_graph P j u
 
 /-- The reconstruction is bounded even before its inputs satisfy the graph conditions. -/
-theorem energyReconstruction_norm_le (P : Momentum) (u z : Fock.Space)
+theorem energyReconstruction_norm_le (P : Fock.Momentum) (u z : Fock.Space)
     (v : Fin 3 → Fock.Space) :
     ‖energyReconstruction P u z v‖ ≤ ‖u‖ + ‖z‖ + ∑ j : Fin 3, ‖v j‖ := by
   have hn : ‖numberAction P ((energyCoordinates P).symm z)‖ ≤ ‖z‖ := by

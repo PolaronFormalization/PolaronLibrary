@@ -1,6 +1,7 @@
 module
 
-public import Froehlich.Fiber.Hamiltonian
+public import Froehlich.Fiber.EnergyIdentity
+public import Froehlich.Interaction.Basic
 public import Froehlich.FormFactor.ShellMomentum
 public import MathPhys.QFT.Fock.EnergyCommutator
 
@@ -24,29 +25,29 @@ open scoped InnerProductSpace NNReal
 namespace Froehlich.Fiber
 
 /-- The ordinary field form with ultraviolet cutoff `Λ`. -/
-def cutoffInteraction (α : ℝ≥0) (Λ : ℝ) (P : Momentum) : MathPhys.Form (EnergySpace P) :=
+def cutoffInteraction (α : ℝ≥0) (Λ : ℝ) (P : Fock.Momentum) : MathPhys.Form (EnergySpace P) :=
   (kineticEnergy P).fieldForm (cutoffL2 α Λ)
 
-theorem cutoffInteraction_apply (α : ℝ≥0) (Λ : ℝ) (P : Momentum) (u v : EnergySpace P) :
+theorem cutoffInteraction_apply (α : ℝ≥0) (Λ : ℝ) (P : Fock.Momentum) (u v : EnergySpace P) :
     cutoffInteraction α Λ P u v =
       ⟪energyEmbedding P u, Fock.field (cutoffL2 α Λ) (numberInput P v)⟫_ℂ :=
   (kineticEnergy P).fieldForm_eq_pairing _ u v
 
-theorem kineticSymbol_succ (P : Momentum) (j : Fin 3) (n : ℕ)
+theorem kineticSymbol_succ (P : Fock.Momentum) (j : Fin 3) (n : ℕ)
     (k : Fock.Configuration (n + 1)) :
     kineticSymbol P j (n + 1) k =
       kineticSymbol P j n (fun i => k i.succ) + (k 0) j := by
   simp only [kineticSymbol, Fock.sectorMomentum_succ, PiLp.add_apply]
   ring
 
-theorem kineticEnergy_action (P : Momentum) (j : Fin 3) (u : EnergySpace P) :
+theorem kineticEnergy_action (P : Fock.Momentum) (j : Fin 3) (u : EnergySpace P) :
     Fock.HasSectorAction (kineticSymbol P j)
       ((kineticEnergy P).energy.embedding u) ((kineticEnergy P).momentum j u) :=
   fun n => (kinetic_ae P j u n).symm
 
 /-- The shell commutator is exactly the difference of the original cutoff field forms. -/
 theorem cutoffInteraction_sub (α : ℝ≥0) (R Λ : ℝ) (hR : 0 < R) (hΛ : 0 < Λ)
-    (hRΛ : R ≤ Λ) (P : Momentum) :
+    (hRΛ : R ≤ Λ) (P : Fock.Momentum) :
     cutoffInteraction α Λ P - cutoffInteraction α R P =
       (kineticEnergy P).momentumForm (shellVector α R Λ hR hΛ) := by
   have h := (kineticEnergy P).momentumForm_eq_fieldForm
@@ -56,23 +57,5 @@ theorem cutoffInteraction_sub (α : ℝ≥0) (R Λ : ℝ) (hR : 0 < R) (hΛ : 0 
   rw [shellVector_momentum_eq α R Λ hR hΛ hRΛ,
     (kineticEnergy P).fieldForm_sub] at h
   exact h.symm
-
-/-- Exact difference between the singular form and a sufficiently large cutoff. -/
-theorem interaction_sub_cutoff (α : ℝ≥0) (Λ : ℝ)
-    (hΛ : Interaction.splitRadius α ≤ Λ) (P : Momentum) :
-    interaction α P - cutoffInteraction α Λ P =
-      (kineticEnergy P).momentumForm
-        (tailVector α Λ ((Interaction.splitRadius_pos α).trans_le hΛ)) := by
-  have h := cutoffInteraction_sub α (Interaction.splitRadius α) Λ
-    (Interaction.splitRadius_pos α) ((Interaction.splitRadius_pos α).trans_le hΛ) hΛ P
-  change cutoffInteraction α Λ P - cutoffInteraction α (Interaction.splitRadius α) P =
-    (kineticEnergy P).momentumForm (fun j =>
-      tailVector α (Interaction.splitRadius α) (Interaction.splitRadius_pos α) j -
-        tailVector α Λ ((Interaction.splitRadius_pos α).trans_le hΛ) j) at h
-  rw [(kineticEnergy P).momentumForm_sub] at h
-  rw [sub_eq_iff_eq_add] at h
-  rw [h]
-  dsimp only [interaction, Interaction.form, cutoffInteraction]
-  abel
 
 end Froehlich.Fiber
