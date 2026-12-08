@@ -1,0 +1,571 @@
+{
+  "references": [
+    {
+      "url": "https://github.com/PolaronFormalization/The-Froehlich-Hamiltonian",
+      "commit": "d9bc5305084d8ed4c0fbf507d6d44620e36629a9"
+    },
+    {
+      "url": "https://github.com/PolaronFormalization/Absence-of-eigenvalues-at-weak-coupling",
+      "commit": "3108f80264a36b5b5ca04bb0beb1db113b9ecbe6"
+    }
+  ],
+  "shared_sources": [
+    {
+      "path": "GW/Analysis/BridgePhaseDerivative.lean",
+      "sha256": "84b07c7d90e92572fa00ededc8c0d3ed8c8c9288cee58281afc389393366c3c7",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Analysis/Fourier.lean",
+      "sha256": "28e29fd5e0ebcda2bab01a6feecc14eb1116e5a4c3fb881be0c87882e49bc8e9",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Analysis/L2Domination.lean",
+      "sha256": "0d923e79222b2752535ae31df0f931a23242fe4be8a33f67527ac598cb5d4c27",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Analysis/L2Quotient.lean",
+      "sha256": "e7aee8ed3cf7b1ca24e9d9cbd580b66db56d724ebe9c3dcbc90c4703da656be3",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Analysis/RealMultiplier.lean",
+      "sha256": "7d6495bf4f8cb495321d21eadf73889d22558b5c240a6941395bb1c1cbeea795",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Analysis/SeriesDomination.lean",
+      "sha256": "d6c3c542132c868deef3f593e344dfaa79ef6e4b5a3b7f1c3489ba84cc0b9b73",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Conventions.lean",
+      "sha256": "33a5d72318b55cba283fc09e0876d3f64354c3523a2aa1074d02dccecd023efc",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/Bochner.lean",
+      "sha256": "7533fd5eee69f098981359cc9aaec42078853e1d48ea79ab3cbeb15c43fc06ca",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/BochnerGraph.lean",
+      "sha256": "fd3c702820c5a19585a3e61be66cb36b8c60d32e5b38bdff90e933614c300724",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/Coordinates.lean",
+      "sha256": "0e94af32081e40a0b6d7e207e11830134e22ba85aca6665a3ba00eee43ad6c81",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/CreationSymmetrization.lean",
+      "sha256": "4bace1f8f6892901a79995f6754bfdf3b895f5263801656a6d148c8ed0ae2ac3",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockAdjoints.lean",
+      "sha256": "e7a35f1505f484be93d108d0581cf9678e1f722fb8de84997eac95407a010ec7",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockAmplification.lean",
+      "sha256": "310c7ed2658d3ad2155e90138ad8c403b52d33e6153490dc0fc6144fadcc02a5",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockCcr.lean",
+      "sha256": "be4fca8d7904f2a365de197af8651fe8b89bf8ddb4a0dbb6991b61c1f7e3efd8",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockCoherentJets.lean",
+      "sha256": "750bdbf817bada644ffdc92db98458ea8d0406e66c06fb4c9c022e065be87906",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockConvolutionUse.lean",
+      "sha256": "c4e2fec31e9ecb55d981a63e1bc5d459478e8b813e61fa5cf7a49fcd85e03b08",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockExponential.lean",
+      "sha256": "33fb8f91d846c511223ee7f1f83bd8d212105689009c60ef1bcfd2151f02ca7e",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockExponentialTotality.lean",
+      "sha256": "5fd6c6b02b8a5d2271df29cf823ade125e3510639bce934ad60869a72e97be50",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockFiberFields.lean",
+      "sha256": "6dcdfe2499cc580c1cd8cdcfcab8070385b4c3dea2805a6b0c763e900c203487",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockFiberWeyl.lean",
+      "sha256": "a76219f9aff2bd466519c2e10c41f42dc22c9780a18160b3531e3e9996d49a17",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockFieldConjugation.lean",
+      "sha256": "6100ee97afc153ee1146c6564337296ced928a750e074902b984df1bbd4dbf97",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockFieldDefinition.lean",
+      "sha256": "c5de077688a22cdc1d1d66180ed467f966e314e0ef1fb357d4e6ad07f09c8d0f",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockFieldSelfadjoint.lean",
+      "sha256": "b9cc7278316c9c7feb286a6474a52ea250cd9c735d173f64180dd7700ee89199",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockFrankSchlein.lean",
+      "sha256": "2d807242ee8037136ec7d755b1d5cc4efa80c10a6564fd2a0254a34e63500785",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockGeneralized.lean",
+      "sha256": "f95aa511bfd5f74295fc4ea2010e4337bdaf5fcb86dc80e8ecf3bd8fc9b0b2a4",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockGeneralizedBounds.lean",
+      "sha256": "6eaa6ab26e3fddabd2ced1b7c3f6177b0f9d450a846234180d03735d1cf5cf93",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockNumberConjugation.lean",
+      "sha256": "3fe43e84f14504bd455c131cbb1ba82904799c808f3ac85971338f4dbd553a13",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockProductTensors.lean",
+      "sha256": "56bc4f5d0f74f3259cd7d49e35fd50f9108382019ab849739ed10a769b9ef70b",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockPullthrough.lean",
+      "sha256": "d290ce2eaf046405f46e79f39da8139d4826f0e6062b320d3d18d02cb7366a40",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockSmoothCore.lean",
+      "sha256": "a6c9f59fe3ed3ffce6f6b1a8ddc26ef5cc26c7fb23fb94da5b42d2c35fe08625",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockSmoothProductCore.lean",
+      "sha256": "65bc8c54c4e53bba8574ded4c4bed76df18b04bbac895b7f97a7aff4c0221434",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockTwoFields.lean",
+      "sha256": "030ffa0c5e025454b815beb7bbbdd7dd12d944b049e905640af1b2a139ca5b22",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockWeightedFields.lean",
+      "sha256": "8d8197726e525fbfd2821e63a071accb6d9b61697f03be658f52d0001f4bf633",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockWeyl.lean",
+      "sha256": "7044ac627a2d14866275d7d92d28ea3da3c48c73e2af6057de6ca2fcd33f4fa6",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockWeylCurveDerivative.lean",
+      "sha256": "da04362e9731a89e258366c11f3862a6600e651c030ed1d0026630d7e10ef012",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockWeylDerivative.lean",
+      "sha256": "20c16420d2633ec059232d9ab75e89d496827fe7dabc245bc2095da3d9c40fae",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockWeylGraphContinuity.lean",
+      "sha256": "3cc907294490fc1a1e5c871b8ffaf640504a9fe5909c0238e2fd3aa18d168e03",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/FockWeylLipschitz.lean",
+      "sha256": "bfdfc427c73466f527df000e17aeb1b341e896011d3aee763153c35ce5625ccf",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/Number.lean",
+      "sha256": "7c58c8f7f85ffd0b740071886098e18888ae31746e49203c1eb1eda9c6a1c62d",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/NumberCore.lean",
+      "sha256": "172f673b043b006f1f0c417277351d474b750c43eba111c57a590de09fd8b4e5",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/ProductDensity.lean",
+      "sha256": "5e5dc25c9c434a4eebf5ffb218ddcd036668d4c5629d2544360ef79f6588a34d",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/Sectors.lean",
+      "sha256": "20d23272bff2102f61ed70ebe468de5a46f19301f9b18be55a490cb0f889b700",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Fock/Symmetrization.lean",
+      "sha256": "858cd189da70eed82786a73d5430b3b55c5870f53959ac06e7a7f2bfefc8d291",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Gross/MainCommutators.lean",
+      "sha256": "ad13903ae1641920bf5ea4e0a9415ef3411866ad0f537c56c1e85d3844e603cf",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Gross/MainConjugation.lean",
+      "sha256": "30a143b61df14f27ac784541ef7008caf6c4f500908274fafea9721b495b822e",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Gross/MainDerivativeAnnihilation.lean",
+      "sha256": "0b7b9ddc0bf868396a1e60484d33abb8de17abe7fe109332b36a84494f6adb27",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Gross/MainDomain.lean",
+      "sha256": "684889479e8aa79416d601ff4229b00591df6be1de4165f63ad8d4b2697bd2f4",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Gross/MainDressedForm.lean",
+      "sha256": "4c3994c06b790480f552cc9efcf3f0623917cd741ee1e6841638be11113f7606",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Gross/MainDressedSmall.lean",
+      "sha256": "0492bcdead6e6dd723dc00e094a6816644da1b1f16ba5876c265e154515f1af5",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Gross/MainFSInterface.lean",
+      "sha256": "b67f37c855ee03c5d2f44742d6ac04376aaeb4c7350f1d8dea0b651874336c97",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Gross/MainFormH.lean",
+      "sha256": "e87366c8241d433bef4a0f546a16491a097637fc539860c7593e3f0529b24047",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Gross/MainGrossConvergence.lean",
+      "sha256": "9370764d2e40cf9d65af67d581cefb76661e5c213307266f83f2f5cda7bb8837",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Gross/MainGrossForm.lean",
+      "sha256": "cc3aaccabd65a663cdf9c307e943e160dfc7d05a2bb2cee7f50a0e2c92265d99",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Gross/MainSingularAnnihilationLimit.lean",
+      "sha256": "4fe4ef4bda58bcf176fafca47fcf4014c00b69ffd7f8d6ca5bcf32c9d660ae91",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Gross/MainTails.lean",
+      "sha256": "ff9a19aa41d8b8e69ab1b0f0b2e0bda7c83acce17e86b2883a9cd1d4d4594dfb",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Gross/MainUniformFormBound.lean",
+      "sha256": "45b9fb4a6a1fe4d4e91dd41907384ca0740bf6b715d49c32f342c5fa543ca95a",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Gross/MainUvForm.lean",
+      "sha256": "b200c23dee40a43305abf527f2573515e0a2dda0a3a3ce9c8788299d560e720f",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Model/Coefficient.lean",
+      "sha256": "359b5a8884102b770d8bae8f8fa18fd7e85d36f948f2d3d92052e94d55714407",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Model/ModelFrohlichEstimates.lean",
+      "sha256": "2dcf0117451d77fd202ee1cd1d40fca5ba3a1519ec5e35146eb79d5dfa2d30d6",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Operators/Adjoints.lean",
+      "sha256": "b76e22395f70a5a85adacec9d8056f151389d6b150cd28671e1601e14b115d84",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Operators/BasicFourierIntegralCompat.lean",
+      "sha256": "9162950f90774d33764b4afb8eef76bbac4998d3c1397289a9288bec9a99ab70",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Operators/BasicFractionalFree.lean",
+      "sha256": "3d8de733b13dda97a292f8112c1553c64550f5fb625d9250e2b435e08032c061",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Operators/BasicFree.lean",
+      "sha256": "3608ae96acdab02363475640a0a619d34b92d7edc24ecd779b7bebabbb90b4f8",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Operators/BasicInterpolation.lean",
+      "sha256": "4ab44d439d90809eefc0166100ce5d13a952e80e408773a2943a2888d6c53641",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Operators/BasicTestDensity.lean",
+      "sha256": "79ae3b69eb669e3ddfe8e46f7ea1f882facb8aa350d7a7735282f8d1b19539eb",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Operators/BasicWeakDerivative.lean",
+      "sha256": "c4dc6e6aaa4ad080bb73c357cee66c98f6a7368a5933170904a3fc049df69df7",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Operators/CanonicalForm.lean",
+      "sha256": "dcfd0e27c41a07728c463a59ef9b28de2fa57ebf847e8750f6cf0ceffdfb8988",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Operators/ClosedGraphExtension.lean",
+      "sha256": "7a1aada601f20d1c0e598c0ffc494888b29c57ea71bf7a804a16f27915d26f35",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Operators/ClosureCore.lean",
+      "sha256": "9e9157941fc4235c8f75533510248005a4903996e6577030afa8ed1c9bc5e4d6",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Operators/CoerciveBounded.lean",
+      "sha256": "a2aaf2832f6e2296f7d4256b165dc53a21d6cd60645caa9e12a0de68159420f9",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Operators/CoreInterface.lean",
+      "sha256": "e421b767a2f5d051cbd6b5399d5b2ee6ace3510be56925b21184137fa99c9abf",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Operators/FormRepresentation.lean",
+      "sha256": "edb482c5738e4b82c213e436dcbb10e0229f053278adaecb621ba04a15e804b4",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Operators/GraphIntegration.lean",
+      "sha256": "f29a920ac84db9658ac3ce172ae8b2396f3f1b1c287cdcc089559e6fc01d4e6e",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Operators/InverseOperator.lean",
+      "sha256": "9efe0ea91691233cdeb5c71db90e5faa9ba36c581acb8923d1dabdde8a67ff75",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Operators/KatoRellich.lean",
+      "sha256": "93a933c42cb7f68f18e9a2d8079805fe5d1cc35c299cba6c52f5fa4a690e2d6b",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Operators/Polarization.lean",
+      "sha256": "4d1ef61b0bef2469ea3a6a2f17a048ffe4e84fb2cdf4c15199d7ac72b4ba78ff",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Operators/ResolventAlgebra.lean",
+      "sha256": "53117e6325ef3fdc386e2a0110135860fa2fa207d2f1bc62d059c2fef584865c",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Operators/SelfadjointCriterion.lean",
+      "sha256": "d0be731212f6fd2baa05c3cd31a998b54f68fefda05830f339c14e8301d7e3cf",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Operators/UniformFormLimit.lean",
+      "sha256": "6d65aa3e0a42de4c62c1534da40cb49c30e3ba4176fab5e15c802cc6f52cf54f",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Operators/UnitaryFormTransport.lean",
+      "sha256": "1d6011b034ece66c0b152451a228afbfac95c2a20030db62ca85350c3b7d4788",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Spaces/WeightedCarrier.lean",
+      "sha256": "a0620bee1bba2471e15c049714485d432cb6cdece1eabc1cda23d738587a777d",
+      "identical_in_both_references": true
+    },
+    {
+      "path": "GW/Spaces/WeightedL2.lean",
+      "sha256": "df606a743ab119fb82902a9ac162718976a74938b8401c4c1a9a50f6a76324b6",
+      "identical_in_both_references": true
+    }
+  ],
+  "absence_specific_sources": [
+    {
+      "path": "Froehlich/Nodes/DF01.lean",
+      "sha256": "542f18673d4345b83fa4f8455ba88bfe32a6103c0543bf4c524865975f7aa7fa"
+    },
+    {
+      "path": "Froehlich/Nodes/EN01.lean",
+      "sha256": "2d129ef953e4d05b3086be3d904a87500398cd6d19ff33460d4655a904cef479"
+    },
+    {
+      "path": "Froehlich/Nodes/EN01Graph.lean",
+      "sha256": "47fe1a8bbc542bce5cb6beb5595a3ee1118acbf719f3962491226747887f153f"
+    },
+    {
+      "path": "Froehlich/Nodes/EN02Number.lean",
+      "sha256": "4e259a51739f41a5216a320e06ea99f73d6a8854136b80be60a2b66df3f9c53f"
+    },
+    {
+      "path": "Froehlich/Nodes/FB01FormFactors.lean",
+      "sha256": "e2613b829b435e5aa2021dc959024e1d993fe5aa25ed374dbc752c88281b04d3"
+    },
+    {
+      "path": "Froehlich/Nodes/FB01KineticAssembly.lean",
+      "sha256": "bd9ff06cd583894297e8f581dd7dcc7afae331871e08d22bbdd95e035545db6f"
+    },
+    {
+      "path": "Froehlich/Nodes/FB01KineticDomain.lean",
+      "sha256": "8ab5902a3020a78352a3e9ef79b3b9b086cc5545c386629e1477660f8502cd52"
+    },
+    {
+      "path": "Froehlich/Nodes/FB01LiebYamazaki.lean",
+      "sha256": "b8aa15470b78a4b6d07f2361ba9f111312d57ece490ab9d0f2bcab3e7e39b6da"
+    },
+    {
+      "path": "Froehlich/Nodes/FB01TailNorm.lean",
+      "sha256": "1cf3f93fab7dc9ce98ae945fe50b4c04acbf3f7d5db7250888a27f932b22b067"
+    },
+    {
+      "path": "Froehlich/Nodes/FC06.lean",
+      "sha256": "70b0472c3271ae81afc06f92973292dbcd543dc4800129de7a418d7420c4bcb5"
+    },
+    {
+      "path": "Froehlich/Nodes/FD02FreeForm.lean",
+      "sha256": "b3db77e1317b101ff9880939b766eab065bce48afc5bf31ee0a7db63d8e35b54"
+    },
+    {
+      "path": "Froehlich/Nodes/GW05.lean",
+      "sha256": "88c2286e16be0e3560cc8ff1604a2a978263825ac580f0b9185c5e9b52094a54"
+    },
+    {
+      "path": "Froehlich/Nodes/SP03SchurBounds.lean",
+      "sha256": "3d9cc9272f428691dc1358412e35cefb205e12a386e398b4438aefefc0da836b"
+    },
+    {
+      "path": "Froehlich/Nodes/SP03SchurCoercivity.lean",
+      "sha256": "f27c3a5658abfb6b09fe8b2afbfc6f106cc7c87559b2fd415bab765a16f30341"
+    },
+    {
+      "path": "Froehlich/Nodes/SP03SchurForm.lean",
+      "sha256": "3a7f42ff0b7af4f024548e1c8079aa95bc5fbd9e43c506e763c08bfdc83bc326"
+    },
+    {
+      "path": "Froehlich/Nodes/SP03SchurInverse.lean",
+      "sha256": "6b3de0d74c7445f3e28719e327cae8792690b4b5bb2a8903546e144439334627"
+    },
+    {
+      "path": "Froehlich/Nodes/SP03SchurMonotone.lean",
+      "sha256": "d86f2c1328e21fa4176eb2b1ef6f41a40418ca711fe59edc517e09e974c74e5d"
+    },
+    {
+      "path": "Froehlich/Nodes/SP03SchurSelfadjoint.lean",
+      "sha256": "dd7e548898243d576c364880fea418a5bf1a03ae795e988e737a55d34da76fe2"
+    },
+    {
+      "path": "Froehlich/Nodes/SY01Annihilation.lean",
+      "sha256": "c23a75d5c2c2e3e4b04d1a04bb01a98672fb49a28ad5dba917f09fcecfcf5a5d"
+    },
+    {
+      "path": "Froehlich/Nodes/SY01CoerciveTransport.lean",
+      "sha256": "e59aa4ec1d683b59311ce3d6e9ca185072bee6a6d8b93b508e8309eff880d9d5"
+    },
+    {
+      "path": "Froehlich/Nodes/SY01CompressedForms.lean",
+      "sha256": "6463638cb5ad902c69e5b5c5967db2fb3995c5a63812ea2dcf282c1681141239"
+    },
+    {
+      "path": "Froehlich/Nodes/SY01Conjugation.lean",
+      "sha256": "3a36ebed0a574e360918d1c8181936ab1e63f5cd0374db4c7fa8eaee82cb2b54"
+    },
+    {
+      "path": "Froehlich/Nodes/SY01Creation.lean",
+      "sha256": "324023d56f731fcb47382850e6f30ea7f277dd33608743cc00cb761759bf59ca"
+    },
+    {
+      "path": "Froehlich/Nodes/SY01CutoffFactors.lean",
+      "sha256": "18e606ebf7b2584ec233d227b789902a736bb4bdd4a4ab01a610a02958fca024"
+    },
+    {
+      "path": "Froehlich/Nodes/SY01EnergyMaps.lean",
+      "sha256": "6cc1914e6762dd4902e9ffd049cd244efc45473bfb78511a9ab09580c334eb21"
+    },
+    {
+      "path": "Froehlich/Nodes/SY01FieldConjugation.lean",
+      "sha256": "5ffb383ca5b99973726e361c954c51208e56ac2e332d88948a3554c8f1949846"
+    },
+    {
+      "path": "Froehlich/Nodes/SY01FieldReflection.lean",
+      "sha256": "eebb1970daed460f9ab176fa7de378b2eba58c2c109a883bd41257e4adf96da9"
+    },
+    {
+      "path": "Froehlich/Nodes/SY01Forms.lean",
+      "sha256": "fe839e2a270f34e04d72b27bec74f42f74a1803faa61c2ca541e4e719d7eb155"
+    },
+    {
+      "path": "Froehlich/Nodes/SY01Hamiltonian.lean",
+      "sha256": "8a98a7ac3a622c312e950343f7f50c45014f8027728e42184b8162fc83524387"
+    },
+    {
+      "path": "Froehlich/Nodes/SY01IndexedForms.lean",
+      "sha256": "eb505de9a34820e0ff754935ef6a3309b35badf0681f7ff2aa6d8dac6dffca4a"
+    },
+    {
+      "path": "Froehlich/Nodes/SY01IndexedGraph.lean",
+      "sha256": "1a88dda323fa26e241f70658d4cc84e38e6e22b42f0671521c396fd732c1bfe1"
+    },
+    {
+      "path": "Froehlich/Nodes/SY01NumberMaps.lean",
+      "sha256": "041cb17973d256c6f6e56bae1d728c4cbec57efce247e026aeeccb5f1b0d075f"
+    },
+    {
+      "path": "Froehlich/Nodes/SY01SectorMaps.lean",
+      "sha256": "14d8b7eb05b037bc6f538ae168e30e93651b03ecae22b9770fb105000c749681"
+    },
+    {
+      "path": "Froehlich/Nodes/SY01SourceLoads.lean",
+      "sha256": "17cfbbec67595a7db62a73553a33fa17654ec1dede5fe2046bd27c5a787acb9d"
+    },
+    {
+      "path": "Froehlich/Nodes/SY01TotalForms.lean",
+      "sha256": "46f30ae8bbd2cd3e548cd576bccafa6d8989fec655a1b0939236f42e2f9c4b81"
+    },
+    {
+      "path": "Froehlich/Nodes/SY01WeakEquations.lean",
+      "sha256": "3f06e71610caaf9d71c96ca020dc9e25a6f2ab5b53c5c2514aa3596ad34324fa"
+    }
+  ],
+  "starter_archive_sha256": "b13f55626ebf5cb31d6a357f958de6752d1d7dfcfde63c0c913aae37e5e187b6"
+}
