@@ -490,10 +490,6 @@ See [GitHub Actions](https://github.com/PolaronFormalization/PolaronLibrary/acti
 
 The verification report (including source hashes and axiom dependencies) and the build log are available as artifacts of each verification run in [GitHub Actions](https://github.com/PolaronFormalization/PolaronLibrary/actions).
 
-## Development conventions
-
-`MathPhys` is model-independent; `Froehlich` may import it, not conversely. Follow Mathlib naming conventions, use focused modules with mathematical docstrings, and run the complete verification after changes. Exact reference revisions and source provenance are recorded in [verification/references.json](verification/references.json).
-
 ## License
 
 [Apache 2.0](LICENSE).
