@@ -1,0 +1,8 @@
+.lake/
+*.olean
+*.ilean
+*.trace
+__pycache__/
+/verification/build.log
+/verification/result.json
+/verification/result.tmp
