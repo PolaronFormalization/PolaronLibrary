@@ -1,5 +1,7 @@
 # PolaronLibrary — Lean 4 formalization of the Fröhlich Hamiltonian
 
+[![Lean verification](https://github.com/PolaronFormalization/PolaronLibrary/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/PolaronFormalization/PolaronLibrary/actions/workflows/verify.yml)
+
 A Lean 4 library for the mathematical definition and analysis of the Fröhlich polaron Hamiltonian. It provides reusable functional analysis, mathematical quantum field theory, and the construction and basic properties of the full and fiber Hamiltonians.
 
 Much of the mathematics is based on M. Griesemer and A. Wünsch, [*Self-Adjointness and Domain of the Fröhlich Hamiltonian*](https://arxiv.org/abs/1508.02533) (2016).
